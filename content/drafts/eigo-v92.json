@@ -1,0 +1,1514 @@
+[
+  {
+    "draftId": "draft-eigo-9101",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「She has dimples.」{頬|ほお}に あるのは？",
+    "correct": "えくぼ",
+    "wrong": [
+      "そばかす",
+      "ほくろ",
+      "しわ"
+    ],
+    "explanation": "{笑|わら}うと {頬|ほお}に できる {小|ちい}さな くぼみだよ。そばかすなら freckles と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict（えくぼ dimple 項目1574170、そばかす freckles 1373580）。公開データ jamdict-data 1.5 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-9102",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{家|いえ}の {図面|ずめん}に eaves と あるよ。どの {部分|ぶぶん}？",
+    "correct": "{軒|のき}",
+    "wrong": [
+      "{天窓|てんまど}",
+      "{煙突|えんとつ}",
+      "{雨|あま}どい"
+    ],
+    "explanation": "{屋根|やね}が {壁|かべ}の {外|そと}へ {張|は}り{出|だ}した ところだよ。under the eaves で「{軒下|のきした}に」と なるよ。",
+    "warn": "出典：和英辞典 JMdict（軒 eaves 項目1260330、軒下 under the eaves 1260340）。公開データ jamdict-data 1.5 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-9103",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{裁縫箱|さいほうばこ}から a spool を {取|と}って。どれを {渡|わた}す？",
+    "correct": "{糸|いと}{巻|ま}き",
+    "wrong": [
+      "{針山|はりやま}",
+      "まち{針|ばり}",
+      "{裁|た}ちばさみ"
+    ],
+    "explanation": "{糸|いと}を ぐるぐる {巻|ま}き{付|つ}ける {道具|どうぐ}だよ。a spool of thread なら「{糸|いと} ひと{巻|ま}き」だね。",
+    "warn": "出典：和英辞典 JMdict（糸巻き spool 項目1825510）。公開データ jamdict-data 1.5 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-9104",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{紅茶|こうちゃ}を {飲|の}んで「It's tepid.」どんな {感想|かんそう}？",
+    "correct": "ぬるい",
+    "wrong": [
+      "{熱|あつ}すぎる",
+      "キンキンに {冷|ひ}えた",
+      "{味|あじ}が {薄|うす}い"
+    ],
+    "explanation": "{熱|あつ}くも {冷|つめ}たくも ない {温度|おんど}だよ。tepid water も lukewarm water も「ぬるま{湯|ゆ}」だよ。",
+    "warn": "出典：和英辞典 JMdict（ぬるい tepid 項目1183300、ぬるま湯 tepid water / lukewarm water 1950100）。公開データ jamdict-data 1.5 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-9105",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{本|ほん}の {最後|さいご}に Glossary と あるよ。{何|なに}が {載|の}って いる？",
+    "correct": "{用語集|ようごしゅう}",
+    "wrong": [
+      "{参考文献|さんこうぶんけん}",
+      "{著者紹介|ちょしゃしょうかい}",
+      "{年表|ねんぴょう}"
+    ],
+    "explanation": "その {本|ほん}に {出|で}て くる {専門用語|せんもんようご}などの {意味|いみ}を {調|しら}べたい ときに {開|ひら}く ページだよ。",
+    "warn": "出典：和英辞典 JMdict（用語集 glossary 項目1546280）。公開データ jamdict-data 1.5 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-9106",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{算数|さんすう}で「Find the quotient.」どの {計算|けいさん}の {答|こた}えを {求|もと}める？",
+    "correct": "{割|わ}り{算|ざん}",
+    "wrong": [
+      "{足|た}し{算|ざん}",
+      "{引|ひ}き{算|ざん}",
+      "{掛|か}け{算|ざん}"
+    ],
+    "explanation": "12÷3＝4 なら、4が quotient（{商|しょう}）だよ。{掛|か}け{算|ざん}の {答|こた}えは product（{積|せき}）と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict（商 quotient 項目1346570、積 product 1382870）。公開データ jamdict-data 1.5 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "genre": "eigo",
+    "stars": 4,
+    "text": "レストランで「Do you have a reservation?」と {聞|き}かれたよ。{確認|かくにん}されたのは？",
+    "correct": "{予約|よやく}",
+    "wrong": [
+      "{人数|にんずう}",
+      "{注文|ちゅうもん}",
+      "{支払|しはら}い"
+    ],
+    "explanation": "{席|せき}を {先|さき}に {取|と}ってあるなら「Yes.」と {答|こた}えよう。",
+    "warn": "出典：和英辞典 JMdict 1543750（予約、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9201"
+  },
+  {
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「We reached the summit.」{山|やま}の どこまで {登|のぼ}った？",
+    "correct": "{頂上|ちょうじょう}",
+    "wrong": [
+      "{登山口|とざんぐち}",
+      "{中腹|ちゅうふく}",
+      "{五|ご}{合|ごう}{目|め}"
+    ],
+    "explanation": "{山|やま}の いちばん {高|たか}い {所|ところ}だよ。{会議|かいぎ}の サミットなら {国|くに}の {代表|だいひょう}が {集|あつ}まるよ。",
+    "warn": "出典：和英辞典 JMdict 1302700（山の頂、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9202"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Kyoto was left off the itinerary by mistake.」どんな {手違|てちが}い？",
+    "correct": "{旅程|りょてい}に{京都|きょうと}を{入れ忘|いれわす}れた",
+    "wrong": [
+      "{京都|きょうと}で{左|ひだり}に{曲|ま}がり{忘|わす}れた",
+      "{京都|きょうと}を{予定|よてい}より{早|はや}く{出|で}た",
+      "{京都|きょうと}で{荷物|にもつ}を{置き忘|おきわす}れた"
+    ],
+    "explanation": "itinerary は {旅行|りょこう}の {日程|にってい}。left off は その {中|なか}に {入|はい}っていなかった ことを {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1553240（旅程、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9203"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a vacancy on the board」{会社|かいしゃ}で {空|あ}いているのは？",
+    "correct": "{役員|やくいん}の{席|せき}",
+    "wrong": [
+      "{黒板|こくばん}の{余白|よはく}",
+      "{客室|きゃくしつ}",
+      "{駐車|ちゅうしゃ}{場所|ばしょ}"
+    ],
+    "explanation": "board は ここでは {取締役会|とりしまりやくかい}。{空|あ}き{部屋|へや}にも {使|つか}う vacancy が、{人|ひと}の {欠|か}けた {役職|やくしょく}を {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1245410（空位、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9204"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「They dug a canal across the isthmus.」{運河|うんが}を {掘|ほ}った {地形|ちけい}は？",
+    "correct": "{地峡|ちきょう}",
+    "wrong": [
+      "{海峡|かいきょう}",
+      "{半島|はんとう}",
+      "{三角州|さんかくす}"
+    ],
+    "explanation": "{二|ふた}つの {広|ひろ}い {陸地|りくち}を {結|むす}ぶ {細|ほそ}い {陸地|りくち}だよ。{海|うみ}と {海|うみ}の {間|あいだ}を {運河|うんが}で {結|むす}べるね。",
+    "warn": "出典：和英辞典 JMdict 1622730（地峡、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9205"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「A tributary joins the river here.」{地図|ちず}に {何|なに}を {描|えが}き{足|た}す？",
+    "correct": "{流れ込|ながれこ}む{支流|しりゅう}",
+    "wrong": [
+      "{海|うみ}に{注|そそ}ぐ{河口|かこう}",
+      "{分|わ}かれていく{水路|すいろ}",
+      "{流|なが}れを{せき止|せきと}めるダム"
+    ],
+    "explanation": "{小|ちい}さな {川|かわ}が {大|おお}きな {川|かわ}に {合流|ごうりゅう}するよ。{流|なが}れの {向|む}きも {手掛|てが}かりだね。",
+    "warn": "出典：和英辞典 JMdict 1310330（支流、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9206"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{空港|くうこう}の {案内図|あんないず}で「Quarantine」は どの {手続|てつづ}きを する {所|ところ}？",
+    "correct": "{検疫|けんえき}",
+    "wrong": [
+      "{出国審査|しゅっこくしんさ}",
+      "{荷物|にもつ}の{受け取|うけと}り",
+      "{航空券|こうくうけん}の{購入|こうにゅう}"
+    ],
+    "explanation": "{病気|びょうき}が {国境|こっきょう}を {越|こ}えて {広|ひろ}がるのを {防|ふせ}ぐために {調|しら}べるんだ。",
+    "warn": "出典：和英辞典 JMdict 1257830（検疫、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9207"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The river widens into an estuary.」{川|かわ}を たどって {着|つ}くのは？",
+    "correct": "{海|うみ}に{開|ひら}く{河口|かこう}",
+    "wrong": [
+      "{山|やま}の{中|なか}の{水源|すいげん}",
+      "{二|ふた}つの{支流|しりゅう}の{合流|ごうりゅう}{点|てん}",
+      "{水|みず}をためる{人工湖|じんこうこ}"
+    ],
+    "explanation": "{川|かわ}が {海|うみ}に {注|そそ}ぐ {所|ところ}で、{川|かわ}の {水|みず}と {海|うみ}の {水|みず}が {混|ま}じり{合|あ}うよ。",
+    "warn": "出典：和英辞典 JMdict 1577300（河口、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9208"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{海辺|うみべ}の {地図|ちず}に「a shallow lagoon」。どの {水域|すいいき}？",
+    "correct": "{砂州|さす}などの{内側|うちがわ}の{湖|みずうみ}",
+    "wrong": [
+      "{川|かわ}が{流れ込|ながれこ}む{湾|わん}",
+      "{岩|いわ}にできた{潮|しお}だまり",
+      "{島|しま}と{島|しま}を{隔|へだ}てる{海峡|かいきょう}"
+    ],
+    "explanation": "{砂|すな}の {帯|おび}や {サンゴ礁|さんごしょう}が {海|うみ}の {一部|いちぶ}を {囲|かこ}んで できる {浅|あさ}い {水域|すいいき}だよ。",
+    "warn": "出典：和英辞典 JMdict 1697320（潟湖、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9209"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「an archipelago off the coast」。{海岸|かいがん}から {沖|おき}を {眺|なが}めると？",
+    "correct": "{島々|しまじま}が{集|あつ}まっている",
+    "wrong": [
+      "{陸地|りくち}が{細|ほそ}く{突き出|つきだ}す",
+      "{海岸|かいがん}に{崖|がけ}が{続|つづ}く",
+      "{二|ふた}つの{陸地|りくち}がつながる"
+    ],
+    "explanation": "{幾|いく}つもの {島|しま}を まとめて「{諸島|しょとう}」と {呼|よ}ぶ {言葉|ことば}だよ。off the coast は「{沖|おき}に」だね。",
+    "warn": "出典：和英辞典 JMdict 1344330（諸島、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9210"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{尾根|おね}の {説明|せつめい}に「a watershed between two rivers」。{何|なに}を {分|わ}ける {境|さかい}？",
+    "correct": "{雨水|あまみず}が{流れ込|ながれこ}む{先|さき}",
+    "wrong": [
+      "{二|ふた}つの{川|かわ}の{水深|すいしん}",
+      "{雨季|うき}と{乾季|かんき}",
+      "{川|かわ}の{上流|じょうりゅう}と{下流|かりゅう}"
+    ],
+    "explanation": "{尾根|おね}の どちらに {降|ふ}るかで、{雨|あめ}が {向|む}かう {川|かわ}が {変|か}わるよ。この {境|さかい}が {分水界|ぶんすいかい}だね。",
+    "warn": "出典：和英辞典 JMdict 1503820（分水界、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9211"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{古|ふる}い {地図|ちず}に「an abandoned quarry」。{何|なに}を していた {跡地|あとち}？",
+    "correct": "{石材|せきざい}の{切り出|きりだ}し",
+    "wrong": [
+      "{塩|しお}{作|づく}り",
+      "{家畜|かちく}の{放牧|ほうぼく}",
+      "{木材|もくざい}の{乾燥|かんそう}"
+    ],
+    "explanation": "quarry は {岩|いわ}を {切り出|きりだ}す {採石場|さいせきじょう}。abandoned は {使|つか}われなくなった ことを {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1935940（採石場、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9212"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{登山|とざん}の {案内|あんない}に「a steep slope of loose scree」。どんな {斜面|しゃめん}？",
+    "correct": "{崩|くず}れやすい{岩|いわ}くずの{急斜面|きゅうしゃめん}",
+    "wrong": [
+      "{草|くさ}が{密集|みっしゅう}した{緩|ゆる}やかな{坂|さか}",
+      "{固|かた}い{氷|こおり}で{覆|おお}われた{急斜面|きゅうしゃめん}",
+      "{砂丘|さきゅう}の{緩|ゆる}やかな{坂|さか}"
+    ],
+    "explanation": "{岩|いわ}の かけらが {積|つ}もった ガレ{場|ば}だよ。steep は {傾|かたむ}きが {急|きゅう}な ことを {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 2103420（がれ、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9213"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The geyser erupts every hour.」１{時間|じかん}ごとに {何|なに}が {起|お}こる？",
+    "correct": "{熱|あつ}い{湯|ゆ}が{噴き出|ふきだ}す",
+    "wrong": [
+      "{波|なみ}が{岩|いわ}を{越|こ}える",
+      "{溶岩|ようがん}が{流れ出|ながれで}る",
+      "{氷|こおり}が{崩れ落|くずれお}ちる"
+    ],
+    "explanation": "{決|き}まった {間隔|かんかく}などで {熱|あつ}い {湯|ゆ}や {蒸気|じょうき}を {噴|ふ}く {間欠泉|かんけつせん}だよ。{火山|かざん}の {噴火|ふんか}と {同|おな}じ {動詞|どうし}を {使|つか}うね。",
+    "warn": "出典：和英辞典 JMdict 1715210（間欠泉、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9214"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{冬山|ふゆやま}の {救助|きゅうじょ}{記録|きろく}に「frostbite on two toes」。どんな けが？",
+    "correct": "{足|あし}の{指|ゆび}２{本|ほん}に{凍傷|とうしょう}",
+    "wrong": [
+      "{手|て}の{指|ゆび}２{本|ほん}に{凍傷|とうしょう}",
+      "{足|あし}の{指|ゆび}２{本|ほん}に{擦り傷|すりきず}",
+      "{手|て}の{指|ゆび}２{本|ほん}に{切り傷|きりきず}"
+    ],
+    "explanation": "toes は {足|あし}の {指|ゆび}。frostbite は {厳|きび}しい {寒|さむ}さで {皮膚|ひふ}などが {凍|こお}って {傷|いた}む ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1446360（凍傷、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9215"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{天気|てんき}の {記録|きろく}で「total precipitation」の {値|あたい}を {調|しら}べる {列|れつ}は？",
+    "correct": "{降水量|こうすいりょう}の{合計|ごうけい}",
+    "wrong": [
+      "{空気|くうき}{中|ちゅう}の{湿度|しつど}",
+      "{日照時間|にっしょうじかん}の{合計|ごうけい}",
+      "{雲|くも}が{空|そら}を{覆|おお}う{割合|わりあい}"
+    ],
+    "explanation": "{雨|あめ}だけでなく、{雪|ゆき}なども {水|みず}に {直|なお}して {合|あ}わせた {量|りょう}だよ。total は「{合計|ごうけい}」を {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1282900（降水量、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9216"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The hygrometer reads 60%.」この {計器|けいき}の {示|しめ}す ６０％は？",
+    "correct": "{空気|くうき}の{湿|しめ}り{具合|ぐあい}",
+    "wrong": [
+      "{雨|あめ}が{降|ふ}る{確率|かくりつ}",
+      "{空|そら}を{覆|おお}う{雲|くも}の{割合|わりあい}",
+      "{電池|でんち}の{残量|ざんりょう}"
+    ],
+    "explanation": "hygrometer は {湿度計|しつどけい}。{計器|けいき}が {主語|しゅご}の reads は「{数値|すうち}を {示|しめ}す」という {意味|いみ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1320500（湿度計、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9217"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{英国|えいこく}の {天気予報|てんきよほう}で「Rain will turn to sleet.」{次|つぎ}に {降|ふ}るのは？",
+    "correct": "みぞれ",
+    "wrong": [
+      "ひょう",
+      "{霧雨|きりさめ}",
+      "{粉雪|こゆき}"
+    ],
+    "explanation": "{英国|えいこく}の {天気予報|てんきよほう}では、{雨|あめ}と {雪|ゆき}が {混|ま}じって {降|ふ}る みぞれを {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1574090（霙、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9218"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{実験|じっけん}で「The oil's viscosity fell.」{下|さ}がった {値|あたい}は？",
+    "correct": "{粘度|ねんど}",
+    "wrong": [
+      "{密度|みつど}",
+      "{温度|おんど}",
+      "{透明度|とうめいど}"
+    ],
+    "explanation": "{液体|えきたい}の {流|なが}れにくさを {示|しめ}す {値|あたい}だよ。{値|あたい}が {下|さ}がると、さらさら {流|なが}れやすく なるよ。",
+    "warn": "出典：和英辞典 JMdict 1469750（粘度、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9219"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The injury damaged knee cartilage.」{膝|ひざ}で {傷|いた}んだのは？",
+    "correct": "{軟骨|なんこつ}",
+    "wrong": [
+      "{靱帯|じんたい}",
+      "{筋肉|きんにく}",
+      "{皮膚|ひふ}"
+    ],
+    "explanation": "{骨|ほね}の {端|はじ}などを {覆|おお}い、{関節|かんせつ}を {滑|なめ}らかに {動|うご}かす {弾力|だんりょく}の ある {組織|そしき}だよ。",
+    "warn": "出典：和英辞典 JMdict 1460760（軟骨、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9220"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a wrist sprain rather than a fracture」。けがの {種類|しゅるい}と {部位|ぶい}は？",
+    "correct": "{手首|てくび}の{捻挫|ねんざ}",
+    "wrong": [
+      "{手首|てくび}の{骨折|こっせつ}",
+      "{足首|あしくび}の{捻挫|ねんざ}",
+      "{足首|あしくび}の{骨折|こっせつ}"
+    ],
+    "explanation": "wrist は {手首|てくび}。rather than の {前|まえ}の sprain が {今回|こんかい}の けがで、{骨折|こっせつ}は {否定|ひてい}しているよ。",
+    "warn": "出典：和英辞典 JMdict 1469540（捻挫、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9221"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「A blister formed on my heel.」どんな {症状|しょうじょう}が どこに {出|で}た？",
+    "correct": "かかとに{水|みず}ぶくれ",
+    "wrong": [
+      "かかとに{ひび割|ひびわ}れ",
+      "{つま先|つまさき}に{水|みず}ぶくれ",
+      "{つま先|つまさき}に{ひび割|ひびわ}れ"
+    ],
+    "explanation": "blister は {皮膚|ひふ}の {下|した}に {液|えき}が たまった {水|みず}ぶくれ。{場所|ばしょ}は heel、かかとだよ。",
+    "warn": "出典：和英辞典 JMdict 1737890（水ぶくれ、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9222"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a rash on my arm」と {指|ゆび}さした {腕|うで}に {見|み}えるのは？",
+    "correct": "{発疹|はっしん}",
+    "wrong": [
+      "{切り傷|きりきず}",
+      "{深|ふか}いしわ",
+      "{大|おお}きなほくろ"
+    ],
+    "explanation": "{皮膚|ひふ}に {出|で}る {赤|あか}みや ぶつぶつを {表|あらわ}す {言葉|ことば}だよ。",
+    "warn": "出典：和英辞典 JMdict 1477600（発疹、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9223"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{検査|けんさ}で「an image of the left retina」。{写|うつ}っているのは？",
+    "correct": "{左目|ひだりめ}の{網膜|もうまく}",
+    "wrong": [
+      "{左目|ひだりめ}の{角膜|かくまく}",
+      "{左耳|ひだりみみ}の{鼓膜|こまく}",
+      "{左耳|ひだりみみ}の{耳小骨|じしょうこつ}"
+    ],
+    "explanation": "{目|め}の {奥|おく}で {光|ひかり}を {受け取|うけと}る {膜|まく}だよ。{目|め}の {表面|ひょうめん}に ある {透明|とうめい}な {膜|まく}は {角膜|かくまく}だね。",
+    "warn": "出典：和英辞典 JMdict 1534440（網膜、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9224"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The scan shows the pancreas.」どの {臓器|ぞうき}の {画像|がぞう}？",
+    "correct": "{膵臓|すいぞう}",
+    "wrong": [
+      "{脾臓|ひぞう}",
+      "{腎臓|じんぞう}",
+      "{肝臓|かんぞう}"
+    ],
+    "explanation": "{胃|い}の {後|うし}ろに ある {臓器|ぞうき}だよ。{食べ物|たべもの}を {消化|しょうか}する {液|えき}や インスリンを {作|つく}るんだ。",
+    "warn": "出典：和英辞典 JMdict 1571130（膵臓、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9225"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{歯科医|しかい}が「an upper molar」を {指|さ}した。{位置|いち}は？",
+    "correct": "{上|うえ}の{奥歯|おくば}",
+    "wrong": [
+      "{上|うえ}の{前歯|まえば}",
+      "{下|した}の{奥歯|おくば}",
+      "{下|した}の{犬歯|けんし}"
+    ],
+    "explanation": "molar は {食べ物|たべもの}を すりつぶす {奥歯|おくば}の こと。upper は {上|うえ}の {歯|は}を {指|さ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1172290（臼歯、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9226"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「He broke a single vertebra.」{折|お}れたのは どの {骨|ほね}？",
+    "correct": "{背骨|せぼね}を{作|つく}る{骨|ほね}の{一|ひと}つ",
+    "wrong": [
+      "{胸|むね}を{囲|かこ}む{あばら骨|あばらぼね}{１本|いっぽん}",
+      "{肩|かた}にある{鎖骨|さこつ}の{片方|かたほう}",
+      "{腕|うで}の{長|なが}い{骨|ほね}の{一|ひと}つ"
+    ],
+    "explanation": "{背骨|せぼね}を {作|つく}る {骨|ほね}を {一|ひと}つずつ {数|かぞ}える {言葉|ことば}だよ。a single は たった {一|ひと}つだね。",
+    "warn": "出典：和英辞典 JMdict 1713060（椎骨、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9227"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a torn tendon」という けが。{何|なに}が {切|き}れたと {書|か}いてある？",
+    "correct": "{筋肉|きんにく}と{骨|ほね}を{結|むす}ぶ{腱|けん}",
+    "wrong": [
+      "{骨|ほね}と{骨|ほね}を{結|むす}ぶ{靱帯|じんたい}",
+      "{血|ち}を{運|はこ}ぶ{動脈|どうみゃく}",
+      "{信号|しんごう}を{伝|つた}える{神経|しんけい}"
+    ],
+    "explanation": "{アキレス腱|あきれすけん}も tendon の {一|ひと}つ。torn は {引き裂|ひきさ}かれたり {切|き}れたりした {状態|じょうたい}だよ。",
+    "warn": "出典：和英辞典 JMdict 1570980（腱、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9228"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The prognosis is good.」{医師|いし}が よいと {考|かんが}えて いるのは？",
+    "correct": "{今後|こんご}の{回復|かいふく}の{見通|みとお}し",
+    "wrong": [
+      "{検査|けんさ}の{精度|せいど}",
+      "{今|いま}の{病室|びょうしつ}の{環境|かんきょう}",
+      "{診察|しんさつ}の{手際|てぎわ}"
+    ],
+    "explanation": "{病気|びょうき}が これから どうなるかの {見通|みとお}しだよ。{今|いま}の {病気|びょうき}を {見分|みわ}ける {診断|しんだん}とは {違|ちが}うね。",
+    "warn": "出典：和英辞典 JMdict 1542950（予後、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9229"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「She was referred to a dermatologist.」{紹介|しょうかい}された {専門医|せんもんい}は？",
+    "correct": "{皮膚科医|ひふかい}",
+    "wrong": [
+      "{眼科医|がんかい}",
+      "{小児科医|しょうにかい}",
+      "{耳鼻科|じびか}{医|い}"
+    ],
+    "explanation": "{皮膚|ひふ}の {病気|びょうき}を {診|み}る {医師|いし}だよ。was referred to で、その {人|ひと}を {紹介|しょうかい}されたと {読|よ}めるね。",
+    "warn": "出典：和英辞典 JMdict 1945690（皮膚科医、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9230"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{手術室|しゅじゅつしつ}で「Pass me the scalpel.」{何|なに}を {手渡|てわた}す？",
+    "correct": "メス",
+    "wrong": [
+      "{注射器|ちゅうしゃき}",
+      "ピンセット",
+      "{聴診器|ちょうしんき}"
+    ],
+    "explanation": "{手術|しゅじゅつ}などで {使|つか}う {小|ちい}さくて {鋭|するど}い {刃物|はもの}だよ。{日本語|にほんご}では メスと {呼|よ}ばれるよ。",
+    "warn": "出典：和英辞典 JMdict 1133180（メス、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9231"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「They put a splint on my arm.」{腕|うで}に {当|あ}てたのは？",
+    "correct": "{添え木|そえぎ}",
+    "wrong": [
+      "{冷|つめ}たい{湿布|しっぷ}",
+      "{体温計|たいおんけい}",
+      "{消毒|しょうどく}{用|よう}の{綿|めん}"
+    ],
+    "explanation": "けがを した {部分|ぶぶん}が {動|うご}かないように {支|ささ}える {板|いた}などの ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1500670（副木、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9232"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The cap has a gold tassel.」{帽子|ぼうし}に {付|つ}いて いる {金色|きんいろ}の {飾|かざ}りは？",
+    "correct": "{糸|いと}を{束|たば}ねた{房|ふさ}",
+    "wrong": [
+      "{花|はな}の{刺|し}しゅう",
+      "{金属|きんぞく}の{留|と}め{金|がね}",
+      "{細|ほそ}い{革|かわ}ひも"
+    ],
+    "explanation": "{糸|いと}などを ひとまとめに して {垂|た}らした {飾|かざ}りだよ。{卒業式|そつぎょうしき}の {角帽|かくぼう}にも {付|つ}いているね。",
+    "warn": "出典：和英辞典 JMdict 2666980（房飾り、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9233"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「There's mildew on the curtain.」{洗|あら}う {前|まえ}に {気付|きづ}いたのは？",
+    "correct": "カビ",
+    "wrong": [
+      "{染料|せんりょう}の{色|いろ}{落|お}ち",
+      "{縫い目|ぬいめ}のほつれ",
+      "{小|ちい}さな{虫食|むしく}い"
+    ],
+    "explanation": "{湿気|しっけ}の {多|おお}い {布|ぬの}などの {表面|ひょうめん}に {生|は}える カビの ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1575380（黴、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9234"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「He swung a scythe through the grass.」{振|ふ}った {道具|どうぐ}は？",
+    "correct": "{柄|え}の{長|なが}い{大鎌|おおがま}",
+    "wrong": [
+      "{枯れ草|かれくさ}を{集|あつ}める{熊手|くまで}",
+      "{木|き}を{割|わ}るおの",
+      "{小枝|こえだ}を{切|き}るはさみ"
+    ],
+    "explanation": "{長|なが}い {柄|え}に {大|おお}きく {曲|ま}がった {刃|は}が {付|つ}いていて、{立|た}ったまま {草|くさ}を {刈|か}れるよ。",
+    "warn": "出典：和英辞典 JMdict 1861970（大鎌、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9235"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Lift the latch before pushing the gate.」{最初|さいしょ}に {何|なに}を する？",
+    "correct": "{掛け金|かけがね}を{上|あ}げる",
+    "wrong": [
+      "{門|もん}を{持ち上|もちあ}げる",
+      "{門|もん}を{押|お}す",
+      "ちょうつがいを{外|はず}す"
+    ],
+    "explanation": "{門|もん}を {押|お}す {前|まえ}に、{扉|とびら}を {留|と}めている {掛け金|かけがね}を {持ち上|もちあ}げるんだね。",
+    "warn": "出典：和英辞典 JMdict 1821210（掛け金、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9236"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{米国|べいこく}の {工作|こうさく}の {本|ほん}に「Clamp it in a vise.」{使|つか}うのは？",
+    "correct": "{万力|まんりき}",
+    "wrong": [
+      "のみ",
+      "かんな",
+      "{金|かな}づち"
+    ],
+    "explanation": "{材料|ざいりょう}を {両側|りょうがわ}から {挟|はさ}んで {固定|こてい}する {道具|どうぐ}だよ。{英国|えいこく}では vice とも {書|か}くよ。",
+    "warn": "出典：和英辞典 JMdict 1526600（万力、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9237"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{左官|さかん}{職人|しょくにん}が「Pass me my trowel.」と {頼|たの}んだ。どれを {渡|わた}す？",
+    "correct": "{壁|かべ}を{塗|ぬ}るこて",
+    "wrong": [
+      "{板|いた}を{切|き}るのこぎり",
+      "{水平|すいへい}を{調|しら}べる{水準器|すいじゅんき}",
+      "くぎを{抜|ぬ}く{道具|どうぐ}"
+    ],
+    "explanation": "{壁|かべ}の {材料|ざいりょう}を のばして {表面|ひょうめん}を {平|たい}らに する、{平|ひら}たい {板|いた}の {付|つ}いた {道具|どうぐ}だよ。",
+    "warn": "出典：和英辞典 JMdict 2430570（鏝、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9238"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「My foot slipped out of the stirrup.」{乗馬|じょうば}{中|ちゅう}に {足|あし}が {外|はず}れたのは？",
+    "correct": "あぶみ",
+    "wrong": [
+      "{手綱|たづな}",
+      "くら",
+      "{腹帯|はらおび}"
+    ],
+    "explanation": "くらの {両側|りょうがわ}に {下|さ}がっていて、{乗|の}る {人|ひと}の {足|あし}を {支|ささ}える {輪|わ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1956770（鐙、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9239"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{船|ふね}の {修理|しゅうり}で「The rudder is jammed.」{動|うご}かない {部品|ぶひん}は？",
+    "correct": "かじ",
+    "wrong": [
+      "いかり",
+      "{帆柱|ほばしら}",
+      "スクリュー"
+    ],
+    "explanation": "{船|ふね}の {向|む}きを {変|か}える {部品|ぶひん}だよ。jammed は {引っ掛|ひっか}かって {動|うご}かない {状態|じょうたい}だね。",
+    "warn": "出典：和英辞典 JMdict 1408990（舵、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9240"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a marine invertebrate」の {標本|ひょうほん}に {合|あ}うのは？",
+    "correct": "タコ",
+    "wrong": [
+      "マグロ",
+      "カエル",
+      "ミミズ"
+    ],
+    "explanation": "marine は {海|うみ}に すむこと。invertebrate は {背骨|せぼね}が ない {動物|どうぶつ}だよ。{二|ふた}つの {条件|じょうけん}で {絞|しぼ}ろう。",
+    "warn": "出典：和英辞典 JMdict 1672760（無脊椎動物、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9241"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{昆虫|こんちゅう}の {観察|かんさつ}{記録|きろく}に「a butterfly emerging from its chrysalis」。どこから {出|で}た？",
+    "correct": "さなぎ",
+    "wrong": [
+      "{卵|たまご}",
+      "{幼虫|ようちゅう}の{巣|す}",
+      "{落ち葉|おちば}の{下|した}"
+    ],
+    "explanation": "チョウが {成虫|せいちゅう}に なる {直前|ちょくぜん}の さなぎだよ。emerging from は {中|なか}から {出|で}てくる {様子|ようす}だね。",
+    "warn": "出典：和英辞典 JMdict 1571990（蛹、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9242"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The signal is weak and intermittent.」{電波|でんぱ}の {状態|じょうたい}は？",
+    "correct": "{弱|よわ}く、{時々|ときどき}{途切|とぎ}れる",
+    "wrong": [
+      "{弱|よわ}いが{途切|とぎ}れない",
+      "{強|つよ}いが{途切|とぎ}れる",
+      "{強|つよ}く{途切|とぎ}れない"
+    ],
+    "explanation": "weak は「{弱|よわ}い」。さらに {途切|とぎ}れたり {戻|もど}ったりする ことも {伝|つた}えているよ。",
+    "warn": "出典：和英辞典 JMdict 1704990（断続的、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9243"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Three wins, but only two consecutive.」○が{勝|か}ち、●が{負|ま}け。{並|なら}びは？",
+    "correct": "○○●○●",
+    "wrong": [
+      "●○○○●",
+      "○●○●○",
+      "○○○●●"
+    ],
+    "explanation": "{勝|か}ちは {合計|ごうけい}３{回|かい}。その うち {連続|れんぞく}したのは ２{回|かい}だけだよ。",
+    "warn": "出典：和英辞典 JMdict 2638800（連続的、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9244"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Their approval was tacit.」{賛成|さんせい}を どう {示|しめ}した？",
+    "correct": "{暗黙|あんもく}のうちに",
+    "wrong": [
+      "{書類|しょるい}に{署名|しょめい}して",
+      "{大声|おおごえ}で{宣言|せんげん}して",
+      "{採決|さいけつ}で{手|て}を{挙|あ}げて"
+    ],
+    "explanation": "はっきり {口|くち}に {出|だ}さなくても、{態度|たいど}などから {暗黙|あんもく}の {了解|りょうかい}が あったと {読み取|よみと}れるよ。",
+    "warn": "出典：和英辞典 JMdict 1154700（暗黙、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9245"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The list is official but provisional.」この {一覧表|いちらんひょう}は？",
+    "correct": "{公式|こうしき}だが{仮|かり}のもの",
+    "wrong": [
+      "{非公式|ひこうしき}だが{確定|かくてい}した",
+      "{公式|こうしき}で{変更|へんこう}できない",
+      "{非公式|ひこうしき}の{下書|したが}き"
+    ],
+    "explanation": "{公式|こうしき}に {出|だ}された {表|ひょう}でも、まだ {暫定|ざんてい}{版|ばん}。{後|あと}で {変|か}わる {可能性|かのうせい}が あるよ。",
+    "warn": "出典：和英辞典 JMdict 1304450（暫定、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9246"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{審判|しんぱん}に「Remain impartial even if your team plays.」どうする？",
+    "correct": "{身内|みうち}が{出|で}ても{公平|こうへい}に",
+    "wrong": [
+      "{身内|みうち}には{厳|きび}しく",
+      "{身内|みうち}の{試合|しあい}は{辞退|じたい}",
+      "{身内|みうち}には{少|すこ}し{甘|あま}く"
+    ],
+    "explanation": "{自分|じぶん}の チームの {試合|しあい}でも、どちらにも {偏|かたよ}らずに {判定|はんてい}してねと {頼|たの}まれているよ。",
+    "warn": "出典：和英辞典 JMdict 1262690（厳正、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9247"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Attendance is compulsory unless excused.」{欠席|けっせき}できるのは？",
+    "correct": "{許可|きょか}を{得|え}た{場合|ばあい}",
+    "wrong": [
+      "{許可|きょか}を{断|ことわ}られた{場合|ばあい}",
+      "{参加費|さんかひ}を{払|はら}わない{場合|ばあい}",
+      "いつでも{自由|じゆう}"
+    ],
+    "explanation": "compulsory は「{必須|ひっす}」。unless が {付|つ}いた {後|うし}ろは、{例外|れいがい}として {認|みと}められる {条件|じょうけん}だよ。",
+    "warn": "出典：和英辞典 JMdict 1487540（必須、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9248"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「An unprecedented rise, but no record high.」{初|はじ}めてなのは？",
+    "correct": "{上|あ}がり{方|かた}の{大|おお}きさ",
+    "wrong": [
+      "{到達|とうたつ}した{最高値|さいこうち}",
+      "{値|あたい}が{下落|げらく}したこと",
+      "{値|あたい}が{横|よこ}ばいのこと"
+    ],
+    "explanation": "{前例|ぜんれい}が ないのは rise の ほう。{上|あ}がった {後|あと}の {値|あたい}は {最高記録|さいこうきろく}では ないよ。",
+    "warn": "出典：和英辞典 JMdict 1393580（前代未聞、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9249"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The inn is notorious for its service.」どんな {宿|やど}？",
+    "correct": "{接客|せっきゃく}の{評判|ひょうばん}が{悪|わる}い",
+    "wrong": [
+      "{接客|せっきゃく}が{評判|ひょうばん}で{人気|にんき}",
+      "{接客|せっきゃく}はまだ{無名|むめい}",
+      "{部屋|へや}の{評判|ひょうばん}が{悪|わる}い"
+    ],
+    "explanation": "notorious は {悪|わる}い {意味|いみ}で {有名|ゆうめい}な こと。ここで {評判|ひょうばん}に なっているのは {接客|せっきゃく}だよ。",
+    "warn": "出典：和英辞典 JMdict 1575810（悪名高い、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9250"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「I'm dubious about the claim.」{主張|しゅちょう}への {態度|たいど}は？",
+    "correct": "{本当|ほんとう}かどうか{疑|うたが}う",
+    "wrong": [
+      "{確信|かくしん}を{持|も}って{支持|しじ}",
+      "{間違|まちが}いと{断定|だんてい}",
+      "{意味|いみ}を{理解|りかい}できない"
+    ],
+    "explanation": "{本当|ほんとう}かな、と {疑|うたが}いを {持|も}っているんだ。うそだと {決|き}め{付|つ}けた わけでは ないよ。",
+    "warn": "出典：和英辞典 JMdict 1479460（半信半疑、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9251"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「an involuntary movement of the eyelid」。まぶたは？",
+    "correct": "{勝手|かって}に{動|うご}いた",
+    "wrong": [
+      "{合図|あいず}のために{動|うご}かした",
+      "{動|うご}かそうにも{動|うご}かない",
+      "{手|て}で{無理|むり}に{動|うご}かされた"
+    ],
+    "explanation": "{自分|じぶん}で そうしようと {思|おも}わないのに、{体|からだ}が {動|うご}いたんだね。",
+    "warn": "出典：和英辞典 JMdict 1493260（不随意、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9252"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{化学|かがく}の {実験|じっけん}で「Use an inert gas.」どんな {気体|きたい}を {選|えら}ぶ？",
+    "correct": "{反応|はんのう}しにくい",
+    "wrong": [
+      "{燃|も}えやすい",
+      "{色|いろ}がない",
+      "{空気|くうき}より{軽|かる}い"
+    ],
+    "explanation": "ほかの {物質|ぶっしつ}と {化学反応|かがくはんのう}を {起|お}こしにくい {気体|きたい}。{見た目|みため}や {重|おも}さでは {選|えら}べないよ。",
+    "warn": "出典：和英辞典 JMdict 1491680（不活性、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9253"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The seeds are dormant, not dead.」{種|たね}の {状態|じょうたい}は？",
+    "correct": "{生|い}きて{休眠|きゅうみん}{中|ちゅう}",
+    "wrong": [
+      "{土|つち}の{中|なか}で{発芽|はつが}{中|ちゅう}",
+      "すでに{枯|か}れた",
+      "{今|いま}{盛|さか}んに{成長|せいちょう}{中|ちゅう}"
+    ],
+    "explanation": "{生|い}きているけれど、すぐには {芽|め}を {出|だ}さない {休眠|きゅうみん}{状態|じょうたい}だよ。",
+    "warn": "出典：和英辞典 JMdict 1228080（休眠、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9254"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The judge's choice seemed arbitrary.」{何|なに}を {疑|うたが}われた？",
+    "correct": "{気|き}まぐれで{決|き}めた",
+    "wrong": [
+      "{規則|きそく}に{縛|しば}られすぎた",
+      "{採決|さいけつ}に{時間|じかん}をかけた",
+      "{全員|ぜんいん}の{意見|いけん}に{従|したが}った"
+    ],
+    "explanation": "きちんとした {理由|りゆう}や {基準|きじゅん}が なく、{好|す}き{勝手|かって}に {決|き}めたように {見|み}えたんだ。",
+    "warn": "出典：和英辞典 JMdict 1566810（恣意的、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9255"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Money helps but isn't indispensable.」{お金|おかね}は {必要|ひつよう}？",
+    "correct": "{役立|やくだ}つがなくてもよい",
+    "wrong": [
+      "なければ{絶対|ぜったい}に{無理|むり}",
+      "{全|まった}く{役に立|やくにた}たない",
+      "{使|つか}ってはいけない"
+    ],
+    "explanation": "indispensable は「{欠|か}かせない」。それを isn't で {打ち消|うちけ}したんだね。",
+    "warn": "出典：和英辞典 JMdict 1491400（不可欠、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9256"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「He exploded.」が けんか{中|ちゅう}の figurative な {表現|ひょうげん}なら、{彼|かれ}は？",
+    "correct": "{激|はげ}しく{怒|おこ}った",
+    "wrong": [
+      "{体|からだ}が{爆発|ばくはつ}した",
+      "{爆発音|ばくはつおん}を{聞|き}いた",
+      "{爆発|ばくはつ}を{止|と}めた"
+    ],
+    "explanation": "たとえとして {読|よ}むんだ。{爆発|ばくはつ}した ように {一気|いっき}に {怒|いか}りが {噴き出|ふきだ}したよ。",
+    "warn": "出典：和英辞典 JMdict 1731770（比喩的、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9257"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Find the reciprocal of two thirds.」{求|もと}める {数|かず}は？",
+    "correct": "２{分|ぶん}の３",
+    "wrong": [
+      "３{分|ぶん}の２",
+      "３{分|ぶん}の１",
+      "６{分|ぶん}の１"
+    ],
+    "explanation": "{算数|さんすう}では {逆数|ぎゃくすう}の こと。３{分|ぶん}の２の {分子|ぶんし}と {分母|ぶんぼ}を {入れ替|いれか}えるよ。",
+    "warn": "出典：和英辞典 JMdict 1227120（逆数、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9258"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Double the numerator of 3/5.」ほかを {変|か}えないと {答|こた}えは？",
+    "correct": "５{分|ぶん}の６",
+    "wrong": [
+      "１０{分|ぶん}の３",
+      "１０{分|ぶん}の６",
+      "３{分|ぶん}の５"
+    ],
+    "explanation": "{分数|ぶんすう}の {上|うえ}に {書|か}く {分子|ぶんし}の こと。３だけを ２{倍|ばい}して６に するよ。",
+    "warn": "出典：和英辞典 JMdict 1503630（分子、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9259"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Find the median of 2, 4, 6, 12.」{答|こた}えの {数|かず}は？",
+    "correct": "５",
+    "wrong": [
+      "６",
+      "４",
+      "１０"
+    ],
+    "explanation": "median は {中央値|ちゅうおうち}。４{個|こ}なら、{真ん中|まんなか}の ２{個|こ}である４と６の {平均|へいきん}を {取|と}って５だよ。",
+    "warn": "出典：和英辞典 JMdict 2171000（中央値、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9260"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Draw a line perpendicular to AB.」{交|まじ}わる {角度|かくど}は？",
+    "correct": "９０{度|ど}",
+    "wrong": [
+      "３０{度|ど}",
+      "４５{度|ど}",
+      "６０{度|ど}"
+    ],
+    "explanation": "２{本|ほん}が {垂直|すいちょく}に {交|まじ}わる ように {引|ひ}くんだ。できるのは {直角|ちょっかく}だよ。",
+    "warn": "出典：和英辞典 JMdict 1370980（垂直、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9261"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Measure the circumference of the wheel.」どこを {測|はか}る？",
+    "correct": "{外側|そとがわ}を{一周|いっしゅう}した{長|なが}さ",
+    "wrong": [
+      "{中心|ちゅうしん}から{端|はじ}まで",
+      "{中心|ちゅうしん}を{通|とお}る{端|はじ}から{端|はじ}",
+      "{車輪|しゃりん}の{幅|はば}"
+    ],
+    "explanation": "{円|えん}の {周|まわ}りの {長|なが}さだよ。{直径|ちょっけい}を {測|はか}るなら {中心|ちゅうしん}を {通|とお}る {直線|ちょくせん}になるね。",
+    "warn": "出典：和英辞典 JMdict 1175860（円周、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9262"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「two isotopes of carbon」。{炭素|たんそ}の {二|ふた}つの {原子|げんし}は？",
+    "correct": "{中性子|ちゅうせいし}の{数|かず}が{違|ちが}う",
+    "wrong": [
+      "{陽子|ようし}の{数|かず}が{違|ちが}う",
+      "{元素|げんそ}の{種類|しゅるい}が{違|ちが}う",
+      "{原子番号|げんしばんごう}が{違|ちが}う"
+    ],
+    "explanation": "isotope は {同位体|どういたい}。{陽子|ようし}の {数|かず}が {同|おな}じでも、{中性子|ちゅうせいし}の {数|かず}が {違|ちが}う {原子|げんし}が あるよ。",
+    "warn": "出典：和英辞典 JMdict 1451840（同位体、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9263"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Raise the exponent from 2 to 3.」５の２{乗|じょう}は どうなる？",
+    "correct": "５の３{乗|じょう}",
+    "wrong": [
+      "３の５{乗|じょう}",
+      "６の２{乗|じょう}",
+      "５の２{乗|じょう}に３を{足|た}す"
+    ],
+    "explanation": "{同|おな}じ {数|かず}を {何回|なんかい} {かけ合|かけあ}わせるかを {示|しめ}す {指数|しすう}だよ。５は そのままだね。",
+    "warn": "出典：和英辞典 JMdict 2800350（べき指数、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9264"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「adding weight without changing buoyancy」。{変|か}わらない {力|ちから}は？",
+    "correct": "{浮力|ふりょく}",
+    "wrong": [
+      "{重力|じゅうりょく}",
+      "{摩擦力|まさつりょく}",
+      "{磁力|じりょく}"
+    ],
+    "explanation": "{重|おも}さを {足|た}しても、{水|みず}などが {物|もの}を {浮|う}かせようと {押し上|おしあ}げる {力|ちから}は {変|か}えないという {条件|じょうけん}だよ。",
+    "warn": "出典：和英辞典 JMdict 1497580（浮力、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9265"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Stress the second syllable in banana.」{強|つよ}く {読|よ}む {所|ところ}は？",
+    "correct": "{真ん中|まんなか}の na",
+    "wrong": [
+      "{最初|さいしょ}の ba",
+      "{最後|さいご}の na",
+      "{全部|ぜんぶ}を{同|おな}じ{強|つよ}さで"
+    ],
+    "explanation": "syllable は {発音|はつおん}の まとまりである {音節|おんせつ}。ba・na・na と {区切|くぎ}った ２{番目|ばんめ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1183910（音節、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9266"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{英語|えいご}の {詩|し}で「alliteration」が {目立|めだ}つ {組み合|くみあ}わせは？",
+    "correct": "wild winds",
+    "wrong": [
+      "light night",
+      "blue sky",
+      "cold ice"
+    ],
+    "explanation": "{語|ご}の {初|はじ}めの {音|おと}を そろえる {頭韻|とういん}だよ。wild と winds は {同|おな}じ {音|おと}で {始|はじ}まるね。",
+    "warn": "出典：和英辞典 JMdict 1450770（頭韻、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9267"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「NASA is an acronym.」この {呼び名|よびな}で {注目|ちゅうもく}する {点|てん}は？",
+    "correct": "{頭文字|かしらもじ}を{組み合|くみあ}わせた",
+    "wrong": [
+      "つづりを{逆|ぎゃく}にした",
+      "２{語|ご}をそのまま{重|かさ}ねた",
+      "{人|ひと}の{姓|せい}を{使|つか}った"
+    ],
+    "explanation": "{長|なが}い {名前|なまえ}の {頭文字|かしらもじ}を {集|あつ}め、{一|ひと}つの {単語|たんご}の ように {読|よ}む {略語|りゃくご}だよ。",
+    "warn": "出典：和英辞典 JMdict 1637950（頭字語、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9268"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Apply the glaze before firing.」{陶芸|とうげい}で {塗|ぬ}るのは？",
+    "correct": "うわぐすり",
+    "wrong": [
+      "{つや出|つやだ}し{用|よう}の{油|あぶら}",
+      "{接着剤|せっちゃくざい}",
+      "{型|かた}を{外|はず}すための{油|あぶら}"
+    ],
+    "explanation": "{焼|や}くと {表面|ひょうめん}で ガラスのように なる {材料|ざいりょう}だよ。firing は ここでは {焼き物|やきもの}を {焼|や}くことだね。",
+    "warn": "出典：和英辞典 JMdict 1586000（釉薬、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9269"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{工房|こうぼう}の {案内|あんない}に「a wood-fired kiln」。{何|なに}の {説明|せつめい}？",
+    "correct": "{薪|たきぎ}で{熱|ねっ}する{窯|かま}",
+    "wrong": [
+      "{木|き}で{作|つく}ったろくろ",
+      "{木|き}の{粉|こな}を{作|つく}る{機械|きかい}",
+      "{木材|もくざい}を{保管|ほかん}する{倉庫|そうこ}"
+    ],
+    "explanation": "kiln は {焼き物|やきもの}などに {使|つか}う {窯|かま}。wood-fired は {木|き}を {燃料|ねんりょう}に するという {意味|いみ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1546450（窯、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9270"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The map was drawn on parchment.」{地図|ちず}を {描|えが}いた {素材|そざい}は？",
+    "correct": "{動物|どうぶつ}の{皮|かわ}で{作|つく}った{紙|かみ}",
+    "wrong": [
+      "{草|くさ}の{茎|くき}で{作|つく}った{紙|かみ}",
+      "{薄|うす}く{削|けず}った{木|き}の{板|いた}",
+      "{麻糸|あさいと}で{織|お}った{布|ぬの}"
+    ],
+    "explanation": "{羊|ひつじ}や ヤギなどの {皮|かわ}を {薄|うす}く {加工|かこう}した {羊皮紙|ようひし}だよ。",
+    "warn": "出典：和英辞典 JMdict 1794040（羊皮紙、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9271"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「She works at a loom.」{工房|こうぼう}で {動|うご}かしているのは？",
+    "correct": "{織|お}り{機|き}",
+    "wrong": [
+      "{糸車|いとぐるま}",
+      "ミシン",
+      "{印刷機|いんさつき}"
+    ],
+    "explanation": "{布|ぬの}を {織|お}る {機械|きかい}だよ。{糸|いと}そのものを {作|つく}る {糸車|いとぐるま}とは {役割|やくわり}が {違|ちが}うね。",
+    "warn": "出典：和英辞典 JMdict 1357430（織機、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9272"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{絵の具|えのぐ}の {説明|せつめい}で「the pigment in this paint」。{指|さ}しているのは？",
+    "correct": "{色|いろ}を{出|だ}す{顔料|がんりょう}",
+    "wrong": [
+      "{粉|こな}を{固|かた}めるのり",
+      "{薄|うす}めるための{油|あぶら}",
+      "{表面|ひょうめん}を{守|まも}るニス"
+    ],
+    "explanation": "{絵の具|えのぐ}に {色|いろ}を {付|つ}ける {細|こま}かい {粉|こな}だよ。{混|ま}ぜる {油|あぶら}や のりと {区別|くべつ}しよう。",
+    "warn": "出典：和英辞典 JMdict 1217890（顔料、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9273"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Remove the pistil, not the petals.」{花|はな}から {取り除|とりのぞ}くのは？",
+    "correct": "めしべ",
+    "wrong": [
+      "{花|はな}びら",
+      "おしべ",
+      "がく"
+    ],
+    "explanation": "pistil が めしべ、petals は {花|はな}びらだよ。{残|のこ}すほうと {取り違|とりちが}えないようにね。",
+    "warn": "出典：和英辞典 JMdict 1649830（雌しべ、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9274"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The species is an omnivore.」{食べ物|たべもの}の {選び方|えらびかた}に {合|あ}うのは？",
+    "correct": "{木の実|きのみ}も{虫|むし}も{食|た}べる",
+    "wrong": [
+      "{木の実|きのみ}だけを{食|た}べる",
+      "ほかの{動物|どうぶつ}だけ{食|た}べる",
+      "{草|くさ}の{葉|は}だけ{食|た}べる"
+    ],
+    "explanation": "{植物|しょくぶつ}も {動物|どうぶつ}も {食|た}べる {雑食|ざっしょく}の {生き物|いきもの}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 2254650（雑食動物、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9275"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「She chose to abstain from voting.」{採決|さいけつ}での {行動|こうどう}は？",
+    "correct": "{投票|とうひょう}を{控|ひか}えた",
+    "wrong": [
+      "{反対票|はんたいひょう}を{投|とう}じた",
+      "{賛成票|さんせいひょう}を{投|とう}じた",
+      "{採決|さいけつ}を{中止|ちゅうし}させた"
+    ],
+    "explanation": "abstain from は「〜を {控|ひか}える」。{投票|とうひょう}しない ことを {自分|じぶん}で {選|えら}んだんだ。",
+    "warn": "出典：和英辞典 JMdict 1279060（控える、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9276"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The city may revoke the permit.」{市|し}が するかもしれない ことは？",
+    "correct": "{許可|きょか}の{取り消|とりけ}し",
+    "wrong": [
+      "{許可|きょか}の{期間|きかん}{延長|えんちょう}",
+      "{許可証|きょかしょう}の{再発行|さいはっこう}",
+      "{申請|しんせい}の{受け付|うけつ}け"
+    ],
+    "explanation": "すでに {出|だ}した {許可|きょか}を {取り消|とりけ}すことだよ。may なので まだ {確定|かくてい}していないね。",
+    "warn": "出典：和英辞典 JMdict 1326790（取り消す、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9277"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The talks precede the vote.」{予定|よてい}の {順序|じゅんじょ}は？",
+    "correct": "{話し合|はなしあ}いの{後|のち}に{投票|とうひょう}",
+    "wrong": [
+      "{投票|とうひょう}の{後|のち}に{話し合|はなしあ}い",
+      "{二|ふた}つを{同時|どうじ}に{開始|かいし}",
+      "{話し合|はなしあ}いで{投票|とうひょう}を{中止|ちゅうし}"
+    ],
+    "explanation": "{主語|しゅご}の {出来事|できごと}が {相手|あいて}より {前|まえ}に {来|く}るよ。ここでは {話し合|はなしあ}いが {先|さき}だね。",
+    "warn": "出典：和英辞典 JMdict 1388680（先立つ、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9278"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「This falls outside our jurisdiction.」{役所|やくしょ}が {扱|あつか}えない {理由|りゆう}は？",
+    "correct": "{管轄|かんかつ}の{範囲外|はんいがい}だ",
+    "wrong": [
+      "{申請|しんせい}{期限|きげん}を{過|す}ぎた",
+      "{窓口|まどぐち}が{閉|し}まった",
+      "{予算|よさん}を{使い切|つかいき}った"
+    ],
+    "explanation": "{役所|やくしょ}に {認|みと}められた {権限|けんげん}が {及|およ}ぶ {範囲|はんい}を {超|こ}えているんだね。",
+    "warn": "出典：和英辞典 JMdict 1214090（管轄、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9279"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「They will impose a tax on imports.」{税金|ぜいきん}は どうなる？",
+    "correct": "{輸入品|ゆにゅうひん}に{課|か}す",
+    "wrong": [
+      "{輸入品|ゆにゅうひん}には{免除|めんじょ}",
+      "{輸出品|ゆしゅつひん}に{課|か}す",
+      "{輸出品|ゆしゅつひん}には{免除|めんじょ}"
+    ],
+    "explanation": "impose は {税|ぜい}などを {課|か}すこと。{対象|たいしょう}は {外国|がいこく}から {入|はい}ってくる imports だよ。",
+    "warn": "出典：和英辞典 JMdict 1195720（課す、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9280"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「You may retain a copy, but return the original.」{手元|てもと}に {残|のこ}せるのは？",
+    "correct": "{写|うつ}しだけ",
+    "wrong": [
+      "{原本|げんぽん}だけ",
+      "{原本|げんぽん}も{写|うつ}しも",
+      "どちらも{残|のこ}せない"
+    ],
+    "explanation": "retain は そのまま {持|も}っておく こと。{原本|げんぽん}は {返|かえ}し、{写|うつ}しは {保管|ほかん}できるね。",
+    "warn": "出典：和英辞典 JMdict 1513250（保つ、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9281"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Do not disclose the source.」{記者|きしゃ}が {守|まも}るべき ことは？",
+    "correct": "{情報源|じょうほうげん}を{明|あ}かさない",
+    "wrong": [
+      "{記事|きじ}を{書き直|かきなお}さない",
+      "{情報源|じょうほうげん}を{疑|うたが}わない",
+      "{取材|しゅざい}{記録|きろく}を{残|のこ}さない"
+    ],
+    "explanation": "disclose は {隠|かく}れていた ことを {明|あき}らかに する {意味|いみ}。{情報|じょうほう}の {出|で}どころを {伏|ふ}せるんだ。",
+    "warn": "出典：和英辞典 JMdict 1532220（明かす、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9282"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「We lack a quorum.」{会議|かいぎ}で {決議|けつぎ}に {進|すす}めない {理由|りゆう}は？",
+    "correct": "{出席者|しゅっせきしゃ}の{数|かず}が{足|た}りない",
+    "wrong": [
+      "{賛成票|さんせいひょう}が{半数|はんすう}に{届|とど}かない",
+      "{議案|ぎあん}を{誰|だれ}も{出|だ}していない",
+      "{司会者|しかいしゃ}が{決|き}まらない"
+    ],
+    "explanation": "{会議|かいぎ}や {議決|ぎけつ}を {成立|せいりつ}させるのに {必要|ひつよう}な {最低|さいてい}の {人数|にんずう}を {定足数|ていそくすう}と {呼|よ}ぶよ。",
+    "warn": "出典：和英辞典 JMdict 1435720（定足数、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9283"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{裁判|さいばん}の「the jury's verdict」。{陪審員|ばいしんいん}が {出|だ}した ものは？",
+    "correct": "{評決|ひょうけつ}",
+    "wrong": [
+      "{証拠品|しょうこひん}",
+      "{質問状|しつもんじょう}",
+      "{逮捕状|たいほじょう}"
+    ],
+    "explanation": "{陪審員|ばいしんいん}たちが {話し合|はなしあ}って、{有罪|ゆうざい}か どうか などを {決|き}めた {結論|けつろん}だよ。",
+    "warn": "出典：和英辞典 JMdict 1490050（評決、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9284"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{民事裁判|みんじさいばん}で「the plaintiff」。{誰|だれ}の こと？",
+    "correct": "{訴|うった}えを{起|お}こした{人|ひと}",
+    "wrong": [
+      "{訴|うった}えられた{人|ひと}",
+      "{判決|はんけつ}を{下|くだ}す{人|ひと}",
+      "{証言|しょうげん}に{来|き}た{人|ひと}"
+    ],
+    "explanation": "{裁判所|さいばんしょ}に {訴|うった}え{出|で}た {人|ひと}を {日本語|にほんご}では {原告|げんこく}と {呼|よ}ぶよ。",
+    "warn": "出典：和英辞典 JMdict 1261400（原告、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9285"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{証人|しょうにん}が「charged with perjury」。{何|なに}を した {疑|うたが}い？",
+    "correct": "{誓|ちか}った{上|うえ}でうそを{証言|しょうげん}",
+    "wrong": [
+      "{他人|たにん}の{金|かね}を{使い込|つかいこ}み",
+      "{文書|ぶんしょ}を{偽造|ぎぞう}した",
+      "{裁判|さいばん}への{出席|しゅっせき}を{断|ことわ}った"
+    ],
+    "explanation": "{法廷|ほうてい}などで {真実|しんじつ}を {話|はな}すと {誓|ちか}いながら、わざと うそを {述|の}べる {偽証|ぎしょう}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1224510（偽証、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9286"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{条約|じょうやく}が「signed but awaiting ratification」。どこまで {進|すす}んだ？",
+    "correct": "{署名|しょめい}{済|ず}みで{批准|ひじゅん}{待|ま}ち",
+    "wrong": [
+      "{批准|ひじゅん}{済|ず}みで{署名|しょめい}{待|ま}ち",
+      "{交渉|こうしょう}{開始|かいし}を{待|ま}っている",
+      "{署名|しょめい}も{批准|ひじゅん}も{済|す}んだ"
+    ],
+    "explanation": "{署名|しょめい}は {済|す}んだよ。{その後|そのご}、{国|くに}が {正式|せいしき}に {認|みと}める {手続|てつづ}きを {待|ま}っているんだ。",
+    "warn": "出典：和英辞典 JMdict 1483390（批准、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9287"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「He used land as collateral.」{お金|おかね}を {借|か}りたとき、{土地|とち}は？",
+    "correct": "{担保|たんぽ}にした",
+    "wrong": [
+      "{売却|ばいきゃく}した",
+      "{寄付|きふ}した",
+      "{借|か}りた{金|かね}で{買|か}った"
+    ],
+    "explanation": "{借|か}りた {お金|おかね}を {返|かえ}せない {場合|ばあい}に {備|そな}えて、{土地|とち}を {保証|ほしょう}として {差し出|さしだ}したんだね。",
+    "warn": "出典：和英辞典 JMdict 2150570（担保物件、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9288"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The company paid its creditors.」{お金|おかね}を {受け取|うけと}ったのは？",
+    "correct": "{会社|かいしゃ}に{債権|さいけん}がある{側|がわ}",
+    "wrong": [
+      "{会社|かいしゃ}から{お金|おかね}を{借|か}りた{側|がわ}",
+      "{会社|かいしゃ}の{新入社員|しんにゅうしゃいん}",
+      "{会社|かいしゃ}の{顧客|こきゃく}{全員|ぜんいん}"
+    ],
+    "explanation": "creditor は {代金|だいきん}などを {受け取|うけと}る {権利|けんり}を {持|も}つ {側|がわ}。{支払|しはら}う {義務|ぎむ}が ある {側|がわ}と {区別|くべつ}しよう。",
+    "warn": "出典：和英辞典 JMdict 1292090（債権者、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9289"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The treasurer admitted embezzlement.」{会計係|かいけいがかり}が {認|みと}めたのは？",
+    "correct": "{預|あず}かった{お金|おかね}の{横領|おうりょう}",
+    "wrong": [
+      "{領収書|りょうしゅうしょ}の{偽造|ぎぞう}",
+      "{計算上|けいさんじょう}のミス",
+      "{会費|かいひ}の{払|はら}い{忘|わす}れ"
+    ],
+    "explanation": "{管理|かんり}を {任|まか}された {お金|おかね}などを、{自分|じぶん}の ものに してしまう ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1181130（横領、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9290"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a budget surplus」で {年度|ねんど}が {終|お}わった。{収支|しゅうし}は？",
+    "correct": "{黒字|くろじ}",
+    "wrong": [
+      "{赤字|あかじ}",
+      "ちょうど{同額|どうがく}",
+      "まだ{不明|ふめい}"
+    ],
+    "explanation": "{使|つか}った {お金|おかね}より {入|はい}った {お金|おかね}の ほうが {多|おお}く、{余|あま}りが {出|で}たんだね。",
+    "warn": "出典：和英辞典 JMdict 1287710（黒字、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9291"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a partial exemption from tuition」。{学費|がくひ}は どうなる？",
+    "correct": "{一部|いちぶ}{免除|めんじょ}になる",
+    "wrong": [
+      "{全額|ぜんがく}{免除|めんじょ}になる",
+      "{全額|ぜんがく}を{後|あと}で{払|はら}う",
+      "{一部|いちぶ}を{前払|まえばら}いする"
+    ],
+    "explanation": "exemption は {払|はら}う {義務|ぎむ}を {免|まぬか}れる こと。partial が {付|つ}くから {一部|いちぶ}だけだよ。",
+    "warn": "出典：和英辞典 JMdict 1533200（免除、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9292"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a government subsidy, not a loan」。{何|なに}を {受け取|うけと}った？",
+    "correct": "{政府|せいふ}からの{助成金|じょせいきん}",
+    "wrong": [
+      "{銀行|ぎんこう}からの{融資|ゆうし}",
+      "{政府|せいふ}からの{借金|しゃっきん}",
+      "{政府|せいふ}への{寄付|きふ}の{領収書|りょうしゅうしょ}"
+    ],
+    "explanation": "{活動|かつどう}を {助|たす}ける ための {お金|おかね}だよ。{返|かえ}す {約束|やくそく}で {借|か}りた {お金|おかね}では ないんだね。",
+    "warn": "出典：和英辞典 JMdict 1344710（助成金、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9293"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Add a bibliography after the last chapter.」{最後|さいご}の{章|しょう}の {後|あと}に {何|なに}を {足|た}す？",
+    "correct": "{参考文献|さんこうぶんけん}の{一覧|いちらん}",
+    "wrong": [
+      "{本文|ほんぶん}の{要約|ようやく}",
+      "{著者|ちょしゃ}の{略歴|りゃくれき}",
+      "{専門用語|せんもんようご}の{説明|せつめい}"
+    ],
+    "explanation": "{本|ほん}や {論文|ろんぶん}を {書|か}くときに {参考|さんこう}にした {資料|しりょう}の {名前|なまえ}などを {並|なら}べた ものだよ。",
+    "warn": "出典：和英辞典 JMdict 2178720（参考文献一覧、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9294"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{英語|えいご}の {作文|さくぶん}で「Use a simile.」たとえ{方|かた}が {合|あ}うのは？",
+    "correct": "{雲|くも}は{綿|わた}のようだ",
+    "wrong": [
+      "{雲|くも}は{空|そら}の{綿|わた}だ",
+      "{雲|くも}が{広|ひろ}がった",
+      "{雲|くも}は{大|おお}きく{白|しろ}い"
+    ],
+    "explanation": "「〜のようだ」と {何|なに}かに たとえる {直喩|ちょくゆ}だよ。{英語|えいご}では like や as などを {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1431630（直喩、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9295"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{新聞|しんぶん}で「a brief obituary for the poet」を {読|よ}んだ。{詩人|しじん}に {関|かん}する どんな {記事|きじ}？",
+    "correct": "{亡|な}くなった{知|し}らせ",
+    "wrong": [
+      "{新作|しんさく}の{書評|しょひょう}",
+      "{受賞|じゅしょう}の{知|し}らせ",
+      "{休筆|きゅうひつ}の{理由|りゆう}"
+    ],
+    "explanation": "{亡|な}くなった {人|ひと}の {生涯|しょうがい}や {業績|ぎょうせき}などを {紹介|しょうかい}する {記事|きじ}だよ。brief は {短|みじか}いという {意味|いみ}だね。",
+    "warn": "出典：和英辞典 JMdict 1572550（訃報、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9296"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{歴史|れきし}の {本|ほん}で「an armistice, not a peace treaty」。{何|なに}が {結|むす}ばれた？",
+    "correct": "{休戦|きゅうせん}の{取り決|とりき}め",
+    "wrong": [
+      "{正式|せいしき}な{講和条約|こうわじょうやく}",
+      "{軍事同盟|ぐんじどうめい}",
+      "{貿易協定|ぼうえききょうてい}"
+    ],
+    "explanation": "ひとまず {戦|たたか}いを {止|と}める {合意|ごうい}だよ。{戦争|せんそう}の {終結|しゅうけつ}を {決|き}める {講和条約|こうわじょうやく}と {区別|くべつ}しているね。",
+    "warn": "出典：和英辞典 JMdict 1227890（休戦、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9297"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a conifer that sheds all its needles in autumn」。どんな {木|き}？",
+    "correct": "{落葉性|らくようせい}の{針葉樹|しんようじゅ}",
+    "wrong": [
+      "{落葉性|らくようせい}の{広葉樹|こうようじゅ}",
+      "{常緑|じょうりょく}の{針葉樹|しんようじゅ}",
+      "{常緑|じょうりょく}の{広葉樹|こうようじゅ}"
+    ],
+    "explanation": "conifer は {針葉樹|しんようじゅ}。{針|はり}のような {葉|は}を {落|お}とす カラマツなどが {当|あ}てはまるよ。",
+    "warn": "出典：和英辞典 JMdict 1768840（針葉樹、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9298"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a crack in the left hind hoof」。{馬|うま}の どこに ひびが {入|はい}った？",
+    "correct": "{左|ひだり}{後|うし}ろ{脚|あし}のひづめ",
+    "wrong": [
+      "{左前|ひだりまえ}{脚|あし}のひづめ",
+      "{右|みぎ}{後|うし}ろ{脚|あし}のひづめ",
+      "{左|ひだり}{後|うし}ろ{脚|あし}の{膝|ひざ}"
+    ],
+    "explanation": "hind は {後|うし}ろの、hoof は {硬|かた}い ひづめの こと。{左|ひだり}の {後|うし}ろ{脚|あし}の {先|さき}を {調|しら}べるよ。",
+    "warn": "出典：和英辞典 JMdict 1436750（蹄、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9299"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Light delayed germination.」{光|ひかり}を {当|あ}てると {何|なに}が {遅|おく}れた？",
+    "correct": "{種|たね}から{芽|め}が{出|で}ること",
+    "wrong": [
+      "つぼみが{開|ひら}くこと",
+      "{果実|かじつ}が{熟|じゅく}すこと",
+      "{花粉|かふん}が{運|はこ}ばれること"
+    ],
+    "explanation": "{種|たね}の {中|なか}の {小|ちい}さな {植物|しょくぶつ}が {育|そだ}ち{始|はじ}める {発芽|はつが}の こと。delayed なので {遅|おそ}くなったんだね。",
+    "warn": "出典：和英辞典 JMdict 1477190（発芽、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9300"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a fortnight and three more days」。{旅行|りょこう}の{日数|にっすう}は？",
+    "correct": "１７{日間|にちかん}",
+    "wrong": [
+      "{１０日間|とおかかん}",
+      "１５{日間|にちかん}",
+      "{２４日間|にじゅうよっかかん}"
+    ],
+    "explanation": "{英国|えいこく}などで {使|つか}う fortnight は ２{週間|しゅうかん}、つまり{１４日間|じゅうよっかかん}。さらに{３日|みっか}を {足|た}すよ。",
+    "warn": "出典：和英辞典 JMdict 1461990（二週間、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9301"
+  },
+  {
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a canal for irrigation, not transport」。{水路|すいろ}を {造|つく}る {主|おも}な {目的|もくてき}は？",
+    "correct": "{田畑|たはた}に{水|みず}を{引|ひ}く",
+    "wrong": [
+      "{船|ふね}で{作物|さくもつ}を{運|はこ}ぶ",
+      "{田畑|たはた}の{余分|よぶん}な{水|みず}を{抜|ぬ}く",
+      "{生活排水|せいかつはいすい}を{流|なが}す"
+    ],
+    "explanation": "{農地|のうち}に {水|みず}を {送|おく}る {灌漑|かんがい}の ことだよ。{船|ふね}での {輸送|ゆそう}や、{余分|よぶん}な {水|みず}を {抜|ぬ}く {排水|はいすい}とは {違|ちが}うよ。",
+    "warn": "出典：和英辞典 JMdict 1213270（灌漑、jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-eigo-9302"
+  }
+]

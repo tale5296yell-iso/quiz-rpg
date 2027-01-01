@@ -1,0 +1,3166 @@
+[
+  {
+    "draftId": "draft-rika-9101",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{液体|えきたい}の {性質|せいしつ}を {表|あらわ}す「ポアズ」。{何|なん}の {単位|たんい}？",
+    "correct": "{粘度|ねんど}",
+    "wrong": [
+      "{密度|みつど}",
+      "{表面張力|ひょうめんちょうりょく}",
+      "{蒸気圧|じょうきあつ}"
+    ],
+    "explanation": "{水|みず}と はちみつを {比|くら}べて みよう。とろりと して {流|なが}れにくい はちみつの {方|ほう}が、{粘度|ねんど}は {大|おお}きいよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2493060,1469750 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9102",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{星図|せいず}で エリダヌス{座|ざ}の アルファ{星|せい}を {探|さが}すよ。どの {星|ほし}？",
+    "correct": "アケルナル",
+    "wrong": [
+      "アルデバラン",
+      "レグルス",
+      "ポラリス"
+    ],
+    "explanation": "エリダヌス{座|ざ}は {川|かわ}を {描|えが}いた {星座|せいざ}だよ。アルデバランは おうし{座|ざ}の アルファ{星|せい}なんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2832105,2167460,2176720 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9103",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{元素記号|げんそきごう}が「Tm」の {金属|きんぞく}は？",
+    "correct": "ツリウム",
+    "wrong": [
+      "テルビウム",
+      "タリウム",
+      "トリウム"
+    ],
+    "explanation": "{英語|えいご}では thulium と {書|か}くよ。よく {似|に}た タリウムの {記号|きごう}は Tl なんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1078500,1076440,1080240,1086490 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9104",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{鉱物|こうぶつ}の {標本|ひょうほん}に「ドロマイト」と あるよ。{和名|わめい}は どれ？",
+    "correct": "{白雲石|はくうんせき}",
+    "wrong": [
+      "{曹長石|そうちょうせき}",
+      "{天青石|てんせいせき}",
+      "{緑柱石|りょくちゅうせき}"
+    ],
+    "explanation": "{同|おな}じ {鉱物|こうぶつ}を「{苦灰石|くかいせき}」と {呼|よ}ぶことも あるよ。{標本|ひょうほん}の {名前|なまえ}を {見比|みくら}べて みよう。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2483400,1841580,1640470 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9105",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{音響学|おんきょうがく}で「ソーン」を {使|つか}って {表|あらわ}すのは？",
+    "correct": "{音|おと}の {大|おお}きさ",
+    "wrong": [
+      "{音|おと}の {高|たか}さ",
+      "{音|おと}の {速|はや}さ",
+      "{音|おと}の {波長|はちょう}"
+    ],
+    "explanation": "ポイントは、{耳|みみ}で どれだけ {大|おお}きく {聞|き}こえたかだよ。{人|ひと}の {感覚|かんかく}を もとに した {単位|たんい}なんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2603010 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9106",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{恒星|こうせい}の ハダルは、どの {星座|せいざ}の ベータ{星|せい}？",
+    "correct": "ケンタウルス{座|ざ}",
+    "wrong": [
+      "みなみじゅうじ{座|ざ}",
+      "はくちょう{座|ざ}",
+      "ケフェウス{座|ざ}"
+    ],
+    "explanation": "この {星座|せいざ}の アルファ{星|せい}には、リギルケンタウルスという {名前|なまえ}も あるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1095900,1963790,1141150 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9107",
+    "genre": "rika",
+    "stars": 5,
+    "text": "ロジウムの {元素記号|げんそきごう}は どれ？",
+    "correct": "Rh",
+    "wrong": [
+      "Ru",
+      "Rb",
+      "Re"
+    ],
+    "explanation": "{英語|えいご}の rhodium の {頭|あたま}の 2{文字|もじ}だよ。Ru は ルテニウム、Re は レニウムを {表|あらわ}すんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1147380,1144090,1145700,1144160 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9108",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{金属|きんぞく}の {中|なか}で {電子|でんし}が {集団|しゅうだん}で {振動|しんどう}するよ。この {振動|しんどう}を {量子化|りょうしか}した {準粒子|じゅんりゅうし}は？",
+    "correct": "プラズモン",
+    "wrong": [
+      "フォノン",
+      "ニュートリノ",
+      "ミュオン"
+    ],
+    "explanation": "たくさんの {電子|でんし}が まとまって ゆれる「プラズマ{振動|しんどう}」を、{粒|つぶ}のように {扱|あつか}うんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2257330,1554680 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9109",
+    "genre": "rika",
+    "stars": 5,
+    "text": "「{小望月|こもちづき}」は {旧暦|きゅうれき}で {何日|なんにち}の {夜|よる}の {月|つき}？",
+    "correct": "{14日|じゅうよっか}",
+    "wrong": [
+      "{16日|じゅうろくにち}",
+      "{17日|じゅうしちにち}",
+      "{19日|じゅうくにち}"
+    ],
+    "explanation": "{旧暦|きゅうれき}の {15日|じゅうごにち}の {月|つき}を「{望月|もちづき}」と {呼|よ}ぶよ。その {前|まえ}の {晩|ばん}の {月|つき}に「{小|こ}」を {付|つ}けるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2569480,1519680 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9110",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{眼鏡|めがね}の レンズの {屈折力|くっせつりょく}を {表|あらわ}す {単位|たんい}は？",
+    "correct": "ジオプトリー",
+    "wrong": [
+      "ステラジアン",
+      "オングストローム",
+      "カンデラ"
+    ],
+    "explanation": "レンズが {光|ひかり}を {曲|ま}げる {強|つよ}さを {表|あらわ}すよ。ディオプターという {呼|よ}び{方|かた}も あるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1064550,2483170 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9111",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{鉱物|こうぶつ}の {磁鉄鉱|じてっこう}を カタカナで {呼|よ}ぶと どれ？",
+    "correct": "マグネタイト",
+    "wrong": [
+      "マグネサイト",
+      "ヘマタイト",
+      "アズライト"
+    ],
+    "explanation": "{似|に}た {名前|なまえ}の マグネサイトは {菱苦土石|りょうくどせき}、ヘマタイトは {赤鉄鉱|せきてっこう}の ことだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1635310,2489110,2489100,2781380,2487000,1829330 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-9112",
+    "genre": "rika",
+    "stars": 5,
+    "text": "ペルセウス{座|ざ}の ベータ{星|せい}として {知|し}られる {星|ほし}は？",
+    "correct": "アルゴル",
+    "wrong": [
+      "アルビレオ",
+      "リゲル",
+      "カストル"
+    ],
+    "explanation": "ほかの {星座|せいざ}の ベータ{星|せい}も {見|み}て みよう。はくちょう{座|ざ}では アルビレオ、オリオン{座|ざ}では リゲルだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1019320,1019490,2571980,2832097 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "0℃の {氷|こおり}が 0℃の {水|みず}に {変|か}わるとき、{吸収|きゅうしゅう}する {熱|ねつ}は？",
+    "correct": "{融解熱|ゆうかいねつ}",
+    "wrong": [
+      "{蒸発熱|じょうはつねつ}",
+      "{凝縮|ぎょうしゅく}{熱|ねつ}",
+      "{燃焼|ねんしょう}{熱|ねつ}"
+    ],
+    "explanation": "{温度|おんど}が {上|あ}がらなくても、{氷|こおり}が とけるには {熱|ねつ}が いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1717350 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9201"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{気体|きたい}の {分子|ぶんし}の {運動|うんどう}や {分子|ぶんし}{同士|どうし}の {力|ちから}による エネルギーを まとめて {何|なに}という？",
+    "correct": "{内部|ないぶ}エネルギー",
+    "wrong": [
+      "{電力|でんりょく}",
+      "{仕事率|しごとりつ}",
+      "{比熱|ひねつ}"
+    ],
+    "explanation": "{容器|ようき}が {止|と}まって いても、{中|なか}の {分子|ぶんし}は {飛び回|とびまわ}って いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2233270 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9202"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "エンジンが {受け取|うけと}った {熱|ねつ}は 1000ジュール。{正味|しょうみ}の {仕事|しごと}が 300ジュールなら {熱効率|ねつこうりつ}は？",
+    "correct": "30％",
+    "wrong": [
+      "70％",
+      "3％",
+      "300％"
+    ],
+    "explanation": "{仕事|しごと}に {変|か}えられた {割合|わりあい}を {求|もと}めるよ。300を 1000で {割|わ}ると 0.3だね。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1638090 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9203"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{一定|いってい}の {向|む}きに 5ニュートンの {力|ちから}を 3{秒間|びょうかん} {加|くわ}えたよ。{力積|りきせき}の {大|おお}きさは？",
+    "correct": "15ニュートン{秒|びょう}",
+    "wrong": [
+      "2ニュートン{秒|びょう}",
+      "8ニュートン{秒|びょう}",
+      "125ニュートン{秒|びょう}"
+    ],
+    "explanation": "{一定|いってい}の {力|ちから}なら、{力|ちから}の {大|おお}きさに {時間|じかん}を かけるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2832326 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9204"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{円|えん}の {上|うえ}を {一定|いってい}の {速|はや}さで {回|まわ}る {点|てん}を、{真横|まよこ}から {見|み}たときの {往復|おうふく}{運動|うんどう}は？",
+    "correct": "{単振動|たんしんどう}",
+    "wrong": [
+      "{自由落下|じゆうらっか}",
+      "{等速|とうそく}{直線運動|ちょくせんうんどう}",
+      "{放|ほう}{物|もの}{運動|うんどう}"
+    ],
+    "explanation": "{横|よこ}からは {直線|ちょくせん}{上|じょう}を {行き来|いきき}して {見|み}えるよ。{両端|りょうたん}で {止|と}まり、{中央|ちゅうおう}で {最|もっと}も {速|はや}くなるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1417630 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9205"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "ばねを {伝|つた}わる「{疎密波|そみつは}」。ばねが {振動|しんどう}する {向|む}きと {波|なみ}の {進|すす}む {向|む}きの {関係|かんけい}は？",
+    "correct": "{平行|へいこう}",
+    "wrong": [
+      "{直角|ちょっかく}",
+      "45{度|ど}",
+      "60{度|ど}"
+    ],
+    "explanation": "{押|お}し{縮|ちぢ}めた {所|ところ}と {伸|の}びた {所|ところ}が {順|じゅん}に {伝|つた}わるよ。こうした {波|なみ}は {縦波|たてなみ}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1709470,2846357 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9206"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{右|みぎ}に {進|すす}む {波|なみ}で、ひもの {各|かく}{点|てん}は {上下|じょうげ}に {揺|ゆ}れるよ。{振動|しんどう}の {向|む}きから {分類|ぶんるい}すると？",
+    "correct": "{横波|よこなみ}",
+    "wrong": [
+      "{縦波|たてなみ}",
+      "{疎密波|そみつは}",
+      "{圧縮|あっしゅく}{波|は}"
+    ],
+    "explanation": "{振動|しんどう}の {向|む}きが {波|なみ}の {進|すす}む {向|む}きと {直角|ちょっかく}だね。{縦|たて}と {横|よこ}は {地面|じめん}を {基準|きじゅん}に しないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1180970 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9207"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{弦|つる}を {伝|つた}わる {波|なみ}と {反射|はんしゃ}した {波|なみ}が {重|かさ}なり、{節|ふし}の {位置|いち}が {動|うご}かない {波|なみ}は？",
+    "correct": "{定常波|ていじょうは}",
+    "wrong": [
+      "{進行波|しんこうは}",
+      "{衝撃波|しょうげきは}",
+      "{孤立|こりつ}{波|は}"
+    ],
+    "explanation": "{弦|つる}の {同|おな}じ {場所|ばしょ}が ずっと {止|と}まって いて、その {間|あいだ}が {大|おお}きく {揺|ゆ}れるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1943130 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9208"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{水|みず}から {空気|くうき}へ {光|ひかり}を {当|あ}てたよ。{屈折角|くっせつかく}が 90{度|ど}に なるときの {入射角|にゅうしゃかく}を {何|なに}という？",
+    "correct": "{臨界角|りんかいかく}",
+    "wrong": [
+      "{偏角|へんかく}",
+      "{仰角|ぎょうかく}",
+      "{俯角|ふかく}"
+    ],
+    "explanation": "この {角度|かくど}を こえると、{光|ひかり}は {水面|すいめん}で {全反射|ぜんはんしゃ}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2226090 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9209"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{凸レンズ|とつれんず}で {遠|とお}くの {木|き}を {紙|かみ}に {映|うつ}したよ。{光|ひかり}が {実際|じっさい}に {集|あつ}まって できた {像|ぞう}の {分類|ぶんるい}は？",
+    "correct": "{倒立|とうりつ}{実像|じつぞう}",
+    "wrong": [
+      "{正立|せいりつ}{実像|じつぞう}",
+      "{倒立|とうりつ}{虚像|きょぞう}",
+      "{正立|せいりつ}{虚像|きょぞう}"
+    ],
+    "explanation": "{上下|じょうげ}が {逆|ぎゃく}だから {倒立|とうりつ}だよ。{紙|かみ}の {上|うえ}に {光|ひかり}が {集|あつ}まって できるのが {実像|じつぞう}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1635360 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9210"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{回路|かいろ}を {貫|つらぬ}く {磁束|じそく}が {変|か}わると、{電圧|でんあつ}が {生|しょう}じる {現象|げんしょう}は？",
+    "correct": "{電磁誘導|でんじゆうどう}",
+    "wrong": [
+      "{静電誘導|せいでんゆうどう}",
+      "{電気分解|でんきぶんかい}",
+      "{電離|でんり}"
+    ],
+    "explanation": "{磁石|じしゃく}を コイルに {近|ちか}づけたり {遠|とお}ざけたり すると {起|お}こるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2089680 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11488572-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9211"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{電池|でんち}の「{起電力|きでんりょく}」を {比|くら}べるとき、{数値|すうち}に {付|つ}ける {単位|たんい}は？",
+    "correct": "ボルト",
+    "wrong": [
+      "ニュートン",
+      "アンペア",
+      "ワット"
+    ],
+    "explanation": "{名前|なまえ}に「{力|ちから}」と あるけれど、{電池|でんち}では {電流|でんりゅう}が {流|なが}れて いないときの {電圧|でんあつ}に {当|あ}たるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1795600 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11543971-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9212"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{金属|きんぞく}の {中|なか}で、{特定|とくてい}の {原子|げんし}に しばられず {電気|でんき}を {運|はこ}ぶ {粒|つぶ}は？",
+    "correct": "{自由電子|じゆうでんし}",
+    "wrong": [
+      "{陽子|ようし}",
+      "{中性子|ちゅうせいし}",
+      "{陽|ひ}イオン"
+    ],
+    "explanation": "{金属|きんぞく}の {中|なか}には {動|うご}き{回|まわ}れる {電子|でんし}が あるよ。{電圧|でんあつ}を かけると {流|なが}れが できるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2421810 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09308554-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9213"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{太|ふと}さや {長|なが}さが {違|ちが}う {針金|はりがね}でも、{同|おな}じ {材質|ざいしつ}で {同|おな}じ {温度|おんど}なら {基本的|きほんてき}に {等|ひと}しい {値|ね}は？",
+    "correct": "{抵抗率|ていこうりつ}",
+    "wrong": [
+      "{電気抵抗|でんきていこう}",
+      "{質量|しつりょう}",
+      "{表面積|ひょうめんせき}"
+    ],
+    "explanation": "{抵抗率|ていこうりつ}は {比抵抗|ひていこう}とも いうよ。{針金|はりがね}の {形|かたち}の {影響|えいきょう}を {除|のぞ}いた {電気|でんき}の {通|とお}りにくさだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2437540 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9214"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{原子|げんし}の {電子|でんし}が {入|はい}る「K{殻|から}、L{殻|から}、M{殻|から}」。{最|もっと}も {内側|うちがわ}から {順|じゅん}に {並|なら}べると？",
+    "correct": "K→L→M",
+    "wrong": [
+      "M→L→K",
+      "L→K→M",
+      "K→M→L"
+    ],
+    "explanation": "{電子|でんし}の {入|はい}る {層|そう}を {電子殻|でんしかく}と いうよ。{内側|うちがわ}から アルファベットの {順|じゅん}に {名前|なまえ}が {付|つ}くんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1443410 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9215"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{水分|すいぶん}{子|こ}では {酸素|さんそ}{側|がわ}が {少|すこ}し マイナス、{水素|すいそ}{側|がわ}が {少|すこ}し プラスだよ。この {偏|かたよ}りを {何|なに}という？",
+    "correct": "{極性|きょくせい}",
+    "wrong": [
+      "{電離|でんり}",
+      "{磁性|じせい}",
+      "{放射性|ほうしゃせい}"
+    ],
+    "explanation": "{分子|ぶんし}{全体|ぜんたい}では {電気|でんき}が {つり合|つりあ}って いても、{場所|ばしょ}によって {偏|かたよ}りが あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1240350 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9216"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{結合|けつごう}した {原子|げんし}が、{共有|きょうゆう}する {電子|でんし}を {自分|じぶん}の {方|ほう}に {引き寄|ひきよ}せる {強|つよ}さの {目安|めやす}は？",
+    "correct": "{電気陰性度|でんきいんせいど}",
+    "wrong": [
+      "{原子量|げんしりょう}",
+      "イオン{半径|はんけい}",
+      "{質量数|しつりょうすう}"
+    ],
+    "explanation": "{二|ふた}つの {原子|げんし}の うち、この {値|ね}が {大|おお}きい {方|ほう}に {電子|でんし}が {偏|かたよ}りやすいよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1765790 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 04951690-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.attribute.yaml",
+    "draftId": "draft-rika-9217"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{同|おな}じ モル{濃度|のうど}の {薄|うす}い {塩酸|えんさん}と {酢酸|さくさん}{水溶液|すいようえき}。{水素|すいそ}イオンの {濃度|のうど}を {比|くら}べると？",
+    "correct": "{前者|ぜんしゃ}が{高|たか}い",
+    "wrong": [
+      "{後者|こうしゃ}が{高|たか}い",
+      "{必|かなら}ず{同|おな}じ",
+      "どちらもゼロ"
+    ],
+    "explanation": "{塩酸|えんさん}は {強酸|きょうさん}で、ほとんどが イオンに {分|わ}かれるよ。{酢酸|さくさん}は {一部|いちぶ}だけが {分|わ}かれる {弱酸|じゃくさん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1950920,1828090 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9218"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{薄|うす}い {水溶液|すいようえき}の pHが 5から 3に {下|さ}がったよ。{水素|すいそ}イオン{濃度|のうど}は およそ どう なった？",
+    "correct": "100{倍|ばい}",
+    "wrong": [
+      "2{倍|ばい}",
+      "10{倍|ばい}",
+      "100{分|ぶん}の1"
+    ],
+    "explanation": "pHが 1{下|さ}がると {約|やく}10{倍|ばい}。2{下|さ}がったので 10{倍|ばい}の さらに 10{倍|ばい}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2830086 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 05046261-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.attribute.yaml",
+    "draftId": "draft-rika-9219"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{水|みず}が 0.5モル あるよ。{水分|すいぶん}{子|こ}は およそ {何個|なんこ}？",
+    "correct": "3×10の23{乗|じょう}",
+    "wrong": [
+      "6×10の23{乗|じょう}",
+      "3×10の22{乗|じょう}",
+      "12×10の23{乗|じょう}"
+    ],
+    "explanation": "アボガドロ{定数|ていすう}を {使|つか}うよ。1モルで {約|やく}6×10の23{乗|じょう}{個|こ}だから、その {半分|はんぶん}だね。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2164550 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13607022-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.quantity.yaml",
+    "draftId": "draft-rika-9220"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{密閉|みっぺい}した {容器|ようき}で {正|せい}{反応|はんのう}と {逆|ぎゃく}{反応|はんのう}が {化学平衡|かがくへいこう}に {達|たっ}したよ。{等|ひと}しく なったのは？",
+    "correct": "{反応|はんのう}の{速|はや}さ",
+    "wrong": [
+      "{物質|ぶっしつ}の{質量|しつりょう}",
+      "{分子|ぶんし}の{数|かず}",
+      "{物質|ぶっしつ}の{濃度|のうど}"
+    ],
+    "explanation": "{行|い}きと {帰|かえ}りが {同|おな}じ {速|はや}さだから、{反応|はんのう}は {続|つづ}いても {見|み}かけの {量|りょう}は {変|か}わらないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1974290 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13467370-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9221"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{反応|はんのう}{物|ぶつ}より {生成|せいせい}{物|ぶつ}の エネルギーが {低|ひく}く、{差|さ}が {熱|ねつ}として {出|で}る {化学反応|かがくはんのう}は？",
+    "correct": "{発熱反応|はつねつはんのう}",
+    "wrong": [
+      "{吸熱反応|きゅうねつはんのう}",
+      "{核分裂|かくぶんれつ}",
+      "{核融合|かくゆうごう}"
+    ],
+    "explanation": "{反応|はんのう}の {前後|ぜんご}で {減|へ}った {分|ぶん}が、{周|まわ}りを {温|あたた}めるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2843621 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13499015-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml ／ Open English Wordnet 13495937-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9222"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{触媒|しょくばい}が {別|べつ}の {反応|はんのう}{経路|けいろ}を {用意|ようい}して {反応|はんのう}を {速|はや}めるよ。{低|ひく}くなる エネルギーの {壁|かべ}は？",
+    "correct": "{活性化|かっせいか}エネルギー",
+    "wrong": [
+      "{反応|はんのう}{熱|ねつ}",
+      "{融解熱|ゆうかいねつ}",
+      "{蒸発熱|じょうはつねつ}"
+    ],
+    "explanation": "{出発点|しゅっぱつてん}と ゴールは {同|おな}じでも、{途中|とちゅう}の {山|やま}が {低|ひく}くなると こえやすいね。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1978760 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11441936-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9223"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{濃度|のうど}が {分|わ}かって いる {液|えき}を {少|すこ}しずつ {加|くわ}え、{反応|はんのう}した {量|りょう}から {相手|あいて}の {濃度|のうど}を {調|しら}べる {方法|ほうほう}は？",
+    "correct": "{滴定|てきてい}",
+    "wrong": [
+      "{抽出|ちゅうしゅつ}",
+      "{ろ過|ろか}",
+      "{蒸留|じょうりゅう}"
+    ],
+    "explanation": "{中和|ちゅうわ}を {利用|りよう}する {場合|ばあい}は、{酸|さん}と アルカリが ちょうど {打ち消|うちけ}し{合|あ}う {量|りょう}を {調|しら}べるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2115740 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9224"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{混合物|こんごうぶつ}から、{特定|とくてい}の {液体|えきたい}に {溶|と}けやすい {成分|せいぶん}だけを {溶|と}かし{出|だ}す {操作|そうさ}は？",
+    "correct": "{抽出|ちゅうしゅつ}",
+    "wrong": [
+      "{昇華|しょうか}",
+      "{蒸留|じょうりゅう}",
+      "{再結晶|さいけっしょう}"
+    ],
+    "explanation": "{茶葉|ちゃば}に {お湯|おゆ}を {注|そそ}いで、{色|いろ}や {味|あじ}の {成分|せいぶん}を {取り出|とりだ}すのも この {仲間|なかま}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1426180 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13499728-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9225"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{原油|げんゆ}を {熱|ねっ}し、{沸点|ふってん}の {範囲|はんい}が {違|ちが}う {油|あぶら}に {分|わ}ける {操作|そうさ}を {何|なに}という？",
+    "correct": "{分留|ぶんりゅう}",
+    "wrong": [
+      "{ろ過|ろか}",
+      "{昇華|しょうか}",
+      "{透析|とうせき}"
+    ],
+    "explanation": "{蒸気|じょうき}に なりやすい {成分|せいぶん}と なりにくい {成分|せいぶん}を {分|わ}けて {集|あつ}めるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1504420 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13505174-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9226"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{小|ちい}さな {分子|ぶんし}が {次々|つぎつぎ}と {結|むす}びついて、{高分子|こうぶんし}を つくる {反応|はんのう}は？",
+    "correct": "{重合|じゅうごう}",
+    "wrong": [
+      "{熱分解|ねつぶんかい}",
+      "{電離|でんり}",
+      "{中和|ちゅうわ}"
+    ],
+    "explanation": "{一|ひと}つ{一|ひと}つの {材料|ざいりょう}が たくさん つながるよ。エチレンから ポリエチレンが できるのが {一例|いちれい}だね。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1336190 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13559960-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9227"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{鉄|てつ}{原子|げんし}が {電子|でんし}を 3{個|こ} {失|うしな}って イオンに なったよ。この イオンの {鉄|てつ}の {酸化数|さんかすう}は？",
+    "correct": "プラス3",
+    "wrong": [
+      "マイナス3",
+      "プラス2",
+      "ゼロ"
+    ],
+    "explanation": "{原子|げんし}{一|ひと}つの イオンでは、{電気|でんき}の プラスや マイナスの {数|かず}が そのまま {酸化数|さんかすう}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2220130 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13612517-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.quantity.yaml",
+    "draftId": "draft-rika-9228"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{相手|あいて}を {還元|かんげん}する とき、{還元剤|かんげんざい}{自身|じしん}は どう {変|か}わる？",
+    "correct": "{電子|でんし}を{失|うしな}う",
+    "wrong": [
+      "{電子|でんし}を{受け取|うけと}る",
+      "{陽子|ようし}を{失|うしな}う",
+      "{中性子|ちゅうせいし}を{受け取|うけと}る"
+    ],
+    "explanation": "{相手|あいて}に {電子|でんし}を {渡|わた}すので、{自分|じぶん}は {酸化|さんか}されるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2634870 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14804426-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9229"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{原子|げんし}{同士|どうし}が {共有|きょうゆう}する {電子|でんし}の ペアを {片方|かたほう}だけが {出|だ}して {作|つく}る {結合|けつごう}は？",
+    "correct": "{配位結合|はいいけつごう}",
+    "wrong": [
+      "{金属結合|きんぞくけつごう}",
+      "イオン{結合|けつごう}",
+      "{水素結合|すいそけつごう}"
+    ],
+    "explanation": "{二人|ふたり}で {一|ひと}つずつ {出|だ}す {代|か}わりに、{一人|ひとり}が {二|ふた}つとも {出|だ}して {一緒|いっしょ}に {使|つか}う イメージだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2428710 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11458071-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9230"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{水|みず}だけを {通|とお}す {膜|まく}で {水|みず}と {砂糖水|さとうみず}を {分|わ}けたよ。{水|みず}の {浸透|しんとう}を {止|と}めるのに {必要|ひつよう}な {圧力|あつりょく}の {差|さ}は？",
+    "correct": "{浸透圧|しんとうあつ}",
+    "wrong": [
+      "{蒸気圧|じょうきあつ}",
+      "{大気圧|たいきあつ}",
+      "{音圧|おんあつ}"
+    ],
+    "explanation": "{砂糖水|さとうみず}の {方|かた}を {押|お}して、{水|みず}が {入|はい}る {動|うご}きと {出|で}る {動|うご}きを {つり合|つりあ}わせるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1939120 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11517281-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9231"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "1モルの {理想気体|りそうきたい}で「{圧力|あつりょく}×{体積|たいせき}」を {絶対温度|ぜったいおんど}で {割|わ}ると、{何|なに}に なる？",
+    "correct": "{気体定数|きたいていすう}",
+    "wrong": [
+      "{重力加速度|じゅうりょくかそくど}",
+      "アボガドロ{定数|ていすう}",
+      "{電気|でんき}{素|もと}{量|りょう}"
+    ],
+    "explanation": "{気体|きたい}の {種類|しゅるい}に よらず {同|おな}じ {値|ね}だよ。{式|しき}では Rと {書|か}くんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2164570 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13611282-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.quantity.yaml",
+    "draftId": "draft-rika-9232"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{電気容量|でんきようりょう}が 6マイクロファラドの コンデンサーに 2ボルトを かけたよ。{蓄|たくわ}える {電気量|でんきりょう}は？",
+    "correct": "12マイクロクーロン",
+    "wrong": [
+      "3マイクロクーロン",
+      "8マイクロクーロン",
+      "4マイクロクーロン"
+    ],
+    "explanation": "{電気容量|でんきようりょう}に {電圧|でんあつ}を かけるよ。6かける 2で 12だね。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1443160 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11453660-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9233"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{物質|ぶっしつ}の {種類|しゅるい}を {変|か}えずに {起|お}こる「{相転移|そうてんい}」の {例|れい}は？",
+    "correct": "{鉄|てつ}がとけて{液体|えきたい}になる",
+    "wrong": [
+      "{鉄|てつ}がさびる",
+      "{木炭|もくたん}が{燃|も}える",
+      "{水|みず}が{電気分解|でんきぶんかい}される"
+    ],
+    "explanation": "{固体|こたい}から {液体|えきたい}に なっても {鉄|てつ}は {鉄|てつ}だね。さびると {酸素|さんそ}などと {結|むす}びついて {別|べつ}の {物質|ぶっしつ}に なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2194220 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13557219-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9234"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{気体|きたい}の {炭化水素|たんかすいそ}で、{酸素|さんそ}と {燃|も}やして {金属|きんぞく}の {溶接|ようせつ}に {使|つか}う {三重結合|さんじゅうけつごう}を もつ ものは？",
+    "correct": "アセチレン",
+    "wrong": [
+      "エチレン",
+      "メタン",
+      "プロパン"
+    ],
+    "explanation": "{二|ふた}つの {炭素|たんそ}が {三重結合|さんじゅうけつごう}で つながるよ。{燃|も}えると {高温|こうおん}の {炎|ほのお}に なるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1016280 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14624920-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9235"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{除光液|じょこうえき}の {成分|せいぶん}にも なる アセトン。{化学|かがく}では どの {仲間|なかま}？",
+    "correct": "ケトン",
+    "wrong": [
+      "アルコール",
+      "エーテル",
+      "エステル"
+    ],
+    "explanation": "{炭素|たんそ}と {酸素|さんそ}の {二重結合|にじゅうけつごう}の {両側|りょうがわ}に {炭素|たんそ}が ついた {最|もっと}も {簡単|かんたん}な ケトンだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1016300 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14624684-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9236"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{二|ふた}つの {炭化水素|たんかすいそ}の グループを {酸素|さんそ}{原子|げんし} 1{個|こ}が つなぐ {化合物|かごうぶつ}の {総称|そうしょう}は？",
+    "correct": "エーテル",
+    "wrong": [
+      "アルデヒド",
+      "カルボン{酸|さん}",
+      "アミン"
+    ],
+    "explanation": "{真ん中|まんなか}の {酸素|さんそ}が {橋渡|はしわた}しを するよ。ジエチルエーテルが {一例|いちれい}だね。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1027000 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14733263-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9237"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{酢酸|さくさん}と エタノールが {反応|はんのう}して、{水|みず}と {一緒|いっしょ}に できる {酢酸|さくさん}エチルの {分類|ぶんるい}は？",
+    "correct": "エステル",
+    "wrong": [
+      "ケトン",
+      "アルデヒド",
+      "アミド"
+    ],
+    "explanation": "{酸|さん}と アルコールから {水|みず}が {取|と}れて つながるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1028750 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14874653-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9238"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{室温|しつおん}の 20℃では {固体|こたい}でも {体温|たいおん}ほどで とける {金属|きんぞく}は？",
+    "correct": "ガリウム",
+    "wrong": [
+      "アルミニウム",
+      "マグネシウム",
+      "チタン"
+    ],
+    "explanation": "ガリウムの {融点|ゆうてん}は {約|やく}30℃。{暑|あつ}い {日|ひ}には {液体|えきたい}に なりうるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1040460 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14662434-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9239"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{断熱材|だんねつざい}の グラスウール。ガラスを どんな {形|かたち}に {加工|かこう}して ある？",
+    "correct": "{細|ほそ}い{繊維|せんい}",
+    "wrong": [
+      "{薄|うす}い{板|いた}",
+      "{球形|きゅうけい}の{容器|ようき}",
+      "{小|ちい}さな{立方体|りっぽうたい}"
+    ],
+    "explanation": "{細|ほそ}い {糸|いと}の ように して {綿|めん}の ように {集|あつ}めると、{間|あいだ}に {空気|くうき}を {保|たも}てるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1040410 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14846022-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9240"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "ベンゼン{環|かん}を もつ {液体|えきたい}で、{重合|じゅうごう}させて {発泡スチロール|はっぽうすちろーる}の {原料|げんりょう}を {作|つく}る ものは？",
+    "correct": "スチレン",
+    "wrong": [
+      "プロピレン",
+      "エチレン",
+      "{塩化|えんか}ビニル"
+    ],
+    "explanation": "スチレンが {長|なが}く つながると ポリスチレンに なるよ。それを {発泡|はっぽう}させるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1070240 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14619723-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9241"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{白|しろ}い {結晶|けっしょう}で、{衣類|いるい}の {防虫剤|ぼうちゅうざい}に {使|つか}われてきた {炭化水素|たんかすいそ}は？",
+    "correct": "ナフタレン",
+    "wrong": [
+      "メタン",
+      "エタン",
+      "エチレン"
+    ],
+    "explanation": "{固体|こたい}から {直接|ちょくせつ} {気体|きたい}に なるので、たんすの {中|なか}に {成分|せいぶん}が {広|ひろ}がるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1090610 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14982703-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9242"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "メチルアルコールと {同|おな}じ {物質|ぶっしつ}は？",
+    "correct": "メタノール",
+    "wrong": [
+      "エタノール",
+      "プロパノール",
+      "ブタノール"
+    ],
+    "explanation": "{炭素|たんそ}が {一|ひと}つの アルコールだよ。{燃料|ねんりょう}にも なるけれど、{毒性|どくせい}が {強|つよ}く {飲|の}めないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1133280 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14711979-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9243"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{流|なが}れる {性質|せいしつ}と {結晶|けっしょう}の ような {分子|ぶんし}の {並び方|ならびかた}を あわせ{持|も}つ {状態|じょうたい}は？",
+    "correct": "{液晶|えきしょう}",
+    "wrong": [
+      "{真空|しんくう}",
+      "プラズマ",
+      "{超臨界|ちょうりんかい}{流体|りゅうたい}"
+    ],
+    "explanation": "{分子|ぶんし}が ある {方向|ほうこう}に そろいながらも {動|うご}けるよ。{画面|がめん}の {表示|ひょうじ}に {利用|りよう}されるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1175000 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14965225-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9244"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{多|おお}くの {酸|さん}に {強|つよ}い {金|きん}を {溶|と}かせる {液体|えきたい}は？",
+    "correct": "{王水|おうすい}",
+    "wrong": [
+      "{炭酸水|たんさんすい}",
+      "{酢酸|さくさん}{水溶液|すいようえき}",
+      "{希硫酸|きりゅうさん}"
+    ],
+    "explanation": "{王水|おうすい}は {二|に}{種類|しゅるい}の {酸|さん}を {含|ふく}む {強力|きょうりょく}な {液体|えきたい}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1181590 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14791656-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9245"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "せっけん{作|づく}りに {使|つか}う「{苛性ソーダ|かせいそーだ}」の {化学|かがく}{名|めい}は？",
+    "correct": "{水酸化|すいさんか}ナトリウム",
+    "wrong": [
+      "{炭酸|たんさん}ナトリウム",
+      "{塩化ナトリウム|えんかなとりうむ}",
+      "{炭酸|たんさん}{水素|すいそ}ナトリウム"
+    ],
+    "explanation": "{強|つよ}い アルカリで、{油|あぶら}と {反応|はんのう}して せっけんが できるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1195170 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15039557-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9246"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{緑色|りょくしょく}の {鉱物|こうぶつ}「{孔雀石|くじゃくせき}」は、どの {金属|きんぞく}の {鉱石|こうせき}に なる？",
+    "correct": "{銅|どう}",
+    "wrong": [
+      "{鉄|てつ}",
+      "{鉛|なまり}",
+      "{亜鉛|あえん}"
+    ],
+    "explanation": "{緑|みどり}の しま{模様|もよう}が {見|み}られる ものは {飾|かざ}りにも {使|つか}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1277830 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14704822-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9247"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{溶岩|ようがん}が {急|きゅう}に {冷|ひ}え、{結晶|けっしょう}が ほとんど できずに {固|かた}まった {黒曜岩|こくようがん}の {本体|ほんたい}は？",
+    "correct": "{天然|てんねん}のガラス",
+    "wrong": [
+      "{炭素|たんそ}の{結晶|けっしょう}",
+      "{貝殻|かいがら}の{粒|つぶ}",
+      "{火山灰|かざんばい}の{層|そう}"
+    ],
+    "explanation": "ゆっくり {結晶|けっしょう}を {作|つく}る {時間|じかん}が ないと、ガラス{状|じょう}に {固|かた}まる ことが あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1288200 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14905111-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9248"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{絵の具|えのぐ}を {薄|うす}める テレピン{油|ゆ}は、{主|おも}に {何|なに}から {蒸留|じょうりゅう}して {得|え}る？",
+    "correct": "{松|まつ}やに",
+    "wrong": [
+      "{亜麻|あま}の{実|み}",
+      "{原油|げんゆ}",
+      "ミツロウ"
+    ],
+    "explanation": "マツの {樹脂|じゅし}を {熱|ねつ}すると、{蒸発|じょうはつ}しやすい {成分|せいぶん}が {油|あぶら}として {取り出|とりだ}せるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1080600 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14917803-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9249"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{回転|かいてん}の {速|はや}さを {変|か}えにくい {度合|どあ}いを {表|あらわ}し、{回転軸|かいてんじく}からの {質量|しつりょう}の {分布|ぶんぷ}で {決|き}まる {量|りょう}は？",
+    "correct": "{慣性|かんせい}モーメント",
+    "wrong": [
+      "{角速度|かくそくど}",
+      "{角運動量|かくうんどうりょう}",
+      "{回転|かいてん}{周期|しゅうき}"
+    ],
+    "explanation": "{同|おな}じ おもりでも、{軸|じく}から {遠|とお}くに {置|お}くほど {回|まわ}し{始|はじ}めるのが {大変|たいへん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1979610 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11489373-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9250"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{磁束|じそく} 1ウェーバーを マクスウェルで {表|あらわ}すと？",
+    "correct": "1{億|おく}",
+    "wrong": [
+      "100{万|まん}",
+      "1{万|まん}",
+      "100"
+    ],
+    "explanation": "{同|おな}じ {磁束|じそく}を {測|はか}る {単位|たんい}でも、マクスウェルは ずっと {小|ちい}さいよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1025700 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13660056-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.quantity.yaml",
+    "draftId": "draft-rika-9251"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{光学|こうがく}{用|よう}の フリントガラスは、{普通|ふつう}の クラウンガラスと {比|くら}べ {光|ひかり}の {分散|ぶんさん}が {強|つよ}いよ。{白|しろ}い {光|ひかり}を {通|とお}すと？",
+    "correct": "{色|いろ}の{分|わ}かれ{方|かた}が{大|おお}きい",
+    "wrong": [
+      "{光|ひかり}が{全|ぜん}{色|いろ}{吸収|きゅうしゅう}される",
+      "{色|いろ}ごとの{速|はや}さが{同|おな}じ",
+      "{光|ひかり}の{色|いろ}が{一色|いっしょく}にそろう"
+    ],
+    "explanation": "{同|おな}じ {形|かたち}の プリズムなら、{虹|にじ}の {色|いろ}が より {大|おお}きく {広|ひろ}がるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1112020 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14904576-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9252"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{交流|こうりゅう}{回路|かいろ}の インピーダンスの うち、コイルや コンデンサーに よる {虚数|きょすう}{部分|ぶぶん}の {係数|けいすう}は？",
+    "correct": "リアクタンス",
+    "wrong": [
+      "コンダクタンス",
+      "{静電容量|せいでんようりょう}",
+      "{電力|でんりょく}"
+    ],
+    "explanation": "{交流|こうりゅう}では {電圧|でんあつ}と {電流|でんりゅう}の {波|なみ}に ずれが できるよ。その ずれに {関係|かんけい}する {成分|せいぶん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1140900 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11524731-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9253"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "コンダクタンスを {表|あらわ}す {単位|たんい} ジーメンスは、{何|なに}の {逆数|ぎゃくすう}に あたる？",
+    "correct": "オーム",
+    "wrong": [
+      "ファラド",
+      "ボルト",
+      "クーロン"
+    ],
+    "explanation": "{電気|でんき}の {通|とお}りにくさを {表|あらわ}す {抵抗|ていこう}を {ひっくり返|ひっくりかえ}すと {通|とお}りやすさに なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2302090 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-rika-9254"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{伝統的|でんとうてき}な クリスタルガラスで、{屈折率|くっせつりつ}を {高|たか}めるために {加|くわ}える ものは？",
+    "correct": "{酸化|さんか}{鉛|なまり}",
+    "wrong": [
+      "{炭酸|たんさん}{銅|どう}",
+      "{酸化鉄|さんかてつ}",
+      "{塩化銀|えんかぎん}"
+    ],
+    "explanation": "{光|ひかり}が {大|おお}きく {曲|ま}がるので、{表面|ひょうめん}を カットすると きらきら {輝|かがや}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1044770 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14906268-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9255"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "「{共重合体|きょうじゅうごうたい}」を {作|つく}るとき、{必要|ひつよう}な {単量体|たんりょうたい}の {種類|しゅるい}は {最低|さいてい} いくつ？",
+    "correct": "2{種類|しゅるい}",
+    "wrong": [
+      "1{種類|しゅるい}",
+      "3{種類|しゅるい}",
+      "4{種類|しゅるい}"
+    ],
+    "explanation": "{異|こと}なる {種類|しゅるい}の {材料|ざいりょう}が {一|ひと}つの {長|なが}い {鎖|くさり}に つながるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1050690 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14927100-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9256"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{工業|こうぎょう}で いう「スラリー」。{液体|えきたい}の {中|なか}に {散|ち}らばって いるのは？",
+    "correct": "{溶|と}けない{固体|こたい}の{粒|つぶ}",
+    "wrong": [
+      "{気泡|きほう}だけ",
+      "{別|べつ}の{液体|えきたい}のしずく",
+      "{溶|と}けたイオンだけ"
+    ],
+    "explanation": "{水|みず}に {細|こま}かい {粘土|ねんど}の {粒|つぶ}が {混|ま}ざった {泥水|どろみず}を {思い浮|おもいう}かべよう。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1073810 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14615513-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9257"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{石油化学|せきゆかがく}の {原料|げんりょう}「ナフサ」を {分類|ぶんるい}すると？",
+    "correct": "{炭化水素|たんかすいそ}の{混合物|こんごうぶつ}",
+    "wrong": [
+      "{単一|たんいつ}のアルコール",
+      "{無機塩|むきえん}の{水溶液|すいようえき}",
+      "{金属|きんぞく}の{酸化物|さんかぶつ}"
+    ],
+    "explanation": "{石油|せきゆ}を {分|わ}けて {得|え}る {油|あぶら}で、いろいろな {種類|しゅるい}の {分子|ぶんし}が {混|ま}じって いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1090590 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14982544-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9258"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{半導体|はんどうたい}にも {利用|りよう}する {元素|げんそ}テルル。{周期表|しゅうきひょう}で すぐ {上|うえ}に ある {同族|どうぞく}{元素|げんそ}は？",
+    "correct": "セレン",
+    "wrong": [
+      "{ヒ素|ひそ}",
+      "{臭素|しゅうそ}",
+      "アンチモン"
+    ],
+    "explanation": "{硫黄|いおう}、セレン、テルルは {同|おな}じ {縦|たて}の {列|れつ}に {並|なら}ぶよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1080250 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14681407-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9259"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "アクチニウムの {放射壊変|ほうしゃかいへん}で {見|み}つかった アルカリ{金属|きんぞく}は？",
+    "correct": "フランシウム",
+    "wrong": [
+      "ラジウム",
+      "ラドン",
+      "ポロニウム"
+    ],
+    "explanation": "{放射線|ほうしゃせん}を {出|だ}して {別|べつ}の {原子|げんし}に {変|か}わる {道筋|みちすじ}を {調|しら}べて {見|み}つかったよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1111550 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14662042-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9260"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{合成|ごうせい}ゴムの {材料|ざいりょう} 1,3ブタジエンで、{分子|ぶんし} 1{個|こ}に {含|ふく}まれる {水素|すいそ}{原子|げんし}の {数|かず}は？",
+    "correct": "6{個|こ}",
+    "wrong": [
+      "4{個|こ}",
+      "8{個|こ}",
+      "10{個|こ}"
+    ],
+    "explanation": "{炭素|たんそ}が {四|よっ}つ {並|なら}び、{両端|りょうたん}に {水素|すいそ}が {二|ふた}つずつ、{内側|うちがわ}に {一|ひと}つずつ {付|つ}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1113320 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14936243-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9261"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{軟|なん}こうの {土台|どだい}に {使|つか}われる ワセリン。{主成分|しゅせいぶん}を {得|え}る {原料|げんりょう}は？",
+    "correct": "{石油|せきゆ}",
+    "wrong": [
+      "ミツロウ",
+      "パーム{油|ゆ}",
+      "{羊毛|ようもう}{脂|あぶら}"
+    ],
+    "explanation": "{石油|せきゆ}から {取り出|とりだ}した {炭化水素|たんかすいそ}の {混合物|こんごうぶつ}で、{半分|はんぶん} {固|かた}まった ような {状態|じょうたい}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1149050 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15005469-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9262"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{白|しろ}い {顔料|がんりょう}や {化粧品|けしょうひん}に {使|つか}われる「{亜鉛華|あえんか}」の {化学式|かがくしき}は？",
+    "correct": "ZnO",
+    "wrong": [
+      "ZnS",
+      "ZnCl₂",
+      "ZnSO₄"
+    ],
+    "explanation": "{亜鉛華|あえんか}は {酸化亜鉛|さんかあえん}。{亜鉛|あえん}と {酸素|さんそ}が {一対一|いちたいいち}で {結|むす}びついて いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1149610 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15132654-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9263"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{塩化|えんか}ビニル{樹脂|じゅし}に {可塑剤|かそざい}を {加|くわ}える {主|おも}な {目的|もくてき}は？",
+    "correct": "{柔|やわ}らかくする",
+    "wrong": [
+      "{燃|も}えにくくする",
+      "{着色|ちゃくしょく}する",
+      "{泡|あわ}を{作|つく}る"
+    ],
+    "explanation": "{曲|ま}げやすく できるので、ホースの ような {製品|せいひん}に {役立|やくだ}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1190880 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14617342-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9264"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "ヒスイの {一種|いっしゅ}「{硬玉|こうぎょく}」の {主成分|しゅせいぶん}は、ナトリウムと {何|なに}を {含|ふく}む ケイ{酸|さん}{塩|しお}？",
+    "correct": "アルミニウム",
+    "wrong": [
+      "カリウム",
+      "{鉄|てつ}",
+      "マグネシウム"
+    ],
+    "explanation": "{純粋|じゅんすい}な {硬玉|こうぎょく}の {結晶|けっしょう}は ナトリウム、アルミニウム、{ケイ素|けいそ}、{酸素|さんそ}から できるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1280550 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14702923-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9265"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{原子核|げんしかく}が ベータマイナス{壊変|かいへん}を するとき、{電子|でんし}が {飛び出|とびだ}した {後|ご}の {原子番号|げんしばんごう}は？",
+    "correct": "1{増|ふ}える",
+    "wrong": [
+      "1{減|へ}る",
+      "2{減|へ}る",
+      "{変化|へんか}しない"
+    ],
+    "explanation": "{中性子|ちゅうせいし} {一|ひと}つが {陽子|ようし}に {変|か}わるので、{原子番号|げんしばんごう}が {一|ひと}つ {増|ふ}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2808560 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09242499-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9266"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "どの {波長|はちょう}の {光|ひかり}も すべて {吸収|きゅうしゅう}する {理想的|りそうてき}な {物体|ぶったい}を {何|なに}という？",
+    "correct": "{黒体|こくたい}",
+    "wrong": [
+      "{透明体|とうめいたい}",
+      "{誘電体|ゆうでんたい}",
+      "{超伝導|ちょうでんどう}{体|たい}"
+    ],
+    "explanation": "{完全放射体|かんぜんほうしゃたい}とも {呼|よ}ぶよ。{入|はい}ってきた {光|ひかり}は {反射|はんしゃ}も {通過|つうか}も しないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2691160 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09245313-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9267"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "すでに あった {岩石|がんせき}が {砕|くだ}けて できた {粒|つぶ}が {固|かた}まった {岩石|がんせき}の {総称|そうしょう}は？",
+    "correct": "{砕屑岩|さいせつがん}",
+    "wrong": [
+      "{火山岩|かざんがん}",
+      "{深成岩|しんせいがん}",
+      "{変成岩|へんせいがん}"
+    ],
+    "explanation": "{砂|すな}が {固|かた}まった {砂岩|しゃがん}や、れきが {固|かた}まった れき{岩|いわ}などが あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2217850 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09269198-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9268"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{高|たか}い {空|そら}に {小|ちい}さな {雲|くも}が {波|なみ}の ように {並|なら}ぶ「さば{雲|ぐも}」。{十|じゅう}{種|しゅ}{雲形|くもがた}では？",
+    "correct": "{巻積雲|けんせきうん}",
+    "wrong": [
+      "{高層雲|こうそううん}",
+      "{乱層雲|らんそううん}",
+      "{積乱雲|せきらんうん}"
+    ],
+    "explanation": "{魚|さかな}の サバの {背中|せなか}の ように、{細|こま}かい {模様|もよう}が {並|なら}んで {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2579230 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09268556-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9269"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{星|ほし}の {周|まわ}りに {不規則|ふきそく}に {広|ひろ}がる {散光星雲|さんこうせいうん}。{主|おも}な {材料|ざいりょう}は？",
+    "correct": "ガスやちり",
+    "wrong": [
+      "{氷|こおり}の{小惑星|しょうわくせい}",
+      "{岩石|がんせき}の{衛星|えいせい}",
+      "{恒星|こうせい}の{集|あつ}まり"
+    ],
+    "explanation": "{星|ほし}の {光|ひかり}を {受|う}けて、もやもやと {雲|くも}の ように {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1754640 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09289696-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9270"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{二|ふた}つの {断層|だんそう}に はさまれ、{周囲|しゅうい}より {相対的|そうたいてき}に {高|たか}く なった {部分|ぶぶん}は？",
+    "correct": "{地塁|ちるい}",
+    "wrong": [
+      "{地溝|ちこう}",
+      "{海溝|かいこう}",
+      "{盆地|ぼんち}"
+    ],
+    "explanation": "{両側|りょうがわ}より {低|ひく}く なった {場合|ばあい}は {地溝|ちこう}と {呼|よ}ぶよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2839114 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09328634-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9271"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{地球|ちきゅう}の {水圏|すいけん}に {含|ふく}める ものを {気体|きたい}の {中|なか}から {選|えら}ぶと？",
+    "correct": "{水蒸気|すいじょうき}",
+    "wrong": [
+      "{酸素|さんそ}",
+      "{窒素|ちっそ}",
+      "{水素|すいそ}"
+    ],
+    "explanation": "{海|うみ}や {川|かわ}の {水|みず}に {加|くわ}え、{空気|くうき}の {中|なか}に {気体|きたい}として {含|ふく}まれる {水|みず}も {数|かぞ}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2242470 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09330808-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9272"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{山|やま}の {上|うえ}などを {一年中|いちねんじゅう} おおう、{丸|まる}く {盛り上|もりあ}がった {氷|こおり}の {塊|かたまり}は？",
+    "correct": "{氷帽|ひょうぼう}",
+    "wrong": [
+      "{海氷|かいひょう}",
+      "{流氷|りゅうひょう}",
+      "{氷山|ひょうざん}"
+    ],
+    "explanation": "{陸|りく}を {帽子|ぼうし}の ように おおうよ。{海|うみ}に {浮|う}かぶ {氷山|ひょうざん}とは {区別|くべつ}するんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2824110 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09331649-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9273"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{自動車|じどうしゃ}の {冷却水|れいきゃくすい}に {不凍液|ふとうえき}を {加|くわ}えたよ。{水|みず}の どんな {性質|せいしつ}を {変|か}えて {凍|こお}りにくく する？",
+    "correct": "{凝固点|ぎょうこてん}を{下|さ}げる",
+    "wrong": [
+      "{凝固点|ぎょうこてん}を{上|あ}げる",
+      "{沸点|ふってん}を{下|さ}げる",
+      "{比熱|ひねつ}を{上|あ}げる"
+    ],
+    "explanation": "{水|みず}が {凍|こお}り{始|はじ}める {温度|おんど}を {下|さ}げ、{寒|さむ}い {日|ひ}も {液体|えきたい}に {保|たも}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1020330 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14790543-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9274"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{複数|ふくすう}の {星|ほし}が {見|み}かけだけでなく、{本当|ほんとう}に {一|ひと}つの {系|けい}として {回|まわ}って いるとき、{結|むす}びつける {力|ちから}は？",
+    "correct": "{万有引力|ばんゆういんりょく}",
+    "wrong": [
+      "{磁力|じりょく}",
+      "{摩擦力|まさつりょく}",
+      "{弾性|だんせい}{力|りょく}"
+    ],
+    "explanation": "とても {離|はな}れて いても、{星|ほし}どうしの {重力|じゅうりょく}は {互|たが}いに {届|とど}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1905740 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09385961-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9275"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{金属|きんぞく}に {光|ひかり}を {当|あ}てて {電子|でんし}が {飛び出|とびだ}したよ。この {電子|でんし}の {呼び名|よびな}は？",
+    "correct": "{光電子|こうでんし}",
+    "wrong": [
+      "{熱電子|ねつでんし}",
+      "{陽電子|ようでんし}",
+      "{価電子|かでんし}{対|たい}"
+    ],
+    "explanation": "{光|ひかり}から エネルギーを {受け取|うけと}り、{金属|きんぞく}の {外|そと}へ {出|で}てきた {電子|でんし}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1273080 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09413982-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9276"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{電子|でんし}の {反粒子|はんりゅうし}「ポジトロン」が もつ {電気|でんき}は？",
+    "correct": "{陽子|ようし}と{同|おな}じ",
+    "wrong": [
+      "{電子|でんし}と{同|おな}じ",
+      "{陽子|ようし}の2{倍|ばい}",
+      "ゼロ"
+    ],
+    "explanation": "{陽電子|ようでんし}とも {呼|よ}ぶよ。{電子|でんし}と {電気|でんき}の {量|りょう}は {同|おな}じで、{符号|ふごう}が {反対|はんたい}なんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1125080 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09420771-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9277"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{太陽|たいよう}と {比|くら}べた {赤色矮星|せきしょくわいせい}の {特徴|とくちょう}は？",
+    "correct": "{小|ちい}さく{表面|ひょうめん}{温度|おんど}が{低|ひく}い",
+    "wrong": [
+      "{小|ちい}さく{表面|ひょうめん}{温度|おんど}が{高|たか}い",
+      "{大|おお}きく{表面|ひょうめん}{温度|おんど}が{低|ひく}い",
+      "{大|おお}きく{表面|ひょうめん}{温度|おんど}が{高|たか}い"
+    ],
+    "explanation": "{表面|ひょうめん}の {温度|おんど}が {低|ひく}めの {恒星|こうせい}は、{赤|あか}みを {帯|お}びて {輝|かがや}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2167400 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09429076-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9278"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{砂岩|しゃがん}に {残|のこ}る {波|なみ}の ような {砂紋|さもん}。{砂|すな}が {固|かた}まる {前|まえ}に {働|はたら}いたのは？",
+    "correct": "{水流|すいりゅう}や{風|かぜ}",
+    "wrong": [
+      "{岩石|がんせき}の{融解|ゆうかい}",
+      "マグマの{貫入|かんにゅう}",
+      "{鉱物|こうぶつ}の{再結晶|さいけっしょう}"
+    ],
+    "explanation": "{流|なが}れる {水|みず}や {風|かぜ}が {砂|すな}を {運|はこ}び、{規則的|きそくてき}な {小|ちい}さな {尾根|おね}を {作|つく}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2826389 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09434173-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9279"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{南極|なんきょく}で {陸|りく}の {氷|こおり}が {続|つづ}いたまま {海|うみ}に {張り出|はりだ}し、{海水|かいすい}に {浮|う}く {部分|ぶぶん}は？",
+    "correct": "{棚氷|たなごおり}",
+    "wrong": [
+      "{海氷|かいひょう}",
+      "{氷山|ひょうざん}",
+      "{霜柱|しもばしら}"
+    ],
+    "explanation": "{陸|りく}との つながりが ポイントだよ。{先|さき}が {割|わ}れて {離|はな}れると {氷山|ひょうざん}に なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2268220 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09455067-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9280"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{真上|まうえ}から {見|み}て、まっすぐな {川|かわ}が {断層|だんそう}を {境|さかい}に {左右|さゆう}に ずれたよ。{主|おも}な {動|うご}きは？",
+    "correct": "{水平|すいへい}に{すれ違|すれちが}う",
+    "wrong": [
+      "{真上|まうえ}に{押し上|おしあ}げる",
+      "{真下|ました}に{沈|しず}む",
+      "{斜面|しゃめん}を{滑り落|すべりお}ちる"
+    ],
+    "explanation": "{横|よこ}ずれ{断層|だんそう}では {地面|じめん}の {高|たか}さが あまり {変|か}わらなくても、{道|みち}や {川|かわ}が {横|よこ}に ずれるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2196810 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09472276-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9281"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{太陽系|たいようけい}で {岩石|がんせき}の {地表|ちひょう}を もつ {四|よっ}つの {惑星|わくせい}。{最|もっと}も {外側|そとがわ}に あるのは？",
+    "correct": "{火星|かせい}",
+    "wrong": [
+      "{地球|ちきゅう}",
+      "{金星|かなぼし}",
+      "{水星|すいせい}"
+    ],
+    "explanation": "{太陽|たいよう}から {水星|すいせい}、{金星|かなぼし}、{地球|ちきゅう}、{火星|かせい}の {順|じゅん}だよ。その {外側|そとがわ}の {木星|もくせい}は ガスが {主成分|しゅせいぶん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2830805 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09479499-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9282"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{地層|ちそう}が {両側|りょうがわ}から {押|お}され、{傾|かたむ}いた {断層面|だんそうめん}の {上側|うわがわ}が {のし上|のしあ}がったよ。{断層|だんそう}の {分類|ぶんるい}は？",
+    "correct": "{逆断層|ぎゃくだんそう}",
+    "wrong": [
+      "{正断層|せいだんそう}",
+      "{左|ひだり}{横|よこ}ずれ{断層|だんそう}",
+      "{右|みぎ}{横|よこ}ずれ{断層|だんそう}"
+    ],
+    "explanation": "{上|うえ}に {乗|の}った {地層|ちそう}が {斜|なな}め{上|じょう}に ずれると、{地層|ちそう}{全体|ぜんたい}は {横|よこ}に {短|みじか}くなるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2196860 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09480637-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9283"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{岩石|がんせき}の {割れ目|われめ}に {有用|ゆうよう}な {鉱物|こうぶつ}が {集|あつ}まって、{筋|すじ}の ように なった ものは？",
+    "correct": "{鉱脈|こうみゃく}",
+    "wrong": [
+      "{断層|だんそう}",
+      "{海嶺|かいれい}",
+      "{不整合|ふせいごう}"
+    ],
+    "explanation": "{割れ目|われめ}を {通|とお}る {熱|あつ}い {水|みず}から、{鉱物|こうぶつ}が {析出|せきしゅつ}して できる ことが あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1282670 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09493352-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9284"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{陽子|ようし}の {電荷|でんか}を プラス1と すると、ボトムクォークの {電荷|でんか}は？",
+    "correct": "マイナス3{分|ぶん}の1",
+    "wrong": [
+      "プラス3{分|ぶん}の1",
+      "マイナス3{分|ぶん}の2",
+      "プラス3{分|ぶん}の2"
+    ],
+    "explanation": "{陽子|ようし}と {逆|ぎゃく}の {符号|ふごう}で、{大|おお}きさは {陽子|ようし}の 3{分|ぶん}の1だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2224410 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09250437-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9285"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{石|いし}{質|しつ}{隕石|いんせき}の うち、{小|ちい}さな {丸|まる}い {粒|つぶ}「コンドリュール」を {含|ふく}む ものは？",
+    "correct": "コンドライト",
+    "wrong": [
+      "エイコンドライト",
+      "{石|いし}{鉄|てつ}{隕石|いんせき}",
+      "{鉄|てつ}{隕石|いんせき}"
+    ],
+    "explanation": "{太陽系|たいようけい}の {初|はじ}めの ころに とけて {丸|まる}く {固|かた}まった {粒|つぶ}が {残|のこ}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2466800 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09267097-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9286"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{氷河|ひょうが}が とけた {水|みず}が {砂|すな}や れきを {運|はこ}び、{長|なが}く {曲|ま}がった {土手|どて}を {作|つく}ったよ。この {地形|ちけい}は？",
+    "correct": "エスカー",
+    "wrong": [
+      "カール",
+      "ホルン",
+      "フィヨルド"
+    ],
+    "explanation": "{氷|こおり}の {中|なか}や {下|した}を {流|なが}れた {川|かわ}の {道筋|みちすじ}が、{氷|こおり}が {消|き}えた {後|ご}に {高|たか}く {残|のこ}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2841780 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09297211-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9287"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "フレア{星|ぼし}の {明|あか}るさが {数|かず}{等級|とうきゅう}も {変|か}わるのに かかる、{典型的|てんけいてき}な {短|みじか}い {時間|じかん}は？",
+    "correct": "{数分|すうふん}",
+    "wrong": [
+      "{数|すう}{か月|かげつ}",
+      "{数年|すうねん}",
+      "{数千|すうせん}{年|ねん}"
+    ],
+    "explanation": "{表面|ひょうめん}で {急|きゅう}な {爆発|ばくはつ}が {起|お}こり、{短|みじか}い {間|あいだ}に ぱっと {明|あか}るく なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1967720 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09304158-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9288"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{岩|いわ}の {中|なか}の {空洞|くうどう}に {水晶|すいしょう}などが {内|うち}{向|む}きに {並|なら}んだ {標本|ひょうほん}を {何|なに}という？",
+    "correct": "ジオード",
+    "wrong": [
+      "コンドライト",
+      "エスカー",
+      "ドリーネ"
+    ],
+    "explanation": "{外|そと}からは {普通|ふつう}の {石|いし}に {見|み}えても、{内側|うちがわ}に {結晶|けっしょう}が びっしり {並|なら}ぶよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2840594 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09310723-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9289"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{宇宙|うちゅう}から {来|き}た {非常|ひじょう}に {細|こま}かい {粒|つぶ}が、{強|つよ}く {光|ひか}らず {地上|ちじょう}まで {舞い降|まいお}りたよ。この {粒|つぶ}は？",
+    "correct": "{流星塵|りゅうせいじん}",
+    "wrong": [
+      "{火山灰|かざんばい}",
+      "{黄砂|こうさ}",
+      "{磁鉄鉱|じてっこう}{砂|すな}"
+    ],
+    "explanation": "{小|ちい}さな {粒|つぶ}は {大気|たいき}で {早|はや}く {減速|げんそく}し、あまり {高温|こうおん}に ならない ものも あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2512230 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09376815-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9290"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{負|ふ}の ミュー{粒子|りゅうし}が ふつうに {崩壊|ほうかい}したとき、ニュートリノの {仲間|なかま}の ほかに {出|で}る {粒子|りゅうし}は？",
+    "correct": "{電子|でんし}",
+    "wrong": [
+      "{陽電子|ようでんし}",
+      "{陽子|ようし}",
+      "{中性子|ちゅうせいし}"
+    ],
+    "explanation": "もとの マイナスの {電気|でんき}を {電子|でんし}が {引き継|ひきつ}ぐよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2168960 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09386111-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9291"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{極地|きょくち}の {海|うみ}で {観測|かんそく}される「ポリニヤ」は どんな {場所|ばしょ}？",
+    "correct": "{海氷|かいひょう}に{囲|かこ}まれた{開|ひらく}{水面|すいめん}",
+    "wrong": [
+      "{海底|かいてい}の{火山|かざん}",
+      "{陸|りく}{氷|こおり}の{割れ目|われめ}",
+      "{氷山|ひょうざん}の{頂上|ちょうじょう}"
+    ],
+    "explanation": "{周|まわ}りが {氷|こおり}で おおわれて いるのに、{水面|すいめん}が {顔|かお}を {出|だ}して いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2679140 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09420143-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9292"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{遠|とお}くの {銀河|ぎんが}の {中心|ちゅうしん}が {星|ほし}の ように {明|あか}るく {見|み}える「{準星|じゅんせい}」。{別|べつ}の {呼|よ}び{方|かた}は？",
+    "correct": "クエーサー",
+    "wrong": [
+      "パルサー",
+      "マグネター",
+      "セファイド"
+    ],
+    "explanation": "{星|ほし}の ような {点|てん}に {見|み}えるけれど、{銀河|ぎんが}の {中心|ちゅうしん}から {強|つよ}い {光|ひかり}が {届|とど}いて いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1655230 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09425245-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9293"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{真空管|しんくうかん}で {陰極|いんきょく}を {熱|ねつ}すると、{表面|ひょうめん}から {何|なに}が {出|で}て {電流|でんりゅう}を {運|はこ}ぶ？",
+    "correct": "{熱電子|ねつでんし}",
+    "wrong": [
+      "アルファ{粒子|りゅうし}",
+      "{陽電子|ようでんし}",
+      "{ガンマ線|がんません}"
+    ],
+    "explanation": "{電子|でんし}が {熱|ねつ}から エネルギーを {受け取|うけと}り、{金属|きんぞく}の {外|そと}に {飛び出|とびだ}すよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2458450 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09480329-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9294"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{鉱脈|こうみゃく}を {取り囲|とりかこ}んで いる、もともと そこに あった {岩石|がんせき}の {呼び名|よびな}は？",
+    "correct": "{母岩|ぼがん}",
+    "wrong": [
+      "{鉱石|こうせき}",
+      "{脈石|みゃくせき}",
+      "{礫岩|れきがん}"
+    ],
+    "explanation": "{鉱脈|こうみゃく}の {外側|そとがわ}に ある {岩|いわ}だよ。{鉱脈|こうみゃく}の {中|なか}の {利用|りよう}しない {鉱物|こうぶつ}は {脈石|みゃくせき}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2590410 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09497793-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9295"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "マグマに {取り込|とりこ}まれて {火成岩|かせいがん}の {中|なか}に {残|のこ}った、{別|べつ}の {岩石|がんせき}の かけらは？",
+    "correct": "{捕獲岩|ほかくがん}",
+    "wrong": [
+      "{斑晶|はんしょう}",
+      "{石基|せっき}",
+      "{火山弾|かざんだん}"
+    ],
+    "explanation": "マグマの {通り道|とおりみち}に あった {岩|いわ}の {一部|いちぶ}が、とけ{切|き}らずに {残|のこ}った ものだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2828042 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 09504250-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.object.yaml",
+    "draftId": "draft-rika-9296"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{光|ひかり}を {吸収|きゅうしゅう}して {物質|ぶっしつ}の {電気|でんき}の {通|とお}しやすさが {変|か}わる {現象|げんしょう}は？",
+    "correct": "{光伝導|こうでんどう}",
+    "wrong": [
+      "{熱伝導|ねつでんどう}",
+      "{超伝導|ちょうでんどう}",
+      "{電磁誘導|でんじゆうどう}"
+    ],
+    "explanation": "{光|ひかり}が {当|あ}たると、{電気|でんき}を {運|はこ}べる {粒子|りゅうし}の {数|かず}が {増|ふ}える {物質|ぶっしつ}が あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2169340 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11429803-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9297"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{細胞膜|さいぼうまく}を {通|とお}して、{薄|うす}い {方|かた}から {濃|こ}い {方|かた}へ エネルギーを {使|つか}って {運|はこ}ぶ {仕組|しく}みは？",
+    "correct": "{能動輸送|のうどうゆそう}",
+    "wrong": [
+      "{受動輸送|じゅどうゆそう}",
+      "{単純|たんじゅん}{拡散|かくさん}",
+      "{浸透|しんとう}"
+    ],
+    "explanation": "{自然|しぜん}に {広|ひろ}がる {向|む}きに {逆|さか}らうよ。{坂|さか}を {上|のぼ}る ように エネルギーが いるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2432720,2432730 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13447899-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml ／ Open English Wordnet 13554389-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9298"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "エチレンの {二重結合|にじゅうけつごう}に {水素|すいそ}が {加|くわ}わり エタンに なる {反応|はんのう}は？",
+    "correct": "{付加反応|ふかはんのう}",
+    "wrong": [
+      "{置換|ちかん}{反応|はんのう}",
+      "{脱離反応|だつりはんのう}",
+      "{縮|ちぢみ}{合|ごう}{反応|はんのう}"
+    ],
+    "explanation": "{何|なに}かと {入れ替|いれか}わる ことなく、{水素|すいそ}が そのまま {仲間入|なかまい}りするよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2519290 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13448529-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9299"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "アルファ{崩壊|ほうかい}で {原子核|げんしかく}の {質量数|しつりょうすう}は どう {変|か}わる？",
+    "correct": "4{減|へ}る",
+    "wrong": [
+      "2{減|へ}る",
+      "2{増|ふ}える",
+      "4{増|ふ}える"
+    ],
+    "explanation": "{陽子|ようし} 2{個|こ}と {中性子|ちゅうせいし} 2{個|こ}が ひとまとめで {出|で}ていくよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2224270 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13450605-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9300"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{代謝|たいしゃ}の うち、エネルギーを {使|つか}って {簡単|かんたん}な {物質|ぶっしつ}から {複雑|ふくざつ}な {物質|ぶっしつ}を {作|つく}るのは？",
+    "correct": "{同化|どうか}",
+    "wrong": [
+      "{異化|いか}",
+      "{消化|しょうか}",
+      "{発酵|はっこう}"
+    ],
+    "explanation": "{植物|しょくぶつ}が {光|ひかり}の エネルギーで {糖|とう}を {作|つく}るのも {同化|どうか}の {例|れい}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1451970 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13451668-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9301"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{食事|しょくじ}や {運動|うんどう}の {影響|えいきょう}を {除|のぞ}き、{安静|あんせい}に して {生命|せいめい}を {保|たも}つために {必要|ひつよう}な {最低限|さいていげん}の {代謝|たいしゃ}は？",
+    "correct": "{基礎代謝|きそたいしゃ}",
+    "wrong": [
+      "{運動|うんどう}{代謝|たいしゃ}",
+      "{食事|しょくじ}{誘発性|ゆうはつせい}{熱|ねつ}{産生|さんせい}",
+      "{総|そう}エネルギー{消費量|しょうひりょう}"
+    ],
+    "explanation": "じっと して いても、{心臓|しんぞう}や {呼吸|こきゅう}の {筋肉|きんにく}は {働|はたら}いて いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1756770 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13458926-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9302"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{核分裂|かくぶんれつ}の {連鎖反応|れんさはんのう}で、{次|つぎ}の {核分裂|かくぶんれつ}を {引き起|ひきお}こす {粒子|りゅうし}は？",
+    "correct": "{中性子|ちゅうせいし}",
+    "wrong": [
+      "{電子|でんし}",
+      "{陽電子|ようでんし}",
+      "ニュートリノ"
+    ],
+    "explanation": "{一|ひと}つの {原子核|げんしかく}が {分|わ}かれると {出|で}てくる {中性子|ちゅうせいし}が、{別|べつ}の {原子核|げんしかく}に {飛び込|とびこ}むよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1782010 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13466797-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9303"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "ヒトの {配偶子|はいぐうし}を {作|つく}る {減数分裂|げんすうぶんれつ}で、{染色体|せんしょくたい}の {組|くみ}の {数|かず}は どう {変|か}わる？",
+    "correct": "{半分|はんぶん}になる",
+    "wrong": [
+      "2{倍|ばい}になる",
+      "4{倍|ばい}になる",
+      "{変|か}わらない"
+    ],
+    "explanation": "{精子|せいし}と {卵|たまご}が {出会|であ}った ときに、もとの {組|くみ}の {数|かず}に {戻|もど}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2634810,2172440 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13507318-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml ／ Open English Wordnet 13533928-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9304"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{健康|けんこう}な {成人|せいじん}で、{血液|けつえき}の {細胞|さいぼう}を {新|あたら}しく {作|つく}る {主|おも}な {場所|ばしょ}は？",
+    "correct": "{骨髄|こつづい}",
+    "wrong": [
+      "{すい臓|すいぞう}",
+      "{甲状腺|こうじょうせん}",
+      "{腎臓|じんぞう}"
+    ],
+    "explanation": "{骨|ほね}の {内部|ないぶ}に ある {骨髄|こつづい}で、{赤血球|せっけっきゅう}などが {作|つく}られて いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1662800 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13513656-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9305"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "でんぷんの {結合|けつごう}を {切|き}るとき、{水分|すいぶん}{子|こ}が {反応|はんのう}に {加|くわ}わるよ。この {反応|はんのう}は？",
+    "correct": "{加水分解|かすいぶんかい}",
+    "wrong": [
+      "{縮|ちぢみ}{合|ごう}",
+      "{中和|ちゅうわ}",
+      "{脱水反応|だっすいはんのう}"
+    ],
+    "explanation": "{水|みず}の {成分|せいぶん}が {二|ふた}つに {分|わ}かれ、{切|き}れた ところに {一|ひと}つずつ {付|つ}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1190330 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13516122-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9306"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{家庭|かてい}の IH{調理|ちょうり}{器|き}で、{鍋|なべ}そのものが {発熱|はつねつ}する もとに なるのは？",
+    "correct": "{鍋|なべ}を{流|なが}れる{渦電流|うずでんりゅう}",
+    "wrong": [
+      "{空気|くうき}{中|ちゅう}の{放電|ほうでん}",
+      "{鍋|なべ}と{台|たい}の{摩擦|まさつ}",
+      "{水蒸気|すいじょうき}の{凝縮|ぎょうしゅく}"
+    ],
+    "explanation": "{変化|へんか}する {磁場|じば}で {鍋|なべ}の {中|なか}に {電流|でんりゅう}を {起|お}こすよ。これが {誘導加熱|ゆうどうかねつ}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2513230 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13518987-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9307"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{動物細胞|どうぶつさいぼう}が {二|ふた}つに {分|わ}かれる {最後|さいご}に、{細胞|さいぼう}の {中央|ちゅうおう}が くびれる {過程|かてい}は？",
+    "correct": "{細胞質分裂|さいぼうしつぶんれつ}",
+    "wrong": [
+      "{核分裂|かくぶんれつ}",
+      "{染色体|せんしょくたい}の{複製|ふくせい}",
+      "{染色体|せんしょくたい}の{凝縮|ぎょうしゅく}"
+    ],
+    "explanation": "{核|かく}が {二|ふた}つに {分|わ}かれた {後|ご}、{核|かく}の {周|まわ}りの {部分|ぶぶん}も {分|わ}けるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2172470 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13525700-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9308"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "ヒトの {細胞|さいぼう}で クエン{酸|さん}{回路|かいろ}が {進|すす}む {細胞小器官|さいぼうしょうきかん}は？",
+    "correct": "ミトコンドリア",
+    "wrong": [
+      "ゴルジ{体|たい}",
+      "リボソーム",
+      "{小胞体|しょうほうたい}"
+    ],
+    "explanation": "クレブス{回路|かいろ}とも いうよ。{栄養|えいよう}から エネルギーを {取り出|とりだ}す {過程|かてい}の {一部|いちぶ}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1963400 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13526670-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9309"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{固体|こたい}の {岩石|がんせき}が {熱|ねつ}や {圧力|あつりょく}で {組織|そしき}や {鉱物|こうぶつ}の {組み合|くみあ}わせを {変|か}える {作用|さよう}は？",
+    "correct": "{変成作用|へんせいさよう}",
+    "wrong": [
+      "{堆積作用|たいせきさよう}",
+      "{侵食|しんしょく}{作用|さよう}",
+      "{運搬作用|うんぱんさよう}"
+    ],
+    "explanation": "{石灰岩|せっかいがん}が {熱|ねつ}を {受|う}けて {大理石|だいりせき}に {変|か}わるのが {一例|いちれい}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2517100 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13535851-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9310"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{染色体|せんしょくたい}が {18本|じゅうはっぽん}の {細胞|さいぼう}が {正常|せいじょう}に 2{回|かい} {有糸分裂|ゆうしぶんれつ}したよ。{新|あたら}しい {核|かく} {一|ひと}つに ある {染色体|せんしょくたい}は？",
+    "correct": "もとの{本数|ほんすう}",
+    "wrong": [
+      "{半分|はんぶん}の{本数|ほんすう}",
+      "2{倍|ばい}の{本数|ほんすう}",
+      "4{倍|ばい}の{本数|ほんすう}"
+    ],
+    "explanation": "{毎回|まいかい} コピーしてから {分|わ}けるので、{何度|なんど} {分裂|ぶんれつ}しても それぞれに {同|おな}じ {数|かず}が {届|とど}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2172460 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13537800-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9311"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{金属|きんぞく}の {亜鉛|あえん}が {銅|どう}イオンに {電子|でんし}を {渡|わた}したよ。{酸化|さんか}されたのは？",
+    "correct": "{亜鉛|あえん}だけ",
+    "wrong": [
+      "{銅|どう}イオンだけ",
+      "{両方|りょうほう}",
+      "どちらでもない"
+    ],
+    "explanation": "{電子|でんし}を {失|うしな}う {側|がわ}が {酸化|さんか}され、{受け取|うけと}る {側|がわ}が {還元|かんげん}されるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2634350 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13552002-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9312"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{白血球|はっけっきゅう}の {一部|いちぶ}が {異物|いぶつ}を {包み込|つつみこ}んで {細胞内|さいぼうない}で {分解|ぶんかい}する {働|はたら}きは？",
+    "correct": "{食作用|しょくさよう}",
+    "wrong": [
+      "{凝固|ぎょうこ}",
+      "{受動輸送|じゅどうゆそう}",
+      "{蒸散|じょうさん}"
+    ],
+    "explanation": "{細胞|さいぼう}の {表面|ひょうめん}が {異物|いぶつ}を ぐるりと {囲|かこ}み、{中|なか}に {取り込|とりこ}むよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2629320 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13557040-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9313"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{光|ひかり}を きっかけに {化学変化|かがくへんか}が {起|お}きる {例|れい}は？",
+    "correct": "{写真|しゃしん}フィルムの{感光|かんこう}",
+    "wrong": [
+      "{鏡|かがみ}での{反射|はんしゃ}",
+      "{水面|すいめん}での{屈折|くっせつ}",
+      "レンズでの{集光|しゅうこう}"
+    ],
+    "explanation": "フィルムの {感光|かんこう}では {光|ひかり}を {受|う}けた {物質|ぶっしつ}が {変化|へんか}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1719880 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13557726-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9314"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{溶|と}けていた {物質|ぶっしつ}が {溶液|ようえき}から {固体|こたい}として {出|で}てくる ことを {何|なに}という？",
+    "correct": "{析出|せきしゅつ}",
+    "wrong": [
+      "{溶解|ようかい}",
+      "{電離|でんり}",
+      "{蒸発|じょうはつ}"
+    ],
+    "explanation": "{水溶液|すいようえき}を {冷|ひ}やした ときに {結晶|けっしょう}が {出|で}てくるのも {析出|せきしゅつ}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1645910 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13561402-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9315"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{細胞分裂|さいぼうぶんれつ}に {備|そな}えて DNAと {同|おな}じ DNAを {作|つく}る {過程|かてい}は？",
+    "correct": "{複製|ふくせい}",
+    "wrong": [
+      "{転写|てんしゃ}",
+      "{翻訳|ほんやく}",
+      "{分化|ぶんか}"
+    ],
+    "explanation": "もとの DNAを {手本|てほん}に {新|あたら}しい DNAを {作|つく}るよ。{転写|てんしゃ}で {作|つく}るのは RNAだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1142690 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13571119-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9316"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{太陽|たいよう}の {中心|ちゅうしん}で {起|お}こる {熱核反応|ねつかくはんのう}を {分類|ぶんるい}すると？",
+    "correct": "{核融合|かくゆうごう}",
+    "wrong": [
+      "{核分裂|かくぶんれつ}",
+      "{酸化|さんか}{反応|はんのう}",
+      "{電気分解|でんきぶんかい}"
+    ],
+    "explanation": "とても {高|たか}い {温度|おんど}の {中|なか}で、{軽|かる}い {原子核|げんしかく}から より {重|おも}い {原子核|げんしかく}が できるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1832460 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13588380-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9317"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{原子核|げんしかく}の {中|なか}で {陽子|ようし}と {中性子|ちゅうせいし}を {結|むす}びつける {核力|かくりょく}の もとは？",
+    "correct": "{強|つよ}い{相互作用|そうごさよう}",
+    "wrong": [
+      "{弱|よわ}い{相互作用|そうごさよう}",
+      "{電磁相互作用|でんじそうごさよう}",
+      "{重力相互作用|じゅうりょくそうごさよう}"
+    ],
+    "explanation": "{陽子|ようし}どうしが {電気|でんき}で {反発|はんぱつ}しても、{近|ちか}くでは それに {勝|まさ}る {力|ちから}が {働|はたら}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2224080 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11537252-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9318"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{中性子|ちゅうせいし}が {陽子|ようし}、{電子|でんし}、{反|はん}ニュートリノに {変|か}わるとき、{主役|しゅやく}に なる {力|ちから}は？",
+    "correct": "{弱|よわ}い{相互作用|そうごさよう}",
+    "wrong": [
+      "{強|つよ}い{相互作用|そうごさよう}",
+      "{重力相互作用|じゅうりょくそうごさよう}",
+      "{電磁相互作用|でんじそうごさよう}"
+    ],
+    "explanation": "{素粒子|そりゅうし}の {種類|しゅるい}を {変|か}える {働|はたら}きが あり、ベータ{崩壊|ほうかい}に {関係|かんけい}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1324540 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11537643-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9319"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{磁気回路|じきかいろ}で {電気回路|でんきかいろ}の {起電力|きでんりょく}に {対応|たいおう}し、{磁束|じそく}を {生|しょう}じさせるのは？",
+    "correct": "{起磁力|きじりょく}",
+    "wrong": [
+      "{磁気抵抗|じきていこう}",
+      "{保磁力|ほじりょく}",
+      "{誘電率|ゆうでんりつ}"
+    ],
+    "explanation": "コイルの {巻|ま}き{数|すう}と {流|なが}れる {電流|でんりゅう}を かけて {求|もと}められるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1639490 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11544169-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9320"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{結晶|けっしょう}に X{線|せん}を {当|あ}てて {回折|かいせつ}の {模様|もよう}から {推定|すいてい}できるのは？",
+    "correct": "{原子|げんし}の{並び方|ならびかた}",
+    "wrong": [
+      "{結晶|けっしょう}の{年代|ねんだい}",
+      "{原子核|げんしかく}の{寿命|じゅみょう}",
+      "{試料|しりょう}の{比熱|ひねつ}"
+    ],
+    "explanation": "{並|なら}んだ {原子|げんし}が {散|ち}らす {波|なみ}が、{特定|とくてい}の {向|む}きで {強|つよ}め{合|あ}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2766860 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11547837-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9321"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{恒星|こうせい}の {年周視差|ねんしゅうしさ}を {調|しら}べるとき、{観測|かんそく}{場所|ばしょ}の {移動|いどう}に {利用|りよう}するのは？",
+    "correct": "{地球|ちきゅう}の{公転|こうてん}",
+    "wrong": [
+      "{地球|ちきゅう}の{自転|じてん}",
+      "{太陽|たいよう}の{自転|じてん}",
+      "{月|つき}の{公転|こうてん}"
+    ],
+    "explanation": "{半年|はんとし} {離|はな}して {見|み}ると、{地球|ちきゅう}の {軌道|きどう}の {反対側|はんたいがわ}から {星|ほし}を {見|み}られるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2838156 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11549087-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9322"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{核|かく}が {直接|ちょくせつ} くびれて {分|わ}かれ、{染色体|せんしょくたい}を {動|うご}かす {紡錘体|ぼうすいたい}を {作|つく}らない {分裂|ぶんれつ}は？",
+    "correct": "{無糸分裂|むしぶんれつ}",
+    "wrong": [
+      "{有糸分裂|ゆうしぶんれつ}",
+      "{減数|げんすう}{第一|だいいち}{分裂|ぶんれつ}",
+      "{減数|げんすう}{第二|だいに}{分裂|ぶんれつ}"
+    ],
+    "explanation": "{糸|いと}の ような {仕組|しく}みを {使|つか}わずに {核|かく}が {二|ふた}つに なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2236990 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13451247-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9323"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{化合物|かごうぶつ} ABと CDが {相手|あいて}を {取り替|とりか}え、ADと CBに なる {反応|はんのう}の {分類|ぶんるい}は？",
+    "correct": "{複分解|ふくぶんかい}",
+    "wrong": [
+      "{単純|たんじゅん}な{分解|ぶんかい}",
+      "{付加反応|ふかはんのう}",
+      "{重合|じゅうごう}{反応|はんのう}"
+    ],
+    "explanation": "{二組|ふたくみ}の ペアが パートナーを {交換|こうかん}する {形|かたち}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2670550 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13490269-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9324"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{不飽和|ふほうわ}{油脂|ゆし}の {炭素|たんそ}{同士|どうし}の {二重結合|にじゅうけつごう}に {水素|すいそ}を {加|くわ}えると、{通常|つうじょう} どう {変|か}わる？",
+    "correct": "{飽和|ほうわ}{度|ど}が{上|あ}がる",
+    "wrong": [
+      "{炭素|たんそ}{数|すう}が{増|ふ}える",
+      "{酸素|さんそ}{数|すう}が{減|へ}る",
+      "{二重結合|にじゅうけつごう}が{増|ふ}える"
+    ],
+    "explanation": "{二重結合|にじゅうけつごう}が {単結合|たんけつごう}に なり、{水素|すいそ}が {付|つ}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2169580 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13515910-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9325"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{細胞|さいぼう}{呼吸|こきゅう}の {酸化的|さんかてき}リン{酸化|さんか}で、ADPに リン{酸|さん}が {付|つ}いて できるのは？",
+    "correct": "ATP",
+    "wrong": [
+      "AMP",
+      "DNA",
+      "RNA"
+    ],
+    "explanation": "リン{酸|さん}の {部分|ぶぶん}が {二|ふた}つから {三|みっ}つに {増|ふ}え、{活動|かつどう}に {使|つか}う エネルギーを {蓄|たくわ}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2634360 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13552192-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9326"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{原子核|げんしかく}の {近|ちか}くで {高|こう}エネルギーの {ガンマ線|がんません}が {電子|でんし}と もう {一|ひと}つの {粒子|りゅうし}に {変|か}わったよ。その {粒子|りゅうし}は？",
+    "correct": "{陽電子|ようでんし}",
+    "wrong": [
+      "{中性子|ちゅうせいし}",
+      "{光子|こうし}",
+      "ミュー{粒子|りゅうし}"
+    ],
+    "explanation": "{電気|でんき}を もたない {光|ひかり}から、プラスと マイナスの ペアが {生|う}まれるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2421900 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13552638-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9327"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{水|みず}の {放射線分解|ほうしゃせんぶんかい}で、{化学変化|かがくへんか}の もとに なるのは？",
+    "correct": "{分子|ぶんし}の{結合|けつごう}が{切|き}れる",
+    "wrong": [
+      "{水|みず}が{凍|こお}る",
+      "{気圧|きあつ}が{下|さ}がる",
+      "{音波|おんぱ}が{反射|はんしゃ}する"
+    ],
+    "explanation": "{放射線|ほうしゃせん}から {受け取|うけと}った エネルギーで、{水分|すいぶん}{子|こ}が {分|わ}かれるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2515680 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13566830-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.process.yaml",
+    "draftId": "draft-rika-9328"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{太平洋|たいへいよう}の {北赤道海流|きたせきどうかいりゅう}が {赤道|せきどう}の {北側|きたがわ}を {流|なが}れる {向|む}きは？",
+    "correct": "{東|ひがし}から{西|にし}",
+    "wrong": [
+      "{西|にし}から{東|ひがし}",
+      "{北|きた}から{南|みなみ}",
+      "{南|みなみ}から{北|きた}"
+    ],
+    "explanation": "{貿易風|ぼうえきふう}に {押|お}され、フィリピンの {方|かた}へ {向|む}かうよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2848759 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11509630-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9329"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{北米|ほくべい}{東岸|とうがん}を {進|すす}む メキシコ{湾流|わんりゅう}の {水温|すいおん}と {流|なが}れる {向|む}きの {組み合|くみあ}わせは？",
+    "correct": "{暖流|だんりゅう}で{北上|ほくじょう}",
+    "wrong": [
+      "{暖流|だんりゅう}で{南下|なんか}",
+      "{寒流|かんりゅう}で{北上|ほくじょう}",
+      "{寒流|かんりゅう}で{南下|なんか}"
+    ],
+    "explanation": "{低|てい}{緯度|いど}の {暖|あたた}かい {海水|かいすい}を {北|きた}へ {運|はこ}ぶよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1969010 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11509936-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9330"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "ある {地域|ちいき}で {一定期間|いっていきかん}の {卓越風|たくえつふう}を {調|しら}べるよ。{風向|ふうこう}ごとに {集計|しゅうけい}するのは？",
+    "correct": "{吹|ふ}いた{回数|かいすう}",
+    "wrong": [
+      "{最大|さいだい}{瞬間風速|しゅんかんふうそく}",
+      "{平均気温|へいきんきおん}",
+      "{最低|さいてい}{気圧|きあつ}"
+    ],
+    "explanation": "{同|おな}じ {間隔|かんかく}で {記録|きろく}して、いちばん よく {現|あらわ}れる {風向|ふうこう}を {見|み}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1415600 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11517986-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9331"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{本|ほん}を {重|かさ}ね、{下|した}を {固定|こてい}して {上|うえ}だけ {横|よこ}に ずらしたよ。こうした {変形|へんけい}は？",
+    "correct": "{せん断|せんだん}",
+    "wrong": [
+      "{圧縮|あっしゅく}",
+      "{膨張|ぼうちょう}",
+      "ねじり"
+    ],
+    "explanation": "{層|そう}と {層|そう}が {平行|へいこう}を {保|たも}ったまま ずれる {変形|へんけい}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1564640 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11527156-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9332"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{一度|いちど}に {数多|かずおお}くの {流星|りゅうせい}が {見|み}える {流星雨|りゅうせいう}。{地球|ちきゅう}が {通り抜|とおりぬ}けて いるのは？",
+    "correct": "{小|ちい}さな{天体|てんたい}の{粒|つぶ}の{群|む}れ",
+    "wrong": [
+      "{月|つき}の{影|かげ}",
+      "{太陽|たいよう}の{黒点|こくてん}",
+      "{木星|もくせい}の{環|わ}"
+    ],
+    "explanation": "{粒|つぶ}が {次々|つぎつぎ}に {地球|ちきゅう}の {大気|たいき}に {飛び込|とびこ}んで {光|ひか}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1552380 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11527418-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9333"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{周波数|しゅうはすう} 1メガヘルツの {放送|ほうそう}{電波|でんぱ}は どの {帯域|たいいき}？",
+    "correct": "{中波|ちゅうは}",
+    "wrong": [
+      "{長波|ちょうは}",
+      "{短波|たんぱ}",
+      "{超短波|ちょうたんぱ}"
+    ],
+    "explanation": "{中波|ちゅうは}は 300キロヘルツから 3メガヘルツまで。AMラジオで おなじみだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1425290 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11527739-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9334"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{太陽|たいよう}の {表面|ひょうめん}{付近|ふきん}で {突然|とつぜん} {起|お}こり、{強|つよ}い X{線|せん}などを {出|だ}す {爆発|ばくはつ}{現象|げんしょう}は？",
+    "correct": "{太陽|たいよう}フレア",
+    "wrong": [
+      "{太陽風|たいようふう}",
+      "{日食|にっしょく}",
+      "{自転|じてん}"
+    ],
+    "explanation": "{短時間|たんじかん}に {大|おお}きな エネルギーが {放出|ほうしゅつ}され、{地球|ちきゅう}の {通信|つうしん}に {影響|えいきょう}する ことも あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2106470 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11530641-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9335"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{太陽|たいよう}の {光|ひかり}{球|だま}に {見|み}える {白斑|はくはん}は、{特|とく}に どの {近|ちか}くに {現|あらわ}れやすい？",
+    "correct": "{黒点|こくてん}",
+    "wrong": [
+      "コロナの{外縁|がいえん}",
+      "{太陽|たいよう}の{中心|ちゅうしん}",
+      "{対流|たいりゅう}{層|そう}の{底|そこ}"
+    ],
+    "explanation": "{黒点|こくてん}の {周|まわ}りなどに {見|み}える、{周囲|しゅうい}より {明|あか}るい {部分|ぶぶん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1841560 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11531594-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9336"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{気象学|きしょうがく}で スコールと {呼|よ}ぶ {現象|げんしょう}に {必|かなら}ず {関係|かんけい}するのは？",
+    "correct": "{風|かぜ}の{急|きゅう}な{強|つよ}まり",
+    "wrong": [
+      "{激|はげ}しい{降雨|こうう}",
+      "{気温|きおん}の{急上昇|きゅうじょうしょう}",
+      "{雷|かみなり}の{発生|はっせい}"
+    ],
+    "explanation": "{雨|あめ}を {伴|ともな}う ことが {多|おお}いけれど、{風|かぜ}の {変化|へんか}に {注目|ちゅうもく}した {名前|なまえ}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1069000 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11534441-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9337"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "ヘリウムの {原子核|げんしかく}が {高速|こうそく}で {飛|と}ぶ {放射線|ほうしゃせん}は？",
+    "correct": "{アルファ線|あるふぁせん}",
+    "wrong": [
+      "{ベータ線|べーたせん}",
+      "{ガンマ線|がんません}",
+      "X{線|せん}"
+    ],
+    "explanation": "{陽子|ようし}と {中性子|ちゅうせいし}が {二|ふた}つずつ {集|あつ}まって {飛|と}んで くるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1019550 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11443721-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9338"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{真空|しんくう}に {近|ちか}い {放電管|ほうでんかん}に {現|あらわ}れる {陰極線|いんきょくせん}。その {正体|しょうたい}は？",
+    "correct": "{電子|でんし}の{流|なが}れ",
+    "wrong": [
+      "{陽子|ようし}の{流|なが}れ",
+      "{中性子|ちゅうせいし}の{流|なが}れ",
+      "{光|ひかり}の{波|なみ}"
+    ],
+    "explanation": "マイナスの {電気|でんき}を もつ {粒|つぶ}の {流|なが}れだよ。{電場|でんば}を かけると {曲|ま}がるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1170300 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11448681-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9339"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{原子核|げんしかく}を ばらばらの {陽子|ようし}と {中性子|ちゅうせいし}に {分|わ}けるのに {必要|ひつよう}な エネルギーは？",
+    "correct": "{結合|けつごう}エネルギー",
+    "wrong": [
+      "{光子|こうし}エネルギー",
+      "{イオン化|いおんか}エネルギー",
+      "{活性化|かっせいか}エネルギー"
+    ],
+    "explanation": "{粒子|りゅうし}を {結|むす}びつける {力|ちから}に {逆|さか}らって、{引き離|ひきはな}すのに いる {分|ぶん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2415540 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11449171-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9340"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{中性|ちゅうせい}の {物体|ぶったい}から {電子|でんし}を 5{個|こ} {取り去|とりさ}り、2{個|こ} {戻|もど}したよ。{残|のこ}る {電荷|でんか}は？",
+    "correct": "{陽子|ようし}3{個|こ}{分|ぶん}",
+    "wrong": [
+      "{電子|でんし}3{個|こ}{分|ぶん}",
+      "{陽子|ようし}7{個|こ}{分|ぶん}",
+      "{電子|でんし}7{個|こ}{分|ぶん}"
+    ],
+    "explanation": "{電子|でんし}が 3{個|こ} {足|た}りないので、その{分|ぶん}だけ プラスに なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2805560,2632450 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11455985-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml ／ Open English Wordnet 11456133-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9341"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{酸素|さんそ}{分子|ぶんし}の {二重結合|にじゅうけつごう}で、{二|ふた}つの {原子|げんし}が {共有|きょうゆう}する {電子|でんし}の {総数|そうすう}は？",
+    "correct": "4{個|こ}",
+    "wrong": [
+      "2{個|こ}",
+      "6{個|こ}",
+      "8{個|こ}"
+    ],
+    "explanation": "{電子|でんし}の ペアが {二組|ふたくみ} あるので、{二|ふた}つずつ {数|かぞ}えて {四|よっ}つだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1729810 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11457937-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9342"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{物質|ぶっしつ}を {通|とお}るとき {原子|げんし}から {電子|でんし}を {はじき出|はじきだ}せる {放射線|ほうしゃせん}の {総称|そうしょう}は？",
+    "correct": "{電離放射線|でんりほうしゃせん}",
+    "wrong": [
+      "{可視光線|かしこうせん}",
+      "{遠赤外線|えんせきがいせん}",
+      "{音波|おんぱ}"
+    ],
+    "explanation": "{電子|でんし}が {離|はな}れると、{原子|げんし}は プラスの {電気|でんき}を もつ イオンに なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2446310 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11457691-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9343"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{真空|しんくう}{中|ちゅう}で {波長|はちょう}が {短|みじか}い {順|じゅん}に {並|なら}んで いるのは？",
+    "correct": "{紫外線|しがいせん}→{可視|かし}{光|こう}→{赤外線|せきがいせん}",
+    "wrong": [
+      "{赤外線|せきがいせん}→{可視|かし}{光|こう}→{紫外線|しがいせん}",
+      "{可視|かし}{光|こう}→{赤外線|せきがいせん}→{紫外線|しがいせん}",
+      "{可視|かし}{光|こう}→{紫外線|しがいせん}→{赤外線|せきがいせん}"
+    ],
+    "explanation": "{虹|にじ}の {紫|むらさき}の {外側|そとがわ}は {波長|はちょう}が {短|みじか}く、{赤|あか}の {外側|そとがわ}は {長|なが}いよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2616720 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11489881-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9344"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "ドライアイスが {液体|えきたい}を {経|へ}ずに {気体|きたい}に なるとき、{昇華熱|しょうかねつ}は どう {動|うご}く？",
+    "correct": "{周囲|しゅうい}から{受け取|うけと}る",
+    "wrong": [
+      "{周囲|しゅうい}に{放出|ほうしゅつ}する",
+      "{出入|でい}りしない",
+      "{昇華|しょうか}{後|ご}に{初|はじ}めて{吸収|きゅうしゅう}する"
+    ],
+    "explanation": "{周|まわ}りの {熱|ねつ}を {奪|うば}うので、{食品|しょくひん}などを {冷|ひ}やせるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2217980 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11492377-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9345"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{光|ひかり}を {波長|はちょう}ごとに {分|わ}けると、とびとびの {細|ほそ}い {輝線|きせん}だけが {見|み}えたよ。{何|なに}スペクトル？",
+    "correct": "{線|せん}スペクトル",
+    "wrong": [
+      "{連続|れんぞく}スペクトル",
+      "{吸収|きゅうしゅう}スペクトル",
+      "{帯|おび}スペクトル"
+    ],
+    "explanation": "{原子|げんし}が {出|だ}す {光|ひかり}には {決|き}まった {波長|はちょう}が あるよ。{元素|げんそ}を {調|しら}べる {手|て}がかりだね。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2163440 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11495876-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9346"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{磁場|じば}の {中|なか}を {磁場|じば}に {直角|ちょっかく}に {走|はし}る {電子|でんし}。{磁場|じば}から {受|う}ける {力|ちから}と {電子|でんし}の {速度|そくど}の なす {角|かく}は？",
+    "correct": "90{度|ど}",
+    "wrong": [
+      "0{度|ど}",
+      "45{度|ど}",
+      "180{度|ど}"
+    ],
+    "explanation": "{磁場|じば}による ローレンツ{力|りょく}は、{電子|でんし}の {進|すす}む {向|む}きを {曲|ま}げるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2231650 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11496082-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9347"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{地球|ちきゅう}の {周|まわ}りで、{宇宙|うちゅう}から {来|く}る {電気|でんき}を {帯|お}びた {粒|つぶ}の {動|うご}きを {地球|ちきゅう}の {磁場|じば}が {支配|しはい}する {領域|りょういき}は？",
+    "correct": "{磁気圏|じきけん}",
+    "wrong": [
+      "{対流圏|たいりゅうけん}",
+      "{地殻|ちかく}",
+      "{水圏|すいけん}"
+    ],
+    "explanation": "{地球|ちきゅう}の {磁場|じば}は {空気|くうき}が ほとんど ない {遠|とお}い {所|ところ}に まで {広|ひろ}がって いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2242520 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11497441-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9348"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{対立遺伝子|たいりついでんし} Aと aで Aが {完全|かんぜん}に {顕性|けんせい}だよ。AAと {同|おな}じ {形質|けいしつ}を {示|しめ}すのは？",
+    "correct": "Aaだけ",
+    "wrong": [
+      "aaだけ",
+      "Aaとaa",
+      "どちらも{示|しめ}さない"
+    ],
+    "explanation": "{顕性|けんせい}は {優性|ゆうせい}とも いうよ。Aが {一|ひと}つ あれば その {特徴|とくちょう}が {表|あらわ}れるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1539350 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11433914-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9349"
+  },
+  {
+    "genre": "rika",
+    "stars": 4,
+    "text": "{飛行機|ひこうき}が エアポケットで {急|きゅう}に {高度|こうど}を {落|お}としたよ。{原因|げんいん}に なる {空気|くうき}の {動|うご}きは？",
+    "correct": "{強|つよ}い{下降気流|かこうきりゅう}",
+    "wrong": [
+      "{安定|あんてい}した{上昇気流|じょうしょうきりゅう}",
+      "{一定|いってい}の{横風|おうふう}",
+      "{無風|むふう}{状態|じょうたい}"
+    ],
+    "explanation": "{下向|したむ}きの {空気|くうき}の {流|なが}れに {巻き込|まきこ}まれると、{機体|きたい}も {押し下|おしさ}げられるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1027480 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11443142-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9350"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{原子|げんし}の {磁気|じき}が {逆|ぎゃく}{向|む}きに {並|なら}んでも、{大|おお}きさが {違|ちが}って {打ち消|うちけ}し{切|き}れない {磁性|じせい}は？",
+    "correct": "フェリ{磁性|じせい}",
+    "wrong": [
+      "{反|はん}{強磁性|きょうじせい}",
+      "{反|はん}{磁性|じせい}",
+      "{常磁性|じょうじせい}"
+    ],
+    "explanation": "{反対|はんたい}{向|む}きの {磁石|じしゃく}を {組|くみ}に しても、{強|つよ}い {方|ほう}の {分|ぶん}が {少|すこ}し {残|のこ}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2826334 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11500491-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9351"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "アルミニウムや {白金|はっきん}の ように、{磁場|じば}を かけた {間|あいだ}だけ {同|おな}じ {向|む}きに {弱|よわ}く {磁化|じか}する {性質|せいしつ}は？",
+    "correct": "{常磁性|じょうじせい}",
+    "wrong": [
+      "{強磁性|きょうじせい}",
+      "{反|はん}{磁性|じせい}",
+      "{超伝導|ちょうでんどう}{性|せい}"
+    ],
+    "explanation": "{外|そと}の {磁場|じば}を {消|け}すと、{磁石|じしゃく}の ような {性質|せいしつ}も {消|き}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2226140 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11500921-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9352"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{南|みなみ}フランスで {冬|ふゆ}に {吹|ふ}く ミストラルは、どの {方角|ほうがく}から {来|く}る {風|かぜ}？",
+    "correct": "{北|きた}{寄|よ}り",
+    "wrong": [
+      "{南|みなみ}{寄|よ}り",
+      "{東|ひがし}{寄|よ}り",
+      "{南西|なんせい}{寄|よ}り"
+    ],
+    "explanation": "{冷|つめ}たい {空気|くうき}が ローヌ{川|がわ}の {谷|たに}を {抜|ぬ}け、{地中海|ちちゅうかい}へ {吹き出|ふきだ}すよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1130790 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11503273-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9353"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "イオンビームを {電場|でんば}で {曲|ま}げられるのは、{粒子|りゅうし}に どんな {性質|せいしつ}が あるから？",
+    "correct": "{電荷|でんか}を{持|も}つ",
+    "wrong": [
+      "{自転|じてん}している",
+      "{質量|しつりょう}が{大|おお}きい",
+      "{磁石|じしゃく}に{引|ひ}かれる"
+    ],
+    "explanation": "{電気|でんき}を {帯|お}びた {粒|つぶ}を そろえて {飛|と}ばすよ。{電場|でんば}で {力|ちから}を {受|う}けて {向|む}きが {変|か}わるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2470030 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11506449-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9354"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{太陽|たいよう}と {同|おな}じ {高|たか}さを {通|とお}り {地平線|ちへいせん}に {平行|へいこう}に {延|の}びる {幻日環|げんじつかん}。{光|ひかり}を {反射|はんしゃ}するのは？",
+    "correct": "{氷|こおり}の{結晶|けっしょう}",
+    "wrong": [
+      "{酸素|さんそ}{分子|ぶんし}",
+      "{雨粒|あまつぶ}",
+      "{火山灰|かざんばい}"
+    ],
+    "explanation": "{空|そら}{高|たか}く {浮|う}かんだ {氷|こおり}の {結晶|けっしょう}の {側面|そくめん}が、{小|ちい}さな {鏡|かがみ}に なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2694840 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11507933-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9355"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{光|ひかり}を {当|あ}てるのを やめても、しばらく {続|つづ}く {発光|はっこう}を {何|なに}という？",
+    "correct": "{燐光|りんこう}",
+    "wrong": [
+      "{散乱|さんらん}",
+      "{反射|はんしゃ}",
+      "{回折|かいせつ}"
+    ],
+    "explanation": "{受け取|うけと}った エネルギーを {時間|じかん}を かけて {光|ひかり}に {変|か}えて いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1757920 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11511426-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9356"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{遺伝学|いでんがく}で SNPと {略|りゃく}す {多型|たけい}。DNA{配列|はいれつ}の どれだけの {違|ちが}いに {注目|ちゅうもく}する？",
+    "correct": "{塩基|えんき}1{個|こ}",
+    "wrong": [
+      "{染色体|せんしょくたい}{1本|いっぽん}",
+      "{遺伝子|いでんし}1{組|くみ}",
+      "{細胞|さいぼう}1{個|こ}"
+    ],
+    "explanation": "{長|なが}い {文字列|もじれつ}の {一|いち}{か所|かしょ}だけ、{別|べつ}の {文字|もじ}に {置き換|おきか}わった ような {違|ちが}いだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2441990 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11513852-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9357"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{神経|しんけい}の {検査|けんさ}で {音|おと}を {鳴|な}らして {測|はか}る「{聴覚|ちょうかく}{誘発電位|ゆうはつでんい}」。{記録|きろく}するのは？",
+    "correct": "{刺激|しげき}への{電気|でんき}{的|てき}な{応答|おうとう}",
+    "wrong": [
+      "{耳|みみ}の{中|なか}の{空気圧|くうきあつ}",
+      "{鼓膜|こまく}の{質量|しつりょう}",
+      "{音源|おんげん}の{振動数|しんどうすう}"
+    ],
+    "explanation": "{音|おと}の {刺激|しげき}が {伝|つた}わるときに {起|お}こる {小|ちい}さな {電気|でんき}の {変化|へんか}を とらえるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2655750 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11514476-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9358"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{太陽|たいよう}{帆|ほ}が {真空|しんくう}の {宇宙|うちゅう}で {光|ひかり}を {受|う}けて {加速|かそく}するのは、{光|ひかり}が {何|なに}を {渡|わた}すから？",
+    "correct": "{運動量|うんどうりょう}",
+    "wrong": [
+      "{電荷|でんか}",
+      "{原子核|げんしかく}",
+      "{酸素|さんそ}{分子|ぶんし}"
+    ],
+    "explanation": "{光|ひかり}の {粒|つぶ}も {物|もの}を {押|お}せるよ。{広|ひろ}い {帆|ほ}に {集|あつ}まる {小|ちい}さな {力|ちから}を {利用|りよう}するんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2515700 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11517573-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9359"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{質量|しつりょう}{分析|ぶんせき}で スペクトルの {横軸|よこじく}に とる「m/z」は、イオンの {質量|しつりょう}を {何|なん}で {割|わ}った {値|ね}に {対応|たいおう}する？",
+    "correct": "{電荷|でんか}{数|すう}の{絶対値|ぜったいち}",
+    "wrong": [
+      "{中性子|ちゅうせいし}{数|すう}",
+      "{電子|でんし}{数|すう}",
+      "{原子|げんし}{数|すう}"
+    ],
+    "explanation": "{同|おな}じ {質量|しつりょう}でも、{電荷|でんか}が 2{倍|ばい}の イオンは {半分|はんぶん}の {位置|いち}に {現|あらわ}れるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2233210 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11521097-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9360"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{放射線検出器|ほうしゃせんけんしゅつき}で {利用|りよう}する シンチレーションとは？",
+    "correct": "{一瞬|いっしゅん}の{発光|はっこう}",
+    "wrong": [
+      "{持続的|じぞくてき}な{発熱|はつねつ}",
+      "{気泡|きほう}の{成長|せいちょう}",
+      "{磁場|じば}の{反転|はんてん}"
+    ],
+    "explanation": "{放射線|ほうしゃせん}を {受|う}けた {物質|ぶっしつ}が、{短|みじか}い {光|ひかり}の {合図|あいず}を {出|だ}すよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2231580 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11526767-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9361"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{北|きた}アフリカや アラビアで {吹|ふ}く {熱|あつ}く {乾|かわ}いた {砂|すな}{混|ま}じりの {風|かぜ}は？",
+    "correct": "シムーン",
+    "wrong": [
+      "ミストラル",
+      "やませ",
+      "ボラ"
+    ],
+    "explanation": "{砂漠|さばく}を {吹|ふ}き{渡|わた}り、{細|こま}かな {砂|すな}を {巻き上|まきあ}げるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1061250 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11528073-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9362"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{銅線|どうせん}に {高周波|こうしゅうは}の {交流|こうりゅう}を {流|なが}すと、{電流|でんりゅう}が {集|あつ}まりやすいのは？",
+    "correct": "{表面|ひょうめん}{近|ちか}く",
+    "wrong": [
+      "{中心|ちゅうしん}{軸|じく}だけ",
+      "{両端|りょうたん}だけ",
+      "{中心|ちゅうしん}と{表面|ひょうめん}の{中間|ちゅうかん}"
+    ],
+    "explanation": "{周波数|しゅうはすう}が {高|たか}いほど、{表面|ひょうめん}に {近|ちか}い {薄|うす}い {部分|ぶぶん}に {偏|かたよ}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2671300 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11528215-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9363"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{素粒子|そりゅうし}の {理論|りろん}で {電磁相互作用|でんじそうごさよう}を {伝|つた}える {粒子|りゅうし}は？",
+    "correct": "{光子|こうし}",
+    "wrong": [
+      "グルーオン",
+      "ニュートリノ",
+      "ヒッグス{粒子|りゅうし}"
+    ],
+    "explanation": "{電気|でんき}や {磁気|じき}の {力|ちから}には {光|ひかり}の {粒|つぶ}が {関|かか}わって いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2224090 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11536872-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9364"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{電気石|でんきせき}で {焦電気|しょうでんき}が {現|あらわ}れる きっかけは？",
+    "correct": "{温度|おんど}の{変化|へんか}",
+    "wrong": [
+      "{磁場|じば}の{反転|はんてん}",
+      "{表面|ひょうめん}の{摩擦|まさつ}",
+      "{放射線|ほうしゃせん}の{吸収|きゅうしゅう}だけ"
+    ],
+    "explanation": "{結晶|けっしょう}の {温度|おんど}が {変|か}わると、{内部|ないぶ}の {電気|でんき}の {偏|かたよ}り{方|かた}も {変|か}わるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1882840 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11455775-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9365"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{西アフリカ|にしあふりか}の {乾|かわ}いた {風|かぜ} ハルマッタン。{運|はこ}んでくる {細|こま}かい {砂|すな}ぼこりの {主|おも}な {出所|しゅっしょ}は？",
+    "correct": "{サハラ砂漠|さはらさばく}",
+    "wrong": [
+      "ナミブ{砂漠|さばく}",
+      "{ゴビ砂漠|ごびさばく}",
+      "アタカマ{砂漠|さばく}"
+    ],
+    "explanation": "{北半球|きたはんきゅう}の {冬|ふゆ}に サハラから {西アフリカ|にしあふりか}の {海岸|かいがん}へ {吹|ふ}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2407620 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11458870-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9366"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{同|おな}じ {磁場|じば}の {強|つよ}さでも、それまでの {変化|へんか}によって {磁化|じか}の {値|ね}が {違|ちが}う {現象|げんしょう}は？",
+    "correct": "ヒステリシス",
+    "wrong": [
+      "{共振|きょうしん}",
+      "{誘導加熱|ゆうどうかねつ}",
+      "{回折|かいせつ}"
+    ],
+    "explanation": "{磁場|じば}を {強|つよ}めるときと {弱|よわ}めるときで、グラフが {別|べつ}の {道|みち}を {通|とお}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2137860 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11487718-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9367"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{気体|きたい}の {分子|ぶんし}を {別々|べつべつ}の {原子|げんし}に {切り離|きりはな}すのに {必要|ひつよう}な {熱|ねつ}は？",
+    "correct": "{解離熱|かいりねつ}",
+    "wrong": [
+      "{蒸発熱|じょうはつねつ}",
+      "{融解熱|ゆうかいねつ}",
+      "{凝縮|ぎょうしゅく}{熱|ねつ}"
+    ],
+    "explanation": "{液体|えきたい}や {固体|こたい}に {変|か}えるのではなく、{分子|ぶんし}の {中|なか}の {結|むす}びつきを {切|き}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1976240 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11491021-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9368"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "NMRで {水素|すいそ}{原子|げんし}を {調|しら}べるとき、{磁場|じば}の {中|なか}で {電波|でんぱ}と {共鳴|きょうめい}させるのは？",
+    "correct": "{原子核|げんしかく}",
+    "wrong": [
+      "{電子殻|でんしかく}",
+      "{分子|ぶんし}{全体|ぜんたい}の{振動|しんどう}",
+      "{原子|げんし}{間|あいだ}の{結合|けつごう}だけ"
+    ],
+    "explanation": "{最|もっと}も {多|おお}い {水素|すいそ}の {原子核|げんしかく}は {陽子|ようし} {一|ひと}つだよ。{小|ちい}さな {磁石|じしゃく}の ように {振る舞|ふるま}うんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1978140 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11499298-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9369"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{脳波|のうは}の うち、{目覚|めざ}めて {注意|ちゅうい}を {集中|しゅうちゅう}して いるときに {現|あらわ}れやすいのは？",
+    "correct": "ベータ{波|は}",
+    "wrong": [
+      "デルタ{波|は}",
+      "シータ{波|は}",
+      "アルファ{波|は}"
+    ],
+    "explanation": "ベータ{波|は}は {比較的|ひかくてき} {速|はや}い リズムだよ。{深|ふか}い {眠|ねむ}りでは {遅|おそ}い {波|なみ}が {目立|めだ}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2509530 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11448976-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml",
+    "draftId": "draft-rika-9370"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "トルエンと キシレンを {芳香族炭化水素|ほうこうぞくたんかすいそ}に {分類|ぶんるい}する {根拠|こんきょ}に なる {共通|きょうつう}の {構造|こうぞう}は？",
+    "correct": "ベンゼン{環|かん}",
+    "wrong": [
+      "{水酸基|すいさんき}",
+      "カルボキシ{基|もと}",
+      "アミノ{基|もと}"
+    ],
+    "explanation": "{炭素|たんそ}が {六|むっ}つ {輪|わ}に なった {部分|ぶぶん}が あるよ。{香|かお}りで {分類|ぶんるい}する わけでは ないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2515040 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14792175-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9371"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{食品|しょくひん}の {保存料|ほぞんりょう}にも なる、{芳香|ほうこう}{族|ぞく}カルボン{酸|さん}の ナトリウム{塩|しお}は？",
+    "correct": "{安息香酸|あんそくこうさん}ナトリウム",
+    "wrong": [
+      "{塩化ナトリウム|えんかなとりうむ}",
+      "{乳酸|にゅうさん}ナトリウム",
+      "{炭酸|たんさん}ナトリウム"
+    ],
+    "explanation": "{安息香酸|あんそくこうさん}には ベンゼン{環|かん}が あるよ。{酸|さん}の {水素|すいそ}を ナトリウムで {置き換|おきか}えた {形|かたち}だね。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2686520 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14799332-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9372"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{重|じゅう}{炭酸|たんさん}イオンは {炭酸|たんさん}イオンに {何|なに}が {一|ひと}つ {付|つ}いた {形|かたち}？",
+    "correct": "{水素|すいそ}イオン",
+    "wrong": [
+      "{電子|でんし}",
+      "{水分|すいぶん}{子|こ}",
+      "{酸化物|さんかぶつ}イオン"
+    ],
+    "explanation": "マイナス2の {炭酸|たんさん}イオンに プラス1が {加|くわ}わり、マイナス1に なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2633750 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14799888-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9373"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{鉱物|こうぶつ}の {胆礬|たんばん}は、{水|みず}を {含|ふく}んだ {硫酸銅|りゅうさんどう}の {結晶|けっしょう}。{代表的|だいひょうてき}な {色|いろ}は？",
+    "correct": "{青色|あおいろ}",
+    "wrong": [
+      "{赤色|あかいろ}",
+      "{黄色|きいろ}",
+      "{黒色|こくしょく}"
+    ],
+    "explanation": "{水分|すいぶん}{子|こ}を {結晶|けっしょう}に {取り込|とりこ}んだ {銅|どう}の {化合物|かごうぶつ}で、{鮮|あざ}やかな {青|あお}を {示|しめ}すよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2681850 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14806411-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9374"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{古|ふる}い バターの {不快|ふかい}な においに {関係|かんけい}し、{炭素|たんそ}{原子|げんし}を {四|よっ}つ もつ {脂肪酸|しぼうさん}は？",
+    "correct": "{酪酸|らくさん}",
+    "wrong": [
+      "{酢酸|さくさん}",
+      "ギ{酸|さん}",
+      "ステアリン{酸|さん}"
+    ],
+    "explanation": "{酪酸|らくさん}は ブタン{酸|さん}とも {呼|よ}ぶよ。バターの {脂肪|しぼう}が {分解|ぶんかい}されると {出|で}てくるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1643900 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14812502-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9375"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{肥料|ひりょう}の {硝酸|しょうさん}カルシウムが {空気|くうき}{中|ちゅう}の {水分|すいぶん}を {吸|す}って {自分|じぶん}で {溶|と}けたよ。この {性質|せいしつ}は？",
+    "correct": "{潮解|ちょうかい}{性|せい}",
+    "wrong": [
+      "{風解|ふうかい}{性|せい}",
+      "{昇華|しょうか}{性|せい}",
+      "{揮発性|きはつせい}"
+    ],
+    "explanation": "{吸|す}った {水|みず}に {自分|じぶん}が {溶|と}けて、{固体|こたい}が {液体|えきたい}に {見|み}えるように なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2826381 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14813894-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9376"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{石炭酸|せきたんさん}という {名前|なまえ}でも {知|し}られる、ベンゼン{環|かん}に {水酸基|すいさんき}が {一|ひと}つ {付|つ}いた {化合物|かごうぶつ}は？",
+    "correct": "フェノール",
+    "wrong": [
+      "アニリン",
+      "トルエン",
+      "ベンゼン"
+    ],
+    "explanation": "ベンゼンの {水素|すいそ} {一|ひと}つを {水酸基|すいさんき}で {置き換|おきか}えた {弱|よわ}い {酸|さん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1382710 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14820243-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9377"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "レーヨンや セロハンの {製造|せいぞう}に {使|つか}われる {二硫化炭素|にりゅうかたんそ}。{分子|ぶんし}は どんな {形|かたち}？",
+    "correct": "{直|ちょく}{線形|せんけい}",
+    "wrong": [
+      "{折れ線|おれせん}{形|がた}",
+      "{正三角形|せいさんかっけい}",
+      "{三角錐|さんかくすい}{形|がた}"
+    ],
+    "explanation": "{二酸化炭素|にさんかたんそ}と {同|おな}じく、{中心|ちゅうしん}の {炭素|たんそ}を はさんで {二|ふた}つの {原子|げんし}が {一直線|いっちょくせん}に {並|なら}ぶよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1729860 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14821606-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9378"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{四塩化炭素|しえんかたんそ}{分子|ぶんし}で {結合|けつごう}に {偏|かたよ}りが あっても {全体|ぜんたい}が {無|む}{極性|きょくせい}に なるのは なぜ？",
+    "correct": "{正四面体|せいしめんたい}で{打ち消|うちけ}す",
+    "wrong": [
+      "{炭素|たんそ}が{二|ふた}つある",
+      "{電子|でんし}を{共有|きょうゆう}しない",
+      "{塩素|えんそ}が{一|ひと}つだけある"
+    ],
+    "explanation": "{炭素|たんそ}から {四|よん}{方向|ほうこう}へ {同|おな}じ {強|つよ}さで {引|ひ}くので、{全体|ぜんたい}では {つり合|つりあ}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2169760 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14822209-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9379"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{糖|とう}や {脂質|ししつ}の {代謝|たいしゃ}で アセチル{基|もと}の {運|はこ}び{手|しゅ}に なる CoAの {正式|せいしき}な {呼|よ}び{方|かた}は？",
+    "correct": "{補酵素|ほこうそ}A",
+    "wrong": [
+      "ビタミンA",
+      "{酵素|こうそ}アミラーゼ",
+      "{抗体|こうたい}A"
+    ],
+    "explanation": "{運|はこ}ぶ {荷物|にもつ}が アセチル{基|もと}の ときは、アセチルCoAと {呼|よ}ぶよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2443000 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14824709-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9380"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "ギブサイトという {鉱物|こうぶつ}の {主成分|しゅせいぶん}は？",
+    "correct": "{水酸化|すいさんか}アルミニウム",
+    "wrong": [
+      "{水酸化|すいさんか}カルシウム",
+      "{水酸化|すいさんか}マグネシウム",
+      "{水酸化鉄|すいさんかてつ}"
+    ],
+    "explanation": "アルミニウムの {原子|げんし} {一|ひと}つに {水酸基|すいさんき} {三|みっ}つが {対応|たいおう}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2138540 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14848408-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9381"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{細胞|さいぼう}で {たんぱく質|たんぱくしつ}を {作|つく}るとき、tRNAが {運|はこ}ぶ {荷物|にもつ}は？",
+    "correct": "{アミノ酸|あみのさん}",
+    "wrong": [
+      "{脂肪酸|しぼうさん}",
+      "{ブドウ糖|ぶどうとう}",
+      "グリセリン"
+    ],
+    "explanation": "{転移|てんい}RNAとも いうよ。{材料|ざいりょう}を {一|ひと}つずつ {運|はこ}んで {正|ただ}しい {順|じゅん}に {並|なら}べるのを {助|たす}けるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2196270 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14857313-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9382"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{臭化|しゅうか}カリウム{水溶液|すいようえき}に {硝酸銀|しょうさんぎん}{水溶液|すいようえき}を {加|くわ}えると {生|しょう}じる {沈殿|ちんでん}は？",
+    "correct": "{臭化銀|しゅうかぎん}",
+    "wrong": [
+      "{硝酸カリウム|しょうさんかりうむ}",
+      "{塩化銀|えんかぎん}",
+      "ヨウ{化|か}{銀|ぎん}"
+    ],
+    "explanation": "{銀|ぎん}イオンと {臭化物|しゅうかぶつ}イオンが {結|むす}びついて、{水|みず}に {溶|と}けにくい {塩|しお}に なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2171530 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14885717-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9383"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "ガラスの {原料|げんりょう}にも なる {炭酸|たんさん}カリウムの {水溶液|すいようえき}は、どんな {性質|せいしつ}？",
+    "correct": "{アルカリ性|あるかりせい}",
+    "wrong": [
+      "{強酸|きょうさん}{性|せい}",
+      "{弱酸性|じゃくさんせい}",
+      "{中性|ちゅうせい}"
+    ],
+    "explanation": "{炭酸|たんさん}イオンが {水|みず}から {水素|すいそ}イオンを {受け取|うけと}り、{水酸化物|すいさんかぶつ}イオンが {増|ふ}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2171550 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14885867-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9384"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{木|き}を {蒸し焼|むしや}きに した {煙|けむり}を {冷|ひ}やすと {得|え}られる {木酢|もくさく}{液|えき}。{酸味|さんみ}の {主|おも}な もとは？",
+    "correct": "{酢酸|さくさん}",
+    "wrong": [
+      "{酒石酸|しゅせきさん}",
+      "リンゴ{酸|さん}",
+      "{乳酸|にゅうさん}"
+    ],
+    "explanation": "{酢酸|さくさん}の ほか メタノールなども {含|ふく}むよ。{食べ物|たべもの}の {酢|す}とは {違|ちが}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2712450 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14887477-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9385"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "アリにも {見|み}られる {最|もっと}も {単純|たんじゅん}な カルボン{酸|さん}。{分子|ぶんし} {一|ひと}つに {含|ふく}む {水素|すいそ}と {酸素|さんそ}の {数|かず}は？",
+    "correct": "{水素|すいそ}2{個|こ}と{酸素|さんそ}2{個|こ}",
+    "wrong": [
+      "{水素|すいそ}1{個|こ}と{酸素|さんそ}2{個|こ}",
+      "{水素|すいそ}2{個|こ}と{酸素|さんそ}1{個|こ}",
+      "{水素|すいそ}4{個|こ}と{酸素|さんそ}2{個|こ}"
+    ],
+    "explanation": "ギ{酸|さん}の {式|しき}は HCOOH。{両端|りょうたん}の Hと {真ん中|まんなか}の Oを {数|かぞ}えて みよう。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1225960 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14897495-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9386"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "タンニンの {一種|いっしゅ}を {加水分解|かすいぶんかい}して {得|え}る、ベンゼン{環|かん}に {水酸基|すいさんき}が {三|みっ}つ ある {芳香|ほうこう}{族|ぞく}の {酸|さん}は？",
+    "correct": "{没食子酸|もっしょくしさん}",
+    "wrong": [
+      "{安息香酸|あんそくこうさん}",
+      "{サリチル酸|さりちるさん}",
+      "{酢酸|さくさん}"
+    ],
+    "explanation": "{没食子酸|もっしょくしさん}には {三|みっ}つの {水酸基|すいさんき}の ほかに、{酸|さん}の {性質|せいしつ}を {示|しめ}す {部分|ぶぶん}も あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2514620 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14901144-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9387"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{接着|せっちゃく}にも {使|つか}われる {粘り気|ねばりけ}の ある {水ガラス|みずがらす}。{代表的|だいひょうてき}な ものは {何|なに}の {水溶液|すいようえき}？",
+    "correct": "ケイ{酸|さん}ナトリウム",
+    "wrong": [
+      "{炭酸|たんさん}カルシウム",
+      "{硫酸|りゅうさん}バリウム",
+      "{塩化銀|えんかぎん}"
+    ],
+    "explanation": "ガラスの ように {固|かた}まる ケイ{酸|さん}{塩|しお}を {水|みず}に {溶|と}かして あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2171760 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14906729-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9388"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{分子|ぶんし}{模型|もけい}の {二|ふた}つが {鏡像|きょうぞう}{異性体|いせいたい}の {関係|かんけい}に ある {例|たと}えは？",
+    "correct": "{右手|みぎて}と{左手|ひだりて}",
+    "wrong": [
+      "{同|おな}じ{向|む}きの{右手|みぎて}{二|ふた}つ",
+      "{右手|みぎて}と{右足|みぎあし}",
+      "{大小|だいしょう}{二|ふた}つの{右手|みぎて}"
+    ],
+    "explanation": "{鏡|かがみ}に {映|うつ}した {形|かたち}だけれど、いくら {回|まわ}しても ぴったり {重|かさ}ならないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2633080 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14907917-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9389"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "トリアシルグリセロール 1{分子|ぶんし}を {完全|かんぜん}に {加水分解|かすいぶんかい}すると、{脂肪酸|しぼうさん}は {何|なに}{分子|ぶんし} できる？",
+    "correct": "3{分子|ぶんし}",
+    "wrong": [
+      "1{分子|ぶんし}",
+      "2{分子|ぶんし}",
+      "4{分子|ぶんし}"
+    ],
+    "explanation": "{中性脂肪|ちゅうせいしぼう}には グリセリン {一|ひと}つに {脂肪酸|しぼうさん}が {三|みっ}つ つながって いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2129710 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14909520-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9390"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{宝飾|ほうしょく}の {合金|ごうきん}「{青金|あおきん}」。{純金|じゅんきん}に {主|おも}に {何|なに}を {混|ま}ぜて {緑|みどり}がかった {色|いろ}を {出|だ}す？",
+    "correct": "{銀|ぎん}",
+    "wrong": [
+      "{鉄|てつ}",
+      "{鉛|なまり}",
+      "ニッケル"
+    ],
+    "explanation": "{金|きん}と {銀|ぎん}の {割合|わりあい}で {黄色|きいろ}の {見|み}え{方|かた}が {変|か}わるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2839277 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14915576-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9391"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{気体|きたい}の {臭化水素|しゅうかすいそ}を {水|みず}に {溶|と}かして {得|え}られる {酸|さん}は？",
+    "correct": "{臭化水素|しゅうかすいそ}{酸|さん}",
+    "wrong": [
+      "{臭素酸|しゅうそさん}",
+      "{亜|あ}{臭素酸|しゅうそさん}",
+      "{次亜|じあ}{臭素酸|しゅうそさん}"
+    ],
+    "explanation": "{臭化水素|しゅうかすいそ}は {水素|すいそ}と {臭素|しゅうそ}の {化合物|かごうぶつ}だよ。{残|のこ}りの {三|みっ}つの {酸|さん}は {酸素|さんそ}も {含|ふく}むんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2169690 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14936861-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9392"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{安山岩|あんざんがん}に {近|ちか}い {組成|そせい}で、{地下|ちか}で ゆっくり {冷|ひ}え、{結晶|けっしょう}の {粒|つぶ}が {見|み}える {深成岩|しんせいがん}は？",
+    "correct": "{閃緑岩|せんりょくがん}",
+    "wrong": [
+      "{斑|むら}れい{岩|いわ}",
+      "{花こう岩|かこうがん}",
+      "{流紋岩|りゅうもんがん}"
+    ],
+    "explanation": "{安山岩|あんざんがん}と {閃緑岩|せんりょくがん}は、{似|に}た マグマから {冷|ひ}え{方|かた}の {違|ちが}いで できるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2068090 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14956692-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9393"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{赤褐色|せきかっしょく}の {鉱物|こうぶつ} レピドクロサイトは {何|なに}の オキシ{水酸化物|すいさんかぶつ}？",
+    "correct": "{鉄|てつ}",
+    "wrong": [
+      "{銅|どう}",
+      "{鉛|なまり}",
+      "チタン"
+    ],
+    "explanation": "{和名|わめい}は {鱗鉄鉱|りんてっこう}。{鉄|てつ}と {酸素|さんそ}、{水素|すいそ}を {含|ふく}み、さびの {中|なか}にも {見|み}つかるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2781410 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14958491-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9394"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{鉱物|こうぶつ}の マグネサイトを {強|つよ}く {熱|ねっ}して {分解|ぶんかい}すると、{二酸化炭素|にさんかたんそ}の ほかに {残|のこ}る {固体|こたい}は？",
+    "correct": "{酸化|さんか}マグネシウム",
+    "wrong": [
+      "{金属|きんぞく}マグネシウム",
+      "{炭素|たんそ}",
+      "{水酸化|すいさんか}マグネシウム"
+    ],
+    "explanation": "{炭酸|たんさん}マグネシウムが {分|わ}かれ、マグネシウムと {酸素|さんそ}が {結|むす}びついて {残|のこ}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2171730 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14969392-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9395"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{洋銀|ようぎん}は {銅|どう}、{亜鉛|あえん}と もう {一|ひと}つの {金属|きんぞく}を {混|ま}ぜた {合金|ごうきん}。その {金属|きんぞく}は？",
+    "correct": "ニッケル",
+    "wrong": [
+      "{銀|ぎん}",
+      "アルミニウム",
+      "{鉛|なまり}"
+    ],
+    "explanation": "{銀|ぎん}の ような {白|しろ}い {光沢|こうたく}が あるけれど、{銀|ぎん}は {主成分|しゅせいぶん}に {入|はい}って いないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1794560 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14986526-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9396"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{繊維|せんい}の アセテートを {作|つく}るとき、セルロースの {水酸基|すいさんき}を どんな {結合|けつごう}に {変|か}える？",
+    "correct": "エステル{結合|けつごう}",
+    "wrong": [
+      "ペプチド{結合|けつごう}",
+      "{金属結合|きんぞくけつごう}",
+      "イオン{結合|けつごう}"
+    ],
+    "explanation": "{酢酸|さくさん}の {成分|せいぶん}を {付|つ}けて {繊維|せんい}の {性質|せいしつ}を {変|か}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2190990 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14989310-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9397"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "カタバミに {含|ふく}まれ、さび{取|と}りにも {使|つか}う {二価|にか}の カルボン{酸|さん}は？",
+    "correct": "シュウ{酸|さん}",
+    "wrong": [
+      "{酢酸|さくさん}",
+      "ギ{酸|さん}",
+      "{安息香酸|あんそくこうさん}"
+    ],
+    "explanation": "{酸|さん}の {性質|せいしつ}を {示|しめ}す カルボキシ{基|もと}が {二|ふた}つ {直接|ちょくせつ} つながって いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1571640 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 14995581-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9398"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{過|か}マンガン{酸|さん}カリウムを {水|みず}に {溶|と}かした {直後|ちょくご}の {液|えき}の {色|いろ}は？",
+    "correct": "{赤|あか}{紫色|むらさきいろ}",
+    "wrong": [
+      "{青緑色|せいりょくしょく}",
+      "{黄色|きいろ}",
+      "{無色|むしょく}"
+    ],
+    "explanation": "{濃|こ}い {紫|むらさき}の {結晶|けっしょう}だよ。{水|みず}の {中|なか}でも {過|か}マンガン{酸|さん}イオンが {独特|どくとく}の {色|いろ}を {示|しめ}すよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1975690 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15019845-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9399"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{酸化|さんか}チタンの {結晶|けっしょう}の {一種|いっしゅ}で「ルチル」とも {呼|よ}ばれる {鉱物|こうぶつ}は？",
+    "correct": "{金紅石|きんこうせき}",
+    "wrong": [
+      "{方解石|ほうかいせき}",
+      "{黄鉄鉱|おうてっこう}",
+      "{滑石|かっせき}"
+    ],
+    "explanation": "{火成岩|かせいがん}や {変成岩|へんせいがん}に {見|み}つかるよ。チタンを {取り出|とりだ}す {原料|げんりょう}にも なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2633460 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15032966-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9400"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{鉱石|こうせき}の {標本|ひょうほん}「{灰重石|かいじゅうせき}」から {取り出|とりだ}す、{高|たか}い {融点|ゆうてん}で {知|し}られる {金属|きんぞく}は？",
+    "correct": "タングステン",
+    "wrong": [
+      "スズ",
+      "{亜鉛|あえん}",
+      "{銀|ぎん}"
+    ],
+    "explanation": "{灰重石|かいじゅうせき}には タングステンと カルシウムと {酸素|さんそ}が {含|ふく}まれるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1977150 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15045361-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9401"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{菱鉄鉱|りょうてっこう}の {鉄|てつ}は どんな {化合物|かごうぶつ}として {含|ふく}まれて いる？",
+    "correct": "{炭酸|たんさん}{鉄|てつ}",
+    "wrong": [
+      "{酸化鉄|さんかてつ}",
+      "{硫化鉄|りゅうかてつ}",
+      "{塩化鉄|えんかてつ}"
+    ],
+    "explanation": "{鉄|てつ}イオンと {炭酸|たんさん}イオンが {一対一|いちたいいち}で {結|むす}びついた {鉱物|こうぶつ}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2674760 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15064394-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9402"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "ガラスの {主原料|しゅげんりょう}に {使|つか}う ケイ{石|せき}の {主成分|しゅせいぶん}で、{ケイ素|けいそ}と {酸素|さんそ}の {原子|げんし}{数|すう}の {比|ひ}は？",
+    "correct": "1{対|たい}2",
+    "wrong": [
+      "2{対|たい}1",
+      "1{対|たい}1",
+      "2{対|たい}3"
+    ],
+    "explanation": "{主成分|しゅせいぶん}の {二酸化|にさんか}{ケイ素|けいそ}は SiO₂と {表|あらわ}すよ。{ケイ素|けいそ} {一|ひと}つに {酸素|さんそ} {二|ふた}つだね。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2070340 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15065844-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9403"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{水和物|すいわぶつ}は、どんな {化合物|かごうぶつ}の {仲間|なかま}と {考|かんが}えられる？",
+    "correct": "{溶媒和物|ようばいわぶつ}",
+    "wrong": [
+      "{炭化水素|たんかすいそ}",
+      "{同素体|どうそたい}",
+      "{単体|たんたい}"
+    ],
+    "explanation": "{溶|と}かす {液体|えきたい}の {分子|ぶんし}を {取り込|とりこ}んだ {溶媒和物|ようばいわぶつ}の うち、{液体|えきたい}が {水|みず}なら {水和物|すいわぶつ}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2111570 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15072555-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9404"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{金属|きんぞく}の {結晶|けっしょう}に {別|べつ}の {元素|げんそ}の {原子|げんし}が {均一|きんいつ}に {溶け込|とけこ}んだ {一|ひと}つの {固体|こたい}の {相|そう}は？",
+    "correct": "{固溶体|こようたい}",
+    "wrong": [
+      "{懸濁液|けんだくえき}",
+      "{乳濁液|にゅうだくえき}",
+      "ゲル"
+    ],
+    "explanation": "{固|かた}まって いても、{原子|げんし}の {大|おお}きさで まんべんなく {混|ま}ざる ことが あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1640340 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15076272-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9405"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{脂肪|しぼう}の {消化|しょうか}を {助|たす}ける {胆汁酸|たんじゅうさん}を {作|つく}る {主|おも}な {臓器|ぞうき}は？",
+    "correct": "{肝臓|かんぞう}",
+    "wrong": [
+      "{胆|たん}のう",
+      "{すい臓|すいぞう}",
+      "{十二指腸|じゅうにしちょう}"
+    ],
+    "explanation": "{作|つく}る {場所|ばしょ}が {肝臓|かんぞう}で、{胆汁|たんじゅう}を たくわえる {場所|ばしょ}が {胆|たん}のうだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2456680 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15084119-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9406"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{銀灰色|ぎんかいしょく}の {細長|ほそなが}い {結晶|けっしょう}に なる {輝安鉱|きあんこう}は、どの {元素|げんそ}の {代表的|だいひょうてき}な {鉱石|こうせき}？",
+    "correct": "アンチモン",
+    "wrong": [
+      "マンガン",
+      "コバルト",
+      "クロム"
+    ],
+    "explanation": "アンチモンと {硫黄|いおう}から できるよ。{光沢|こうたく}が あって {柔|やわ}らかい {鉱物|こうぶつ}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2067470 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15085016-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9407"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{強|つよ}い {温室効果|おんしつこうか}を もつ {気体|きたい} SF₆の {分子|ぶんし}で、{中心|ちゅうしん}の {硫黄|いおう}を {囲|かこ}む {六|むっ}つの {フッ素|ふっそ}の {配置|はいち}は？",
+    "correct": "{正八面体|せいはちめんたい}の{頂点|ちょうてん}",
+    "wrong": [
+      "{正六角形|せいろっかっけい}の{頂点|ちょうてん}",
+      "{六角柱|ろっかくちゅう}の{底面|ていめん}",
+      "{三角柱|さんかくちゅう}の{頂点|ちょうてん}"
+    ],
+    "explanation": "{上下|じょうげ}に {一|ひと}つずつ、{真ん中|まんなか}の {正方形|せいほうけい}に {四|よっ}つ {並|なら}べた {形|かたち}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2510540 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15088894-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9408"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{宝石|ほうせき}の {黄玉|おうぎょく}は {色|いろ}が {違|ちが}っても {同|おな}じ {鉱物|こうぶつ}{名|めい}で {呼|よ}ぶよ。その {名前|なまえ}は？",
+    "correct": "トパーズ",
+    "wrong": [
+      "シトリン",
+      "ガーネット",
+      "ベリル"
+    ],
+    "explanation": "{黄色|きいろ}の ほか、{青|あお}や ピンクなどの {色|いろ}を した {結晶|けっしょう}も あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1576730 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15100916-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9409"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "トリディマイトと {石英|せきえい}は、{化学|かがく}{組成|そせい}が {同|おな}じで {何|なに}が {違|ちが}う？",
+    "correct": "{結晶構造|けっしょうこうぞう}",
+    "wrong": [
+      "{酸素|さんそ}の{割合|わりあい}",
+      "{主|おも}な{元素|げんそ}",
+      "{ケイ素|けいそ}の{原子番号|げんしばんごう}"
+    ],
+    "explanation": "どちらも {二酸化|にさんか}{ケイ素|けいそ}。{原子|げんし}の {並び方|ならびかた}が {違|ちが}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2781480 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15104124-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9410"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{細胞|さいぼう}が {増|ふ}えるときに {必要|ひつよう}な {葉酸|ようさん}は、どの グループ？",
+    "correct": "ビタミンB{群|ぐん}",
+    "wrong": [
+      "ビタミンA{群|ぐん}",
+      "ビタミンD{群|ぐん}",
+      "ビタミンK{群|ぐん}"
+    ],
+    "explanation": "{葉酸|ようさん}は {水|みず}に {溶|と}ける ビタミンで、DNAを {作|つく}る {働|はたら}きを {助|たす}けるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1838740 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15116413-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9411"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{石灰岩|せっかいがん}が {熱|ねつ}を {受|う}けた {場所|ばしょ}で {見|み}つかる {珪灰石|けいかいせき}。カルシウムを {含|ふく}む {何|なに}の {仲間|なかま}？",
+    "correct": "ケイ{酸|さん}{塩|しお}",
+    "wrong": [
+      "リン{酸|さん}{塩|しお}",
+      "{炭酸塩|たんさんえん}",
+      "{硫酸塩|りゅうさんえん}"
+    ],
+    "explanation": "{白色|はくしょく}や {灰色|はいいろ}の {鉱物|こうぶつ}で、カルシウムと {ケイ素|けいそ}と {酸素|さんそ}が {材料|ざいりょう}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2781750 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15128052-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9412"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "ゼオライトは {内部|ないぶ}に {水|みず}を {含|ふく}む どんな {鉱物|こうぶつ}の {仲間|なかま}？",
+    "correct": "アルミノケイ{酸|さん}{塩|しお}",
+    "wrong": [
+      "{炭酸塩|たんさんえん}",
+      "{硫化物|りゅうかぶつ}",
+      "ハロゲン{化物|ばけもの}"
+    ],
+    "explanation": "{ケイ素|けいそ}と アルミニウムを {含|ふく}む {骨組|ほねぐ}みに、{小|ちい}さな {穴|あな}が たくさん あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2475820 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15131434-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9413"
+  },
+  {
+    "genre": "rika",
+    "stars": 5,
+    "text": "{閃亜鉛鉱|せんあえんこう}の {主成分|しゅせいぶん}を {化学式|かがくしき}で {書|か}くと？",
+    "correct": "ZnS",
+    "wrong": [
+      "ZnO",
+      "ZnCl₂",
+      "ZnCO₃"
+    ],
+    "explanation": "{亜鉛|あえん}と {硫黄|いおう}が {一対一|いちたいいち}で つながった {硫化亜鉛|りゅうかあえん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2632780 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 15132443-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml",
+    "draftId": "draft-rika-9414"
+  }
+]

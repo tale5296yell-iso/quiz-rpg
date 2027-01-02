@@ -270,124 +270,125 @@ export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: She
   const genre = say(GENRE_TEXT[member.favorite].name)
   return (
     <Window className="sheet msheet" boss={boss} role="dialog">
-      <div className="mhead">
-        <span className="mhead-pic">
-          <MonsterFace
-            art={member.monster.art}
-            catalog={catalog}
-            label={toPlainText(member.monster.name)}
-            className="face-art face-emoji"
-          />
-        </span>
-        <span className="mhead-body">
-          <b className="mhead-name">
-            <Ruby text={member.monster.name} mode={mode} />
-            <small>
-              <Ruby text={say(BATTLE.level, { n: member.level })} mode={mode} />
-            </small>
-            <small className="ruby-lines">
-              <Ruby text={say(BATTLE.attackRate, { rate: member.attackRate })} mode={mode} />
-            </small>
-          </b>
-          <span className="face-hp">
-            <Bar value={member.hp} max={member.maxHp} tone="hp" danger={member.danger} />
-            <span className="face-num">
-              {member.hp}
-              <small>/{member.maxHp}</small>
+      <div className="sheet-body">
+        <div className="mhead">
+          <span className="mhead-pic">
+            <MonsterFace
+              art={member.monster.art}
+              catalog={catalog}
+              label={toPlainText(member.monster.name)}
+              className="face-art face-emoji"
+            />
+          </span>
+          <span className="mhead-body">
+            <b className="mhead-name">
+              <Ruby text={member.monster.name} mode={mode} />
+              <small>
+                <Ruby text={say(BATTLE.level, { n: member.level })} mode={mode} />
+              </small>
+              <small className="ruby-lines">
+                <Ruby text={say(BATTLE.attackRate, { rate: member.attackRate })} mode={mode} />
+              </small>
+            </b>
+            <span className="face-hp">
+              <Bar value={member.hp} max={member.maxHp} tone="hp" danger={member.danger} />
+              <span className="face-num">
+                {member.hp}
+                <small>/{member.maxHp}</small>
+              </span>
             </span>
           </span>
-        </span>
-      </div>
+        </div>
 
-      <section className="msec">
-        <h3 className="msec-head">
-          <Ruby text={say(BATTLE.favorite)} mode={mode} />
-        </h3>
-        <div className="msec-row">
-          <span className="face-fav msec-icon">
-            <GenreIcon genre={member.favorite} />
-          </span>
-          <span className="msec-text">
-            <b>
-              <Ruby text={genre} mode={mode} />
+        <section className="msec">
+          <h3 className="msec-head">
+            <Ruby text={say(BATTLE.favorite)} mode={mode} />
+          </h3>
+          <div className="msec-row">
+            <span className="face-fav msec-icon">
+              <GenreIcon genre={member.favorite} />
+            </span>
+            <span className="msec-text">
+              <b>
+                <Ruby text={genre} mode={mode} />
+              </b>
+              <small className="ruby-lines">
+                <Ruby text={say(BATTLE.favoriteNote, { genre })} mode={mode} />
+              </small>
+            </span>
+          </div>
+        </section>
+
+        <section className="msec">
+          <h3 className="msec-head">
+            <Ruby text={say(BATTLE.skillHead)} mode={mode} />
+          </h3>
+          <div className="msec-text">
+            <b className="msec-skill">
+              <Ruby text={member.skillName} mode={mode} />
             </b>
             <small className="ruby-lines">
-              <Ruby text={say(BATTLE.favoriteNote, { genre })} mode={mode} />
+              <Ruby text={member.skillNote} mode={mode} />
             </small>
-          </span>
-        </div>
-      </section>
-
-      <section className="msec">
-        <h3 className="msec-head">
-          <Ruby text={say(BATTLE.skillHead)} mode={mode} />
-        </h3>
-        <div className="msec-text">
-          <b className="msec-skill">
-            <Ruby text={member.skillName} mode={mode} />
-          </b>
-          <small className="ruby-lines">
-            <Ruby text={member.skillNote} mode={mode} />
-          </small>
-          {member.skillRule ? (
-            <small className="ruby-lines skill-rule">
-              <Ruby text={member.skillRule} mode={mode} />
-            </small>
+            {member.skillRule ? (
+              <small className="ruby-lines skill-rule">
+                <Ruby text={member.skillRule} mode={mode} />
+              </small>
+            ) : null}
+          </div>
+          {member.pausePower ? (
+            <p className="msec-pause ruby-lines">
+              <Ruby text={say(SKILL_BATTLE.pauseNote, { n: member.pausePower })} mode={mode} />
+            </p>
           ) : null}
-        </div>
-        {member.pausePower ? (
-          <p className="msec-pause ruby-lines">
-            <Ruby text={say(SKILL_BATTLE.pauseNote, { n: member.pausePower })} mode={mode} />
-          </p>
-        ) : null}
-        {member.changes.length > 0 ? (
-          <div className="msec-preview">
-            <b>
-              <Ruby text={say(SKILL_BATTLE.preview)} mode={mode} />
-            </b>
-            {member.changes.map((change) => (
-              <div className="msec-change" key={change.key}>
-                <span>
-                  <Ruby text={change.from} mode={mode} />
-                </span>
-                <strong>
-                  <Ruby text={change.to} mode={mode} />
-                </strong>
-              </div>
-            ))}
-          </div>
-        ) : null}
-        {member.need > 0 ? (
-          <div className={`msec-ready ${member.usable ? 'msec-ready-ok' : ''}`}>
-            <span className="msec-dots" aria-hidden="true">
-              {Array.from({ length: member.need }, (_, i) => (
-                <i
-                  // biome-ignore lint/suspicious/noArrayIndexKey: 粒の位置そのものが識別子
-                  key={i}
-                  className={i < member.filled ? 'on' : ''}
-                />
+          {member.changes.length > 0 ? (
+            <div className="msec-preview">
+              <b>
+                <Ruby text={say(SKILL_BATTLE.preview)} mode={mode} />
+              </b>
+              {member.changes.map((change) => (
+                <div className="msec-change" key={change.key}>
+                  <span>
+                    <Ruby text={change.from} mode={mode} />
+                  </span>
+                  <strong>
+                    <Ruby text={change.to} mode={mode} />
+                  </strong>
+                </div>
               ))}
-            </span>
-            <span className="ruby-lines">
-              <Ruby
-                text={
-                  member.pausePower
-                    ? say(SKILL_BATTLE.resume)
-                    : member.usable
-                      ? say(BATTLE.memberReadyNote)
-                      : (member.reason ?? say(BATTLE.memberReadyNote))
-                }
-                mode={mode}
-              />
-            </span>
-          </div>
-        ) : member.reason !== null ? (
-          <p className="msec-ready ruby-lines">
-            <Ruby text={member.reason} mode={mode} />
-          </p>
-        ) : null}
-      </section>
-
+            </div>
+          ) : null}
+          {member.need > 0 ? (
+            <div className={`msec-ready ${member.usable ? 'msec-ready-ok' : ''}`}>
+              <span className="msec-dots" aria-hidden="true">
+                {Array.from({ length: member.need }, (_, i) => (
+                  <i
+                    // biome-ignore lint/suspicious/noArrayIndexKey: 粒の位置そのものが識別子
+                    key={i}
+                    className={i < member.filled ? 'on' : ''}
+                  />
+                ))}
+              </span>
+              <span className="ruby-lines">
+                <Ruby
+                  text={
+                    member.pausePower
+                      ? say(SKILL_BATTLE.resume)
+                      : member.usable
+                        ? say(BATTLE.memberReadyNote)
+                        : (member.reason ?? say(BATTLE.memberReadyNote))
+                  }
+                  mode={mode}
+                />
+              </span>
+            </div>
+          ) : member.reason !== null ? (
+            <p className="msec-ready ruby-lines">
+              <Ruby text={member.reason} mode={mode} />
+            </p>
+          ) : null}
+        </section>
+      </div>
       <div className="sheet-actions">
         <CmdButton variant="quiet" onClick={onClose}>
           <Ruby text={say(BATTLE.back)} mode={mode} />

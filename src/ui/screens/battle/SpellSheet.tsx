@@ -43,113 +43,115 @@ export function SpellSheet({ view, mode, boss, glow, returnSpell, onCast, onClos
         : BATTLE.use
   return (
     <Window className="sheet spell-sheet" boss={boss} role="dialog">
-      <div className="sheet-top">
-        <Ruby text={say(BATTLE.playerSkills, { name: view.playerName })} mode={mode} />
-        <small>
-          <Ruby text={say(BATTLE.skillTapHint)} mode={mode} />
-        </small>
-      </div>
-      <div className="spell-tabs">
-        {groups.map((g) => (
-          <button
-            type="button"
-            key={g.id}
-            data-group={g.id}
-            aria-pressed={group === g}
-            onClick={() => {
-              if (group !== g) {
-                setPicked(null)
-                setTab(g.id)
-              }
-            }}
-          >
-            <Ruby text={say(g.label)} mode={mode} />
-            <small data-ready={g.ready}>
-              <span aria-hidden="true">{g.ready}</span>
-              <span className="sr-only">
-                <Ruby text={say(BATTLE.skillCount, { n: g.ready })} mode={mode} />
-              </span>
-            </small>
-          </button>
-        ))}
-      </div>
-      <div className="sheet-grid">
-        {group?.skills.map((s) => (
-          <button
-            type="button"
-            key={s.spell}
-            className={s.castable ? 'sbtn' : 'sbtn sbtn-dim'}
-            data-spell={s.spell}
-            aria-pressed={chosen === s}
-            onClick={() => setPicked(s.spell)}
-          >
-            <Icon name={SPELL_ICON[s.spell]} />
-            <b>
-              <Ruby text={say(SPELL_TEXT[s.spell].name)} mode={mode} />
-            </b>
-            {s.wait > 0 ? (
-              <small className="sbtn-wait">
-                {s.perStage ? null : <Icon name="clock" />}
+      <div className="sheet-body">
+        <div className="sheet-top">
+          <Ruby text={say(BATTLE.playerSkills, { name: view.playerName })} mode={mode} />
+          <small>
+            <Ruby text={say(BATTLE.skillTapHint)} mode={mode} />
+          </small>
+        </div>
+        <div className="spell-tabs">
+          {groups.map((g) => (
+            <button
+              type="button"
+              key={g.id}
+              data-group={g.id}
+              aria-pressed={group === g}
+              onClick={() => {
+                if (group !== g) {
+                  setPicked(null)
+                  setTab(g.id)
+                }
+              }}
+            >
+              <Ruby text={say(g.label)} mode={mode} />
+              <small data-ready={g.ready}>
+                <span aria-hidden="true">{g.ready}</span>
+                <span className="sr-only">
+                  <Ruby text={say(BATTLE.skillCount, { n: g.ready })} mode={mode} />
+                </span>
+              </small>
+            </button>
+          ))}
+        </div>
+        <div className="sheet-grid">
+          {group?.skills.map((s) => (
+            <button
+              type="button"
+              key={s.spell}
+              className={s.castable ? 'sbtn' : 'sbtn sbtn-dim'}
+              data-spell={s.spell}
+              aria-pressed={chosen === s}
+              onClick={() => setPicked(s.spell)}
+            >
+              <Icon name={SPELL_ICON[s.spell]} />
+              <b>
+                <Ruby text={say(SPELL_TEXT[s.spell].name)} mode={mode} />
+              </b>
+              {s.wait > 0 ? (
+                <small className="sbtn-wait">
+                  {s.perStage ? null : <Icon name="clock" />}
+                  <Ruby
+                    text={
+                      s.perStage ? say(SKILL_BATTLE.usedChip) : say(BATTLE.spellWait, { n: s.wait })
+                    }
+                    mode={mode}
+                  />
+                </small>
+              ) : !s.castable ? (
+                <small className="sbtn-wait">
+                  <Ruby text={say(BATTLE.skillUnavailable)} mode={mode} />
+                </small>
+              ) : null}
+            </button>
+          ))}
+        </div>
+        <div className="spell-detail" aria-live="polite" aria-atomic="true">
+          {chosen ? (
+            <>
+              <div className="spell-info">
+                <b>
+                  <Ruby text={say(SPELL_TEXT[chosen.spell].name)} mode={mode} />
+                </b>
+                <small>
+                  <Ruby text={spellCooldownText(chosen.spell, chosen.waitMax)} mode={mode} />
+                </small>
+              </div>
+              <div className="ruby-lines">
+                <Ruby text={say(SPELL_TEXT[chosen.spell].learned)} mode={mode} />
+              </div>
+              {chosen.changes?.map((change) => (
+                <div className="flex justify-between" key={change.key}>
+                  <Ruby text={change.from} mode={mode} />
+                  <Ruby text={change.to} mode={mode} />
+                </div>
+              ))}
+              <small className={chosen.castable ? 'spell-ready' : 'spell-reason'}>
+                <Icon name="clock" />
                 <Ruby
                   text={
-                    s.perStage ? say(SKILL_BATTLE.usedChip) : say(BATTLE.spellWait, { n: s.wait })
+                    chosen.reason ??
+                    say(
+                      chosen.spell === 'miyaburu' || chosen.spell === 'iyashi'
+                        ? BATTLE.skillBothPhases
+                        : SPELL_TEXT[chosen.spell].when,
+                    )
                   }
                   mode={mode}
                 />
               </small>
-            ) : !s.castable ? (
-              <small className="sbtn-wait">
-                <Ruby text={say(BATTLE.skillUnavailable)} mode={mode} />
-              </small>
-            ) : null}
-          </button>
-        ))}
-      </div>
-      <div className="spell-detail" aria-live="polite" aria-atomic="true">
-        {chosen ? (
-          <>
-            <div className="spell-info">
+            </>
+          ) : (
+            <>
               <b>
-                <Ruby text={say(SPELL_TEXT[chosen.spell].name)} mode={mode} />
+                <Ruby text={say(BATTLE.skillPick)} mode={mode} />
               </b>
-              <small>
-                <Ruby text={spellCooldownText(chosen.spell, chosen.waitMax)} mode={mode} />
-              </small>
-            </div>
-            <div className="ruby-lines">
-              <Ruby text={say(SPELL_TEXT[chosen.spell].learned)} mode={mode} />
-            </div>
-            {chosen.changes?.map((change) => (
-              <div className="flex justify-between" key={change.key}>
-                <Ruby text={change.from} mode={mode} />
-                <Ruby text={change.to} mode={mode} />
+              <div className="ruby-lines">
+                <Ruby text={say(BATTLE.skillGuide)} mode={mode} />
               </div>
-            ))}
-            <small className={chosen.castable ? 'spell-ready' : 'spell-reason'}>
-              <Icon name="clock" />
-              <Ruby
-                text={
-                  chosen.reason ??
-                  say(
-                    chosen.spell === 'miyaburu' || chosen.spell === 'iyashi'
-                      ? BATTLE.skillBothPhases
-                      : SPELL_TEXT[chosen.spell].when,
-                  )
-                }
-                mode={mode}
-              />
-            </small>
-          </>
-        ) : (
-          <>
-            <b>
-              <Ruby text={say(BATTLE.skillPick)} mode={mode} />
-            </b>
-            <div className="ruby-lines">
-              <Ruby text={say(BATTLE.skillGuide)} mode={mode} />
-            </div>
-          </>
-        )}
+            </>
+          )}
+        </div>
       </div>
       <div className="sheet-actions">
         <CmdButton variant="quiet" className="sheet-close" onClick={onClose}>

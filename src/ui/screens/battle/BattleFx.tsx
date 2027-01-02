@@ -329,6 +329,7 @@ export function MonsterFx({
     body = (
       <Volley
         sequence={cue.attack}
+        landed={cue.landed ?? 0}
         mode={mode}
         strong={
           cue.attackKind !== 'normal' || final || !!cue.attack.burst || !!cue.attack.breakReady
@@ -416,9 +417,11 @@ export function StatusFx({
 // 同じ時間軸上で絵と数字を重ねる。HPの更新で再描画されても key と開始時刻は変えない。
 function Volley({
   sequence: s,
+  landed,
   mode,
   strong,
 }: {
+  readonly landed: number
   readonly sequence: AttackSequence
   readonly mode: DisplayMode
   readonly strong: boolean
@@ -428,7 +431,7 @@ function Volley({
   const tier = s.total >= 1000 ? 'nova' : s.total >= 100 ? 'gold' : 'base'
   const result = (amount: number, at: number) => (
     <span
-      className={`volley-result volley-${tier}${s.burst ? ' volley-break' : s.breakReady ? ' volley-open' : ''}${strong || s.combined ? ' volley-heavy' : ''}`}
+      className={`volley-result${s.combined && chain && s.total > 0 ? ' volley-combined' : ''} volley-${tier}${s.burst ? ' volley-break' : s.breakReady ? ' volley-open' : ''}${strong || s.combined ? ' volley-heavy' : ''}`}
       style={{ '--reveal': `${at}ms`, '--hold': `${s.durationMs - at}ms` } as CSSProperties}
     >
       {amount === 0 && !s.breakReady ? (
@@ -478,8 +481,9 @@ function Volley({
                 {styleFx(attackVisual(h), strong)}
               </span>
             ) : null}
-            {chain && !s.combined && s.total > 0 ? (
-              <b className="volley-point">{h.amount}</b>
+            {/* ぬし戦は最後の着弾と合計が同時なので、着弾済みの数字を攻撃終了まで残す。 */}
+            {chain && s.total > 0 && (!s.combined || i < landed) ? (
+              <b className={s.combined ? 'volley-point volley-hit' : 'volley-point'}>{h.amount}</b>
             ) : null}
           </span>
         )
@@ -499,6 +503,10 @@ export function BreakFx({ ready }: { readonly ready: boolean }) {
   return ready && armed ? <BreakFlash onDone={() => setArmed(false)} /> : null
 }
 
+// 斜めに走る太い割れ目と、そこから枝分かれする細い稲妻。
+const FISSURE =
+  'M-192 86 -129 38 -136 54 -82 10 -86 25 -51 7 -46 10 0 0 40 -20 35 -9 89 -45 81 -25 129 -61 121 -44 193 -101 117 -37 123 -53 75 -14 80 -33 28 1 34 -13 0 4 -45 14 -51 12 -92 36 -90 23 -140 61 -132 43Z M-192 -68 -141 -37 -142 -43 -108 -18 -116 -39 -72 -10 -68 -20 0 0 -64 -14 -67 -4 -112 -33 -102 -11 -140 -39 -139 -34Z M0 0 58 11 51 1 99 26 96 14 145 54 141 44 188 69 143 48 149 61 100 21 105 33 60 9 66 17 0 4Z M-83 20 -108 54 -99 50 -145 122 -104 54 -112 57Z M89 -38 97 -80 101 -71 137 -124 101 -66 98 -73Z M100 24 115 78 108 71 149 124 103 64 110 69Z M-112 -32 -124 -66 -114 -59 -136 -104 -109 -53 -122 -61Z'
+
 export function BreakFlash({ onDone }: { readonly onDone: () => void }) {
   return (
     <div
@@ -508,19 +516,37 @@ export function BreakFlash({ onDone }: { readonly onDone: () => void }) {
         if (e.target === e.currentTarget) onDone()
       }}
     >
-      <svg viewBox="-120 -120 240 240" aria-hidden="true">
-        <g className="break-cracks" fill="none" strokeLinejoin="bevel">
-          <path d="M-107 -68 -71 -52 -61 -31 -45 -35 -26 -14 -14 -17 0 0 19 -16 36 -15 45 -31 67 -34 86 -61 119 -67 M-45 -35 -41 -54 -51 -87 M45 -31 40 -48 62 -74 M-116 23 -81 12 -64 20 -43 6 -24 10 0 0 40 15 56 9 83 24 117 18 M0 0 -14 27 -28 31 -36 58 -65 72 -72 103 M-36 58 -30 86 M0 0 29 29 28 43 57 61 66 91 M57 61 84 62 104 79" />
+      <svg viewBox="-180 -125 360 250" preserveAspectRatio="none" aria-hidden="true">
+        <g className="break-cracks" strokeLinejoin="bevel">
+          <path d={FISSURE} stroke="#580015" strokeWidth={11} opacity={0.54} />
+          <path d={FISSURE} stroke="#ff112a" strokeWidth={6} />
+          <path d={FISSURE} stroke="#ff6615" strokeWidth={2.6} fill="#fffbcf" />
         </g>
-        {[9, 43, 67, 89, 107, 134, 163, 195, 222, 248, 266, 290, 314, 337].map((angle, i) => (
-          <g key={angle} transform={`rotate(${angle}) scale(${[1, 0.74, 1.14][i % 3]})`}>
-            <g className="break-shard">
-              <path fill="#aafaff" stroke="#fff" d="M-6 1 4 -18 6 -3 1 9Z" />
-              <path fill="#159ccd" d="M-6 1 4 -18 -1 0 1 9Z" />
-              <path fill="#fff" d="M-1 0 4 -18 6 -3Z M11 4 14 10 11 18 10 10Z" />
+        <g className="break-bolts" fill="none">
+          <path
+            stroke="#ff6722"
+            strokeWidth={2.2}
+            d="M-184 -3 -161 -12 -165 -5 -142 -16 -135 -7 -108 -18 M-89 19 -121 15 -133 21 -148 16 -181 40 M-105 54 -81 64 -84 71 -67 85 -71 119 M87 -31 116 -16 110 -13 147 -7 179 -22 M112 76 147 82 143 87 174 112 M125 -51 147 -90 153 -80 162 -123"
+          />
+          <path
+            stroke="#fff9bf"
+            d="M-180 106 -140 79 -144 88 -93 42 -75 38 -83 42 -57 11 M-174 -79 -145 -51 -148 -67 -126 -53 M-160 -11 -166 -22 -186 -28 M-91 66 -87 86 -95 89 -93 108 M87 17 115 27 123 23 143 26 162 12 158 19 184 1 M100 -6 142 -26 139 -22 164 -34 M111 16 127 18 143 4 M100 58 132 71 128 66 175 80"
+          />
+        </g>
+        {[18, 42, 63, 78, 99, 120, 151, 168, 201, 224, 248, 261, 278, 301, 322, 348].map(
+          (angle, i) => (
+            <g key={angle} transform={`rotate(${angle}) scale(${[1, 0.81, 1.15][i % 3]})`}>
+              <g className="break-shard">
+                <path fill="#6d051c" stroke="#ff5835" d="M-7 3 6 -17 4 1 0 9Z" />
+                <path fill="#ffbb52" d="M-7 3 6 -17 -1 0 0 9Z" />
+                <path
+                  fill="#fff9c4"
+                  d="M12 -30 14 0 11 13Z M-12 3 -9 9 -14 18Z M18 -25 20 -22 17 -16Z M-18 -19 -16 -16 -18 -7Z"
+                />
+              </g>
             </g>
-          </g>
-        ))}
+          ),
+        )}
       </svg>
       <b>{toPlainText(say(BATTLE.breakHit))}</b>
     </div>

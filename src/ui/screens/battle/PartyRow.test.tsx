@@ -58,8 +58,9 @@ function render(cue: Cue | null) {
   )
 }
 
-function damages(html: string) {
-  const damage = /class="[^"]*face-strike-damage[^"]*"[^>]*>(?:<svg.*?<\/svg>)?([^<]*)</gs
+function descriptions(html: string) {
+  const damage = /aria-description="([^"]+)"/g
+  expect(html).not.toContain('face-strike-damage')
   return html
     .split('data-member="')
     .slice(1)
@@ -70,15 +71,15 @@ function damages(html: string) {
 }
 
 describe('ぬし戦で仲間が与えたダメージ', () => {
-  it('着弾ごとにその子の数字を追加し、合計が出ても最初の一撃と0を残す', () => {
+  it('顔に数字は重ねず、着弾した仲間にだけ読み上げ用の説明を残す', () => {
     const cues = [{ ...attack, attack: volley }]
-    expect(damages(render(cueAt(cues, 0)))).toEqual([])
-    expect(damages(render(cueAt(cues, 0, 1)))).toEqual([[party[2], '1234']])
-    expect(damages(render(cueAt(cues, 0, 2)))).toEqual([
-      [party[0], '0'],
-      [party[2], '1234'],
+    expect(descriptions(render(cueAt(cues, 0)))).toEqual([])
+    expect(descriptions(render(cueAt(cues, 0, 1)))).toEqual([[party[2], '1234 ダメージ']])
+    expect(descriptions(render(cueAt(cues, 0, 2)))).toEqual([
+      [party[0], '0 ダメージ'],
+      [party[2], '1234 ダメージ'],
     ])
-    expect(damages(render(cueAt(cues, 1)))).toEqual([])
+    expect(descriptions(render(cueAt(cues, 1)))).toEqual([])
   })
 
   it('単独・全員0・通常戦では顔に攻撃の数字を出さない', () => {
@@ -86,7 +87,7 @@ describe('ぬし戦で仲間が与えたダメージ', () => {
     const zero = { ...volley, total: 0, hits: volley.hits.map((hit) => ({ ...hit, amount: 0 })) }
     for (const seq of [single, zero, { ...volley, combined: false }]) {
       const cue = { ...attack, attack: seq, landed: seq.hits.length }
-      expect(render(cue)).not.toContain('face-strike-damage')
+      expect(descriptions(render(cue))).toEqual([])
     }
   })
 

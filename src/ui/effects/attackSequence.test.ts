@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { answerRight, choose, enter, veteran } from '../../../tests/fixtures/play.ts'
 import type { GameEvent } from '../../data/saveSchema.ts'
+import { bossHp } from '../view/bossHp.ts'
 import { attackSequence } from './attackSequence.ts'
 import {
   acceptInput,
@@ -152,5 +153,85 @@ describe.each([false, true])('連撃と予告の再生（減動 %s）', (reduced
     expect(advancePlayback(afterTwo, cues, tap(1100)).done).toBe(true)
     expect(turnDurationMs([weak], { reduced, skip: false })).toBe(1572)
     expect(turnDurationMs([weak], { reduced, skip: true })).toBe(600)
+  })
+})
+
+const boss = { isBoss: true, isTutorial: false, difficulty: 'normal' } as const
+
+describe('ぬし戦の総攻撃', () => {
+  it.each([false, true])('通常の3連撃をまとめ、最後の着弾までHPを据え置く（倍速 %s）', (fast) => {
+    const attack = attackSequence(event([4, 7, 10], 100), 100, ctx, fast, true)
+    const cue = { ...attackCue(false), attack: attack ?? undefined }
+    const speed = fast ? 2 : 1
+    expect(attack?.hits.map((h) => h.impactMs)).toEqual([408, 660, 912].map((t) => t / speed))
+    expect(attack?.durationMs).toBe(1680 / speed)
+    expect(attack?.totalMs).toBe(912 / speed)
+    for (const i of [0, 1, 2, 3]) {
+      const c = cueAt([cue], 0, i)
+      if (!c) throw Error()
+      const gauge = bossHp(boss, 100, c.enemyHp, c)
+      expect(gauge?.value).toBe(i === 3 ? 79 : 100)
+      expect(gauge?.left).toBe(4)
+      expect(gauge?.ratio).toBeCloseTo(i === 3 ? 0.16 : 1)
+    }
+  })
+  it('初弾での決着や段を飛ばす攻撃でもダメージを捨てない', () => {
+    for (const [hit, expected] of [
+      [25, 75],
+      [65, 35],
+      [120, 0],
+    ] as const) {
+      const attack = attackSequence(event([hit], 100), 100, ctx, false, true)
+      const c = cueAt([{ ...attackCue(false), attack: attack ?? undefined }], 0, 1)
+      expect(bossHp(boss, 100, c?.enemyHp ?? 0, c)).toMatchObject({
+        value: expected,
+        left: Math.ceil(expected / 25),
+        crossed: expected > 0,
+      })
+    }
+  })
+  it('4等分できないHP、境界、最後の1、再開後も戦闘中の残量と一致する', () => {
+    for (const max of [86, 4130, 10800]) {
+      for (const hp of [
+        max,
+        max - 1,
+        Math.ceil(max * 0.75),
+        Math.floor(max * 0.75),
+        max / 2,
+        1,
+        0,
+      ]) {
+        const gauge = bossHp(boss, max, hp, null)
+        if (!gauge) throw Error()
+        expect(((Math.max(0, gauge.left - 1) + gauge.ratio) * max) / 4).toBeCloseTo(hp)
+        expect(gauge.percent === 0).toBe(hp === 0)
+        expect(gauge.percent === 100).toBe(hp === max)
+        expect(Math.ceil(gauge.percent / 25)).toBe(gauge.left)
+        expect(gauge.crossed).toBe(false)
+      }
+    }
+    expect(bossHp(boss, 100, 75, null)).toMatchObject({ left: 3, ratio: 1 })
+  })
+  it('対象の戦闘だけに適用する。弱点とスキルの演出は通常より長い', () => {
+    const asked = choose(enter(veteran(), ctx, 7), ctx, 'ikimono')
+    const answered = answerRight(asked, ctx)
+    const run = asked.run
+    if (!run?.battle) throw Error()
+    for (const b of [
+      boss,
+      { ...boss, difficulty: 'challenge' as const },
+      { ...boss, difficulty: 'relaxed' as const },
+      { ...boss, isBoss: false },
+      { ...boss, isTutorial: true },
+    ]) {
+      const prev = { ...asked, run: { ...run, battle: { ...run.battle, ...b } } }
+      const seq = buildTimeline(prev, answered, ctx).find((c) => c.attack)?.attack
+      const active = b.isBoss && !b.isTutorial && b.difficulty !== 'relaxed'
+      expect(seq?.combined).toBe(active)
+      expect(bossHp(b, 100, 80, null) !== null).toBe(active)
+    }
+    const e = event([2, 3, 4], 100)
+    expect(attackSequence({ ...e, weakness: true }, 100, ctx, false, true)?.durationMs).toBe(2160)
+    expect(attackSequence({ ...e, kind: 'double' }, 100, ctx, false, true)?.durationMs).toBe(2520)
   })
 })

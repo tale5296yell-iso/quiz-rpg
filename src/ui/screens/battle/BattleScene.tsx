@@ -20,6 +20,7 @@ import { enemyStrike } from '../../effects/enemyVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { backdropUrl } from '../../view/artView.ts'
 import type { BattleView } from '../../view/battleView.ts'
+import { bossHp } from '../../view/bossHp.ts'
 import { enemyFooting, enemyLook } from '../../view/sceneView.ts'
 import { MonsterFx } from './BattleFx.tsx'
 import { EnemyAttack, prepareBattlePaint, prepareSweeps } from './EnemyAttack.tsx'
@@ -130,12 +131,13 @@ export function BattleScene({
   // 敵の得意（N13）：再生中は cue の値（判明の cue より先に変わらないように）
   const favorite =
     cue === null ? view.enemyFavorite : cue.favoriteKnown ? view.monster.favorite : null
+  const gauge = bossHp(view.battle, view.enemyMaxHp, enemyHp, cue)
   const last = cue?.attack?.hits.at(-1)
   const heavyHit =
     last &&
     last.amount > 0 &&
     last.enemyHp === enemyHp &&
-    (cue?.attackKind !== 'normal' || (isBoss && enemyHp === 0))
+    (cue?.attackKind !== 'normal' || gauge?.crossed || (isBoss && enemyHp === 0))
   // 知恵比べと勝利後も舞台で話す魔王には、倒れたときの光の粒を出さない
   const beatenNow =
     cue === null && enemyHp === 0 && !view.battle.isTutorial && view.monster.baseId !== 'maou'
@@ -209,10 +211,28 @@ export function BattleScene({
       </div>
 
       {view.tutorialLeft === null ? (
-        <div className="ehp">
-          <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
+        <div className={gauge ? 'ehp boss-hp' : 'ehp'}>
+          {gauge ? (
+            <div className="boss-meter" aria-hidden="true">
+              <span className="boss-gems">
+                {[1, 2, 3, 4].map((n) => (
+                  <i key={n} data-filled={n <= gauge.left} />
+                ))}
+              </span>
+              <div
+                key={gauge.left}
+                className={gauge.crossed ? 'boss-track boss-crack' : 'boss-track'}
+                style={{ '--prior': gauge.from } as CSSProperties}
+              >
+                <Bar value={gauge.ratio} max={1} tone="enemy" lag />
+              </div>
+              <b>{gauge.percent}%</b>
+            </div>
+          ) : (
+            <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
+          )}
           <span className="sr-only">
-            HP {enemyHp} / {view.enemyMaxHp}
+            HP {gauge?.value ?? enemyHp} / {view.enemyMaxHp}
           </span>
         </div>
       ) : (

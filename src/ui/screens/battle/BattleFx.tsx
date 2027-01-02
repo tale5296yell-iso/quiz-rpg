@@ -2,7 +2,7 @@
 // 仲間の技は BattleMagic が描く。ほかは重ねる層で決める：画面ぜんたい（ScreenFx）、敵のまわり（MonsterFx）、主人公の欄（StatusFx）。
 // cue ごとに key を変えて、同じ演出が続いても始めから動くようにする。
 
-import { type CSSProperties, type ReactNode, useState } from 'react'
+import { type CSSProperties, type ReactNode, useLayoutEffect, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
@@ -438,14 +438,11 @@ function Volley({
       ) : (
         <>
           {tier === 'nova' || s.burst ? <i className="volley-rays" /> : null}
-          {chain || s.breakReady || s.burst ? (
+          {!s.breakReady && (chain || s.burst) ? (
             <span className="volley-label">
               <Ruby
                 mode={mode}
-                text={say(
-                  s.breakReady ? BATTLE.breakHit : s.burst ? BATTLE.breakBurst : BATTLE.damageTotal,
-                  { rate: s.burst ?? 1 },
-                )}
+                text={say(s.burst ? BATTLE.breakBurst : BATTLE.damageTotal, { rate: s.burst ?? 1 })}
               />
             </span>
           ) : null}
@@ -489,5 +486,43 @@ function Volley({
       })}
       {result(s.total, chain ? s.totalMs : (s.hits[0]?.impactMs ?? 0))}
     </>
+  )
+}
+
+// 攻撃をタップで飛ばした場合も、舞台のゲージが満ちた瞬間に一度だけ出す。
+// 満タンのまま再開した場合や、次の演出への切り替えでは再生しない。
+export function BreakFx({ ready }: { readonly ready: boolean }) {
+  const [armed, setArmed] = useState(!ready)
+  useLayoutEffect(() => {
+    if (!ready) setArmed(true)
+  }, [ready])
+  return ready && armed ? <BreakFlash onDone={() => setArmed(false)} /> : null
+}
+
+export function BreakFlash({ onDone }: { readonly onDone: () => void }) {
+  return (
+    <div
+      className="break-flash"
+      aria-hidden="true"
+      onAnimationEnd={(e) => {
+        if (e.target === e.currentTarget) onDone()
+      }}
+    >
+      <svg viewBox="-120 -120 240 240" aria-hidden="true">
+        <g className="break-cracks" fill="none" strokeLinejoin="bevel">
+          <path d="M-107 -68 -71 -52 -61 -31 -45 -35 -26 -14 -14 -17 0 0 19 -16 36 -15 45 -31 67 -34 86 -61 119 -67 M-45 -35 -41 -54 -51 -87 M45 -31 40 -48 62 -74 M-116 23 -81 12 -64 20 -43 6 -24 10 0 0 40 15 56 9 83 24 117 18 M0 0 -14 27 -28 31 -36 58 -65 72 -72 103 M-36 58 -30 86 M0 0 29 29 28 43 57 61 66 91 M57 61 84 62 104 79" />
+        </g>
+        {[9, 43, 67, 89, 107, 134, 163, 195, 222, 248, 266, 290, 314, 337].map((angle, i) => (
+          <g key={angle} transform={`rotate(${angle}) scale(${[1, 0.74, 1.14][i % 3]})`}>
+            <g className="break-shard">
+              <path fill="#aafaff" stroke="#fff" d="M-6 1 4 -18 6 -3 1 9Z" />
+              <path fill="#159ccd" d="M-6 1 4 -18 -1 0 1 9Z" />
+              <path fill="#fff" d="M-1 0 4 -18 6 -3Z M11 4 14 10 11 18 10 10Z" />
+            </g>
+          </g>
+        ))}
+      </svg>
+      <b>{toPlainText(say(BATTLE.breakHit))}</b>
+    </div>
   )
 }

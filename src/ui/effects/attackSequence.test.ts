@@ -3,7 +3,8 @@ import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { answerRight, choose, enter, veteran } from '../../../tests/fixtures/play.ts'
 import type { GameEvent } from '../../data/saveSchema.ts'
 import { createGameContext } from '../../game/context.ts'
-import { bossHp } from '../view/bossHp.ts'
+import { battleView } from '../view/battleView.ts'
+import { bossHp, breakFull } from '../view/bossHp.ts'
 import { attackSequence } from './attackSequence.ts'
 import {
   acceptInput,
@@ -264,6 +265,17 @@ it.each([
     const attack = cues[index]?.attack
     if (!attack) throw Error()
     const ready = initial === limit
+    const meter = battleView(next, local)?.bossBreak
+    if (!meter) throw Error()
+    // 最終着弾より先に攻撃を飛ばしても、次の場面で同じ満タン判定になる。
+    const skip = advancePlayback({ ...startPlayback('tap', 0), index, landed: 1 }, cues, {
+      type: 'tap',
+      now: 610,
+    })
+    expect(skip.skipped).toBe('attack')
+    const after = cueAt(cues, skip.state.index)
+    expect(breakFull(bossHp(boss, 10000, after?.enemyHp ?? 1, after), meter)).toBe(!ready)
+    expect(breakFull(bossHp(boss, 10000, 0, null), meter)).toBe(false)
     expect(attack.hits).toHaveLength(2)
     expect(attack.burst).toBe(ready ? 2 : undefined)
     expect(attack.breakReady).toBe(!ready)
@@ -274,6 +286,7 @@ it.each([
       const landed = i === attack.hits.length
       expect(gauge?.charge).toBe(landed ? (ready ? 0 : limit) : initial)
       expect(gauge?.breaking).toBe(landed && !ready)
+      expect(breakFull(gauge, meter)).toBe(landed ? !ready : ready)
       expect(gauge?.burst).toBe(landed && attack.burst)
     }
   }

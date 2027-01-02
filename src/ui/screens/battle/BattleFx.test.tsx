@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { ATTACK_STYLES } from '../../../game/types.ts'
 import type { Cue } from '../../effects/timeline.ts'
-import { MonsterFx, ScreenFx } from './BattleFx.tsx'
+import { BreakFlash, BreakFx, MonsterFx, ScreenFx } from './BattleFx.tsx'
 import { EnemyAttack } from './EnemyAttack.tsx'
 
 const attack: Cue = {
@@ -126,10 +126,17 @@ describe('表示する連撃の合計', () => {
         breakReady: true,
       },
     })
-    expect(out).toContain('ブレイク！')
+    expect(out).toContain('volley-open')
+    expect(out).not.toContain('ブレイク！')
+    const flash = renderToStaticMarkup(<BreakFlash onDone={() => {}} />)
+    expect(flash).toContain('ブレイク！')
     expect(out).toContain('>0</b>')
     expect(out).not.toContain('volley-zero')
     expect(out).not.toContain('<canvas')
+  })
+  it('満タンで再開したときと、まだたまっていないときは演出を出さない', () => {
+    expect(renderToStaticMarkup(<BreakFx ready />)).toBe('')
+    expect(renderToStaticMarkup(<BreakFx ready={false} />)).toBe('')
   })
   it('単独なら合計札を重ねず、0ダメージの列だけに専用の文を表示', () => {
     const single = render({ ...attack, attack: { ...seq, hits: hits.slice(0, 1), total: 650 } })

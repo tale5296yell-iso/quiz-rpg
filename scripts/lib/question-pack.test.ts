@@ -28,3 +28,11 @@ test('本文が短縮記号を含む場合も、辞書と混同しない', () =>
   expect(plain[0]).toEqual([])
   expect(unpackQuestions(plain, 'eigo')).toStrictEqual(raw)
 })
+
+test('繰り返す仮名も辞書に入れ、空白や句読点まで復元する', () => {
+  const raw = JSON.parse(readFileSync(new URL('eigo.json', directory), 'utf8')).slice(0, 6)
+  for (const q of raw) q.explanation = 'これは {何|なに}かな？ ヒントは ここだよ。'
+  const packed = packQuestions(JSON.stringify(raw), 'eigo')
+  expect(packed[0]).toContain('ヒントは ')
+  expect(unpackQuestions(packed, 'eigo')).toStrictEqual(raw)
+})

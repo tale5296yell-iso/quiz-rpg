@@ -177,6 +177,7 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
   // ザコの勝利のまとめ（知恵比べの勝ち：「キノコンが なかまに なった！」。なかまの帯に顔が1つ）
   await expect(page.locator('.msg-verdict-win')).toBeVisible()
   await expect(page.locator('.msg-verdict-win')).toContainText('仲間に')
+  await expect(page.locator('.msg-verdict-win')).toHaveCSS('font-size', '16px')
   await expect(page.locator(PARTY_FACE)).toHaveCount(1)
   await expectLayoutEverywhere(page, 'ザコの勝利のまとめ')
   await settle(page)

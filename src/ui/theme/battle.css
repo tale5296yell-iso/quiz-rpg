@@ -3032,6 +3032,13 @@
 .battle .msg-room:has(.cmd-next-bare) .msg-result-row .msg-ans {
   gap: 6px;
 }
+/* 勝利まとめの見出しと経験値は従来の大きさを保つ。 */
+.battle .msg-room:has(.cmd-next-bare) .msg-result:not(.msg-result-row) .msg-ans b {
+  font-size: 21px;
+}
+.battle .msg-room:has(.cmd-next-bare) .msg-verdict-win {
+  font-size: 16px;
+}
 .battle .msg-room:has(.cmd-next-bare) .msg-xp {
   line-height: 1.9;
   color: #fff5dd;

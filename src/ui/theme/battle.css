@@ -3023,15 +3023,20 @@
   letter-spacing: 0.07em;
 }
 .battle .msg-room:has(.cmd-next-bare) .msg-result-row {
-  padding: 9px 0 15px;
-  gap: 12px;
+  padding: 7px 0 12px;
+  gap: 8px;
   border-bottom: 1px solid #e5b85980;
-  margin-bottom: 14px;
+  margin-bottom: 11px;
 }
-.battle .msg-room:has(.cmd-next-bare) .msg-ans b {
+/* 正誤の札と答えは、次のジャンル選択時と同じ文字サイズにする。 */
+.battle .msg-room:has(.cmd-next-bare) .msg-result-row .msg-ans {
+  gap: 6px;
+}
+/* 勝利まとめの見出しと経験値は従来の大きさを保つ。 */
+.battle .msg-room:has(.cmd-next-bare) .msg-result:not(.msg-result-row) .msg-ans b {
   font-size: 21px;
 }
-.battle .msg-room:has(.cmd-next-bare) .msg-verdict {
+.battle .msg-room:has(.cmd-next-bare) .msg-verdict-win {
   font-size: 16px;
 }
 .battle .msg-room:has(.cmd-next-bare) .msg-xp {

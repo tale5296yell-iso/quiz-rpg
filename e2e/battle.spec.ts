@@ -142,6 +142,20 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
     await expect(page.locator('.cmd-next .next-card-hit')).toBeVisible()
     const answerToNext = Date.now() - answeredAt
     await expectLayoutEverywhere(page, '結果表示')
+    if (turn === 0) {
+      // 「次へ」のときも答えを拡大せず、スマホ幅で表示欄に収める。
+      await expect(page.locator('.cmd-next-bare')).toBeVisible()
+      await atEachViewport(
+        page,
+        async (_, label) => {
+          const answer = page.locator('.msg-result-row .msg-ans b')
+          await expect(answer).toHaveCSS('font-size', '17px')
+          const overflow = await answer.evaluate((el) => el.scrollWidth - el.clientWidth)
+          expect(overflow, label).toBeLessThanOrEqual(1)
+        },
+        [...VIEWPORTS, { width: 360, height: 697 }],
+      )
+    }
     if (await page.locator('.msg-verdict-win').isVisible()) {
       turns.push({ answerToNext, nextToGenre: 0 })
       break
@@ -163,6 +177,7 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
   // ザコの勝利のまとめ（知恵比べの勝ち：「キノコンが なかまに なった！」。なかまの帯に顔が1つ）
   await expect(page.locator('.msg-verdict-win')).toBeVisible()
   await expect(page.locator('.msg-verdict-win')).toContainText('仲間に')
+  await expect(page.locator('.msg-verdict-win')).toHaveCSS('font-size', '16px')
   await expect(page.locator(PARTY_FACE)).toHaveCount(1)
   await expectLayoutEverywhere(page, 'ザコの勝利のまとめ')
   await settle(page)

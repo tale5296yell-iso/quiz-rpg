@@ -1623,22 +1623,13 @@
   }
 }
 
-.volley-break .volley-label,
-.volley-open .volley-label {
+.volley-break .volley-label {
   position: relative;
-  font-size: clamp(19px, 6.5cqw, 30px);
   padding: 0.18em 0.9em 0.22em;
   font-weight: 900;
   letter-spacing: 0.05em;
   line-height: 1.25;
   background: linear-gradient(90deg, transparent, #18232cfa 15% 85%, transparent);
-  color: #e7ffff;
-  text-shadow:
-    0 2px 0 #00384f,
-    0 0 6px #00edf7,
-    0 0 14px #00cfe1;
-}
-.volley-break .volley-label {
   font-size: clamp(16px, 5.1cqw, 24px);
   color: #ffec99;
   text-shadow:
@@ -1654,50 +1645,147 @@
     0 0 22px #ffbe44;
 }
 
-/* 最後の着弾に合わせ、水色の輪を開く。攻撃の時間は延ばさない。 */
+/* 数字は中央の少し下。ブレイクの帯はその上を通す。 */
+.volley-open {
+  top: min(3cqh, 20px);
+}
+.break-flash {
+  position: absolute;
+  inset: calc(var(--rail-height) + 11px) 0 36px;
+  z-index: 3;
+  pointer-events: none;
+  animation: break-fade 1s linear both;
+}
+.break-flash b {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  translate: -50% -50%;
+  width: min(78cqw, 12em);
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #07526aed 19%,
+    #04273afa 50%,
+    #07526aed 81%,
+    transparent
+  );
+  color: #fff;
+  font-size: clamp(22px, min(8.5cqw, 6.8cqh), 44px);
+  font-weight: 900;
+  line-height: 1.52;
+  letter-spacing: 0.06em;
+  text-shadow:
+    0 2px 0 #00678c,
+    0 3px 2px #00122c,
+    0 0 9px #2bfaff;
+  rotate: -5deg;
+}
+.break-flash b::before,
+.break-flash b::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #5ffdff 16%,
+    white 40%,
+    #fff1ac 66%,
+    #5ffdff 84%,
+    transparent
+  );
+}
+.break-flash b::after {
+  inset: auto 0 0;
+}
+@keyframes break-fade {
+  0%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.break-flash svg {
+  display: none;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .volley-open::before,
-  .volley-open::after {
-    content: "";
+  .break-flash b {
+    animation: break-stamp 0.32s ease-out both;
+  }
+  .break-flash svg {
+    display: block;
     position: absolute;
     left: 50%;
     top: 50%;
-    z-index: -1;
-    pointer-events: none;
-    width: min(74cqw, 52cqh);
-    aspect-ratio: 1;
-    animation: split-ice 0.53s ease-out var(--reveal) both;
-  }
-  .volley-open::before {
-    border-radius: 50%;
-    box-shadow:
-      inset 0 0 14px #41f5ff,
-      inset 0 0 3px white,
-      0 0 11px #3bdbea;
-    border: 2px solid #cfffff;
-  }
-  .volley-open::after {
-    background: repeating-conic-gradient(
-      from 12deg,
-      #cff 0deg 2deg,
-      transparent 3deg 14deg,
-      #78edff 15deg 19deg,
-      transparent 20deg 39deg
+    translate: -50% -50%;
+    width: min(100cqw, 55cqh);
+    overflow: visible;
+    background: radial-gradient(
+      closest-side,
+      transparent 40%,
+      #3eedff77 63%,
+      #fff 65%,
+      #00e7ffa6 66%,
+      transparent 76%
     );
-    mask-image: radial-gradient(closest-side, transparent 50%, #000 68%, transparent 99%);
-    animation-duration: 0.68s;
+    animation: break-wave 0.68s ease-out both;
   }
-  @keyframes split-ice {
+  /* ひびや破片で合計の数字を隠さない。 */
+  .scene:has(.volley-open) .break-flash svg {
+    mask-image: radial-gradient(ellipse 31% 19% at 50% 58%, transparent 62%, black 100%);
+  }
+  .break-cracks {
+    stroke: #fff;
+    stroke-width: 1.6;
+    filter: drop-shadow(0 0 2px #00dfff);
+    animation: break-fade 0.24s ease-out both;
+  }
+  .break-shard {
+    animation: break-scatter 0.63s ease-out both;
+  }
+  @keyframes break-stamp {
     0% {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.21);
+      transform: scale(1.6);
     }
-    23% {
+    42% {
+      opacity: 1;
+      transform: scale(0.91);
+    }
+    68% {
+      transform: scale(1.06);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes break-wave {
+    0% {
+      transform: scale(0.28);
+    }
+    25% {
+      transform: scale(0.94);
+    }
+    47% {
       opacity: 1;
     }
     100% {
+      transform: scale(1.38);
       opacity: 0;
-      transform: translate(-50%, -50%) scale(1.35);
+    }
+  }
+  @keyframes break-scatter {
+    from {
+      transform: translateY(-16px) rotate(-42deg);
+    }
+    to {
+      transform: translateY(-110px) rotate(95deg);
     }
   }
 }

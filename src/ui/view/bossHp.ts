@@ -1,6 +1,7 @@
 import type { BattleState } from '../../data/saveSchema.ts'
 import { hasBossBreak } from '../../game/bossBreak.ts'
 import type { Cue } from '../effects/timeline.ts'
+import type { BattleView } from './battleView.ts'
 
 /** 生存中の 0% と、少し削った直後の 100% を避ける。 */
 export function hpPercent(value: number, max: number) {
@@ -27,4 +28,9 @@ export function bossHp(
     breaking: landed && attack.breakReady && value > 0,
     burst: landed && attack.burst,
   }
+}
+
+// 攻撃を飛ばすと、着弾の合図を経ずに戦闘記録の残量へ切り替わる。
+export function breakFull(gauge: ReturnType<typeof bossHp>, meter: BattleView['bossBreak']) {
+  return !!meter && !!gauge && gauge.value > 0 && (gauge.charge ?? meter.charge) === meter.limit
 }

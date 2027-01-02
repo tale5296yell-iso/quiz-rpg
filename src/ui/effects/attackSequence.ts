@@ -20,6 +20,9 @@ export type AttackHit = {
 
 export type AttackSequence = {
   readonly combined?: boolean
+  readonly breakAfter?: number
+  readonly breakReady?: boolean
+  readonly burst?: number
   readonly hits: readonly AttackHit[]
   readonly initialHp: number
   readonly total: number

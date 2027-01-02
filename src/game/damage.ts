@@ -174,6 +174,31 @@ export function partyAttack(
   return { hits, total: hits.reduce((sum, h) => sum + h.damage, 0) }
 }
 
+/** 合計を丸めてから各着弾に配分。ぬしのブレイクは全員が0でも先頭に1を保証。 */
+export function boostAttack(
+  attack: { readonly hits: readonly AttackHit[]; readonly total: number },
+  multiplier: number,
+  guarantee = false,
+) {
+  // 百分率を整数にしてから掛ける（50 × 1.15 が 57.499… にずれないように）。
+  const percent = Math.round(multiplier * 100)
+  let base = 0,
+    total = 0
+  const hits = attack.hits.map((hit) => {
+    base += hit.damage
+    const boosted =
+      base === 0
+        ? guarantee && attack.total === 0
+          ? 1
+          : 0
+        : Math.max(base + 1, Math.round((base * percent) / 100))
+    const damage = boosted - total
+    total = boosted
+    return { ...hit, damage }
+  })
+  return { hits, total }
+}
+
 /**
  * この番の顔ぶれ、レベル、ため、連敗補正を確定。実戦とシミュレーターの候補比較で共有し、
  * 未判明の弱点や敵の得意を見込みに使わないよう、相性の判定は呼び出し側から渡す。

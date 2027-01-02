@@ -9,6 +9,7 @@ import type { Monster, Question } from '../../data/schema.ts'
 import { guardState } from '../../game/allyGuard.ts'
 import { supportGroup, usedSupport } from '../../game/allySupport.ts'
 import { isTimedEffect } from '../../game/battleEffects.ts'
+import { breakCharge, hasBossBreak } from '../../game/bossBreak.ts'
 import type { GameContext } from '../../game/context.ts'
 import { retryBoostActive, turnChainBonus } from '../../game/damage.ts'
 import { battleMaxHp, isChargeTurn, sweepComing } from '../../game/enemy.ts'
@@ -63,6 +64,7 @@ export const UI_TIP = {
   weaknessDouble: 'ui:weaknessDouble',
   /** T4「★が 多いほど 難しいけど 強い 攻撃」（M9 の D9） */
   starMeaning: 'ui:starMeaning',
+  bossBreak: 'ui:bossBreak',
   /** T5 の後継：はじめて仲間の スキルが使えるようになった（M19 の D12） */
   skillFirst: 'ui:skillFirst',
   /** 仲間が はじめて気絶した（M20。1回だけ） */
@@ -86,6 +88,7 @@ const HEAL_INTRO = 'healIntro'
 export type BubbleId =
   | 'danger'
   | 'dangerCharge'
+  | 'bossBreak'
   | 'chargeIntro'
   | 'chargeShield'
   | 'healIntro'
@@ -215,6 +218,11 @@ export type BattleView = {
   readonly enemyFavorite: GenreId | null
   /** 敵の HP のバーの最大（難易度の倍率の後。知恵比べでは勝つのに要る正解の数） */
   readonly enemyMaxHp: number
+  readonly bossBreak: {
+    readonly charge: number
+    readonly limit: number
+    readonly multiplier: number
+  } | null
   /** 知恵比べ：あと何問 正解で勝つか（知恵比べでなければ null） */
   readonly tutorialLeft: number | null
   readonly playerName: string
@@ -532,6 +540,24 @@ function bubbleOf(
         UI_TIP.weaknessDouble,
       ),
       highlight: 'weaknessField',
+    }
+  }
+
+  // 最初のぬし戦のジャンル選択で既存の案内欄を使う。危険・防御の案内が先。
+  if (
+    hasBossBreak(battle) &&
+    battle.phase === 'selectGenre' &&
+    battle.questionCount === 0 &&
+    !seen.includes(UI_TIP.bossBreak)
+  ) {
+    return {
+      bubble: bubble(
+        'bossBreak',
+        say(BATTLE.breakIntro, { n: ctx.balance.bossBreak.highStar }),
+        place,
+        UI_TIP.bossBreak,
+      ),
+      highlight: null,
     }
   }
 
@@ -903,6 +929,13 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     run,
     weakness,
     enemyFavorite,
+    bossBreak: hasBossBreak(battle)
+      ? {
+          charge: breakCharge(run, ctx.balance),
+          limit: ctx.balance.bossBreak.limit,
+          multiplier: ctx.balance.bossBreak.multiplier,
+        }
+      : null,
     enemyMaxHp: battle.isTutorial
       ? ctx.balance.tutorial.correctToWin
       : battleMaxHp(monster, battle, ctx.balance),

@@ -3,7 +3,7 @@ import type { BattleState, GenreOption, RunState, Save } from '../data/saveSchem
 import type { Question } from '../data/schema.ts'
 import { at } from './array.ts'
 import { type GameContext, genreStarsKey, isGeneratedGenre } from './context.ts'
-import type { AttackHit } from './damage.ts'
+import { type AttackHit, boostAttack } from './damage.ts'
 import { activeFavorites } from './party.ts'
 import { resolveStars } from './questionPicker.ts'
 import { nextFloat, nextInt, pickWeighted, seedRng } from './random.ts'
@@ -211,15 +211,5 @@ export function boostShuffle(
   },
   balance: GameContext['balance'],
 ) {
-  let base = 0,
-    total = 0
-  const hits = attack.hits.map((hit) => {
-    base += hit.damage
-    const boosted =
-      base === 0 ? 0 : Math.max(base + 1, Math.round(base * balance.shuffleMultiplier))
-    const damage = boosted - total
-    total = boosted
-    return { ...hit, damage }
-  })
-  return { hits, total }
+  return boostAttack(attack, balance.shuffleMultiplier)
 }

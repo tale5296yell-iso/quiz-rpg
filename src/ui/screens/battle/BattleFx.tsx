@@ -280,11 +280,12 @@ export function ScreenFx({
       body = <i className="bfx-flash bfx-flash-blue" />
       break
     case 'attack':
-      body = cue.attack?.weakness ? (
-        <div className="bfx-weak-mark">
-          <Ruby text={say(BATTLE.weaknessHit)} mode={mode} />
-        </div>
-      ) : null
+      body =
+        cue.attack?.weakness && !cue.attack.combined ? (
+          <div className="bfx-weak-mark">
+            <Ruby text={say(BATTLE.weaknessHit)} mode={mode} />
+          </div>
+        ) : null
       break
     case 'playerDefeated':
       body = <i className="bfx-dark" />
@@ -326,7 +327,13 @@ export function MonsterFx({
   let body: ReactNode = null
   if (cue.attack) {
     body = (
-      <Volley sequence={cue.attack} mode={mode} strong={cue.attackKind !== 'normal' || final} />
+      <Volley
+        sequence={cue.attack}
+        mode={mode}
+        strong={
+          cue.attackKind !== 'normal' || final || !!cue.attack.burst || !!cue.attack.breakReady
+        }
+      />
     )
   } else if (cue.kind === 'attack' || cue.kind === 'attackNext') {
     const kind = cue.attackKind ?? 'normal'
@@ -421,7 +428,7 @@ function Volley({
   const tier = s.total >= 1000 ? 'nova' : s.total >= 100 ? 'gold' : 'base'
   const result = (amount: number, at: number) => (
     <span
-      className={`volley-result volley-${tier}${strong || s.combined ? ' volley-heavy' : ''}`}
+      className={`volley-result volley-${tier}${s.burst ? ' volley-break' : s.breakReady ? ' volley-open' : ''}${strong || s.combined ? ' volley-heavy' : ''}`}
       style={{ '--reveal': `${at}ms`, '--hold': `${s.durationMs - at}ms` } as CSSProperties}
     >
       {amount === 0 ? (
@@ -430,10 +437,16 @@ function Volley({
         </span>
       ) : (
         <>
-          {tier === 'nova' ? <i className="volley-rays" /> : null}
-          {chain ? (
+          {tier === 'nova' || s.burst ? <i className="volley-rays" /> : null}
+          {chain || s.breakReady || s.burst ? (
             <span className="volley-label">
-              <Ruby mode={mode} text={say(BATTLE.damageTotal)} />
+              <Ruby
+                mode={mode}
+                text={say(
+                  s.breakReady ? BATTLE.breakHit : s.burst ? BATTLE.breakBurst : BATTLE.damageTotal,
+                  { rate: s.burst ?? 1 },
+                )}
+              />
             </span>
           ) : null}
           <b>{amount.toLocaleString('ja-JP')}</b>

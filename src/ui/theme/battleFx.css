@@ -1622,3 +1622,26 @@
     transform: translate(-50%, -50%);
   }
 }
+
+.volley-break .volley-label,
+.volley-open .volley-label {
+  background: linear-gradient(90deg, transparent, #18232cfa 15% 85%, transparent);
+  color: #aefffa;
+  text-shadow:
+    0 1px 2px #031a2b,
+    0 0 7px #15abbe;
+}
+.volley-break .volley-label {
+  color: #ffec99;
+  text-shadow:
+    0 1px 2px #422106,
+    0 0 7px #fc9736;
+}
+.volley-break b {
+  color: #fff7c4;
+  -webkit-text-stroke-color: #632000;
+  text-shadow:
+    0 4px 0 #b74309,
+    0 6px 2px #401700,
+    0 0 22px #ffbe44;
+}

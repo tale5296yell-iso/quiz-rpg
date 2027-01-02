@@ -132,12 +132,14 @@ export function BattleScene({
   const favorite =
     cue === null ? view.enemyFavorite : cue.favoriteKnown ? view.monster.favorite : null
   const gauge = bossHp(view.battle, view.enemyMaxHp, enemyHp, cue)
+  const meter = view.bossBreak
+  const charge = gauge?.value === 0 ? 0 : (gauge?.charge ?? meter?.charge ?? 0)
   const last = cue?.attack?.hits.at(-1)
   const heavyHit =
     last &&
     last.amount > 0 &&
     last.enemyHp === enemyHp &&
-    (cue?.attackKind !== 'normal' || gauge?.crossed || (isBoss && enemyHp === 0))
+    (cue?.attackKind !== 'normal' || gauge?.breaking || gauge?.burst || (isBoss && enemyHp === 0))
   // 知恵比べと勝利後も舞台で話す魔王には、倒れたときの光の粒を出さない
   const beatenNow =
     cue === null && enemyHp === 0 && !view.battle.isTutorial && view.monster.baseId !== 'maou'
@@ -212,22 +214,45 @@ export function BattleScene({
 
       {view.tutorialLeft === null ? (
         <div className={gauge ? 'ehp boss-hp' : 'ehp'}>
-          {gauge ? (
-            <div className="boss-meter" aria-hidden="true">
-              <span className="boss-gems">
-                {[1, 2, 3, 4].map((n) => (
-                  <i key={n} data-filled={n <= gauge.left} />
-                ))}
-              </span>
-              <div
-                key={gauge.left}
-                className={gauge.crossed ? 'boss-track boss-crack' : 'boss-track'}
-                style={{ '--prior': gauge.from } as CSSProperties}
-              >
-                <Bar value={gauge.ratio} max={1} tone="enemy" lag />
+          {gauge && meter ? (
+            <>
+              <div className="boss-meter" aria-hidden="true">
+                <Bar
+                  value={gauge.value}
+                  max={view.enemyMaxHp}
+                  tone="enemy"
+                  lag
+                  danger={gauge.danger}
+                />
+                <b>{gauge.percent}%</b>
               </div>
-              <b>{gauge.percent}%</b>
-            </div>
+              <div
+                className="break-line"
+                aria-live="polite"
+                data-ready={charge === meter.limit}
+                data-flash={!!gauge.breaking}
+              >
+                {charge === meter.limit ? (
+                  <Ruby text={say(BATTLE.breakReady, { rate: meter.multiplier })} mode={mode} />
+                ) : (
+                  <>
+                    <span aria-hidden="true">{say(BATTLE.breakLabel)}</span>
+                    <meter
+                      className="sr-only"
+                      aria-label={say(BATTLE.breakLabel)}
+                      min={0}
+                      max={meter.limit}
+                      value={charge}
+                    />
+                    <span className="break-ticks" aria-hidden="true">
+                      {Array.from({ length: meter.limit }, (_, i) => i + 1).map((n) => (
+                        <i key={n} data-filled={n <= charge} />
+                      ))}
+                    </span>
+                  </>
+                )}
+              </div>
+            </>
           ) : (
             <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
           )}

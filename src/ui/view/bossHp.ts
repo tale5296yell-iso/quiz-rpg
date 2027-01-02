@@ -1,13 +1,6 @@
 import type { BattleState } from '../../data/saveSchema.ts'
-import { usesBossVolley } from '../effects/bossVolley.ts'
+import { hasBossBreak } from '../../game/bossBreak.ts'
 import type { Cue } from '../effects/timeline.ts'
-
-/** 端数はHPではなく目盛り側で扱う。ちょうど75%なら残り3段で、次の段は満タン。 */
-function segment(hp: number, max: number) {
-  const scaled = (4 * hp) / max
-  const left = Math.ceil(scaled)
-  return { left, ratio: left === 0 ? 0 : scaled - left + 1 }
-}
 
 export function bossHp(
   battle: Pick<BattleState, 'isBoss' | 'isTutorial' | 'difficulty'>,
@@ -15,19 +8,17 @@ export function bossHp(
   hp: number,
   cue: Cue | null,
 ) {
-  if (!usesBossVolley(battle) || max <= 0) return null
-  // 被弾の絵は各着弾で変える。ゲージと読み上げ用の数値だけを最後の着弾で進める。
+  if (!hasBossBreak(battle) || max <= 0) return null
+  // 最後の着弾で、全体の残りHP・読み上げ・ブレイクの進みを同時に更新する。
   const attack = cue?.attack
-  const before = attack?.initialHp ?? hp
-  const value = attack && (cue.landed ?? 0) < attack.hits.length ? before : hp
-  const current = segment(value, max)
-  const prior = segment(before, max)
+  const landed = attack && (cue.landed ?? 0) >= attack.hits.length
+  const value = attack && !landed ? attack.initialHp : hp
   return {
-    ...current,
     value,
-    // とどめまで0%、満タン以外で100%と表示しない。
+    danger: value > 0 && value <= max / 4,
     percent: value === max ? 100 : Math.min(99, Math.ceil((100 * value) / max)),
-    crossed: current.left > 0 && current.left < prior.left,
-    from: prior.ratio,
+    charge: landed ? attack.breakAfter : cue?.breakBefore,
+    breaking: landed && attack.breakReady && value > 0,
+    burst: landed && attack.burst,
   }
 }

@@ -421,7 +421,7 @@ function Volley({
   const tier = s.total >= 1000 ? 'nova' : s.total >= 100 ? 'gold' : 'base'
   const result = (amount: number, at: number) => (
     <span
-      className={`volley-result volley-${tier}${strong ? ' volley-heavy' : ''}`}
+      className={`volley-result volley-${tier}${strong || s.combined ? ' volley-heavy' : ''}`}
       style={{ '--reveal': `${at}ms`, '--hold': `${s.durationMs - at}ms` } as CSSProperties}
     >
       {amount === 0 ? (
@@ -468,7 +468,9 @@ function Volley({
                 {styleFx(attackVisual(h), strong)}
               </span>
             ) : null}
-            {chain && s.total > 0 ? <b className="volley-point">{h.amount}</b> : null}
+            {chain && !s.combined && s.total > 0 ? (
+              <b className="volley-point">{h.amount}</b>
+            ) : null}
           </span>
         )
       })}

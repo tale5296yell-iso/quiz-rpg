@@ -3580,3 +3580,87 @@
     transform: none;
   }
 }
+
+/* ぬしの残り段数、今の段、全体の残り割合。名札の下段だけを使う。 */
+.battle .scene .ehp.boss-hp {
+  top: 57px;
+}
+.boss-meter {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 14px;
+  font:
+    700 12px / 1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #ffefc8;
+}
+.boss-meter b {
+  min-width: 4.4ch;
+  text-align: right;
+}
+.boss-gems {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 1px;
+}
+.boss-gems i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #9f987e;
+  transform: rotate(45deg);
+  background: #081521;
+}
+.boss-gems i[data-filled="true"] {
+  background: linear-gradient(135deg, #fff9d9, #ffba44 60%, #a75014);
+  border-color: #ffea99;
+  box-shadow: 0 0 4px #ffbe4770;
+}
+.boss-track {
+  flex: 1;
+  position: relative;
+}
+.battle .boss-track .qbar {
+  height: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* 旧段を空にし、次の段は繰り越した分だけ減らす。待ち時間は追加しない。 */
+  .boss-crack .qbar-fill,
+  .boss-crack .qbar-lag {
+    animation: boss-roll 340ms ease-out both;
+  }
+  .boss-crack::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    box-shadow: 0 0 9px #ffce66;
+    background: #fff2ad;
+    animation: boss-glint 330ms ease-out both;
+  }
+}
+@keyframes boss-roll {
+  from {
+    transform: scaleX(var(--prior));
+  }
+  44% {
+    transform: scaleX(0);
+  }
+  45% {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(var(--ratio));
+  }
+}
+@keyframes boss-glint {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.9;
+  }
+}

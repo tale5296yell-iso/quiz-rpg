@@ -24,6 +24,7 @@ import { walkLineIndex } from '../view/fieldView.ts'
 import { mitooshiMessage } from '../view/mitooshiView.ts'
 import { type AllyCast, allyCast } from './allyCast.ts'
 import { type AttackSequence, attackSequence, attackTime } from './attackSequence.ts'
+import { usesBossVolley } from './bossVolley.ts'
 import { specialHitMs } from './enemyVisual.ts'
 
 /** cue の時点の仲間（顔の欄の HP と スキルの貯まり） */
@@ -98,6 +99,7 @@ export type IsoCast = {
 }
 
 export type Cue = {
+  readonly landed?: number
   readonly iso?: IsoCast
   readonly ally?: AllyCast
   readonly kind: CueKind
@@ -396,7 +398,13 @@ export function buildTimeline(
             )
         }
         values.prepared = run?.battle?.prepared ?? null
-        const attack = attackSequence(event, values.enemyHp, ctx, fastBattle)
+        const attack = attackSequence(
+          event,
+          values.enemyHp,
+          ctx,
+          fastBattle,
+          prevBattle !== null && usesBossVolley(prevBattle),
+        )
         if (attack !== null) {
           const first = at(attack.hits, 0)
           push(
@@ -666,5 +674,5 @@ export function cueAt(cues: readonly Cue[], index: number, landed = 0): Cue | nu
   if (index < 0 || index >= cues.length) return null
   const cue = at(cues, index)
   const hit = cue.attack?.hits[landed - 1]
-  return hit === undefined ? cue : { ...cue, enemyHp: hit.enemyHp }
+  return hit === undefined ? cue : { ...cue, landed, enemyHp: hit.enemyHp }
 }

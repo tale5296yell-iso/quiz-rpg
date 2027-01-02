@@ -28,6 +28,15 @@ export const BATTLE = {
   /** 不正解の結果表示（「× 残念…」は cue で伝えたので省き、解説の場所を空ける） */
   wrongAnswerIs: t('bubble', '× {答|こた}えは 「<choice>」'),
   /** 攻撃の cue（ダメージの数は画面の数字に任せる。M9 の D6） */
+  breakLabel: t('label', 'ブレイク'),
+  breakIntro: t(
+    'bubble',
+    '{正解|せいかい}で ブレイクを ためよう！{弱点|じゃくてん}か ★<n>{以上|いじょう}で 2{倍|ばい} たまるよ！',
+  ),
+  breakReady: t('label', '{次|つぎ}の {正解|せいかい}で ダメージ<rate>{倍|ばい}'),
+  breakAttack: t('bubble', 'ブレイクで ダメージ<rate>{倍|ばい}！'),
+  breakBurst: t('label', 'ブレイク ×<rate>'),
+  breakHit: t('label', 'ブレイク！'),
   damageTotal: t('label', '{合計|ごうけい}'),
   damageValue: t('label', '<n> ダメージ'),
   damageZero: t('label', '{効|き}かなかった！'),

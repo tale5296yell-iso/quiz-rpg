@@ -116,6 +116,22 @@ describe('表示する連撃の合計', () => {
     expect(out).toContain('--reveal:690ms')
     expect(out).toContain('--impact:480ms')
   })
+  it('0ダメージでも満タンになったらブレイクの成立と実ダメージを表示する', () => {
+    const out = render({
+      ...attack,
+      attack: {
+        ...seq,
+        hits: hits.map((h) => ({ ...h, amount: 0 })),
+        total: 0,
+        combined: true,
+        breakReady: true,
+      },
+    })
+    expect(out).toContain('ブレイク！')
+    expect(out).toContain('>0</b>')
+    expect(out).not.toContain('volley-zero')
+    expect(out).not.toContain('<canvas')
+  })
   it('単独なら合計札を重ねず、0ダメージの列だけに専用の文を表示', () => {
     const single = render({ ...attack, attack: { ...seq, hits: hits.slice(0, 1), total: 650 } })
     expect(single).not.toContain('volley-label')

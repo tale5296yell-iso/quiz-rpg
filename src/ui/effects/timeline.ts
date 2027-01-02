@@ -6,6 +6,7 @@
 
 import type { GameEvent, RunState, Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
+import { breakCharge, breakLimit, hasBossBreak } from '../../game/bossBreak.ts'
 import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
 import { companionInfo } from '../../game/party.ts'
@@ -98,6 +99,8 @@ export type IsoCast = {
 }
 
 export type Cue = {
+  readonly breakBefore?: number
+  readonly landed?: number
   readonly iso?: IsoCast
   readonly ally?: AllyCast
   readonly kind: CueKind
@@ -152,6 +155,7 @@ export type Cue = {
 }
 
 type Values = {
+  breakBefore?: number
   enemyHp: number
   members: CueMember[]
   weaknessKnown: boolean
@@ -228,6 +232,10 @@ export function buildTimeline(
   const prevBattle = prevRun?.battle ?? null
   const monsterId = run?.battle?.monsterId ?? prevBattle?.monsterId
   const values: Values = {
+    breakBefore:
+      prevRun && prevBattle && hasBossBreak(prevBattle)
+        ? breakCharge(prevRun, ctx.balance)
+        : undefined,
     enemyHp: prevBattle?.enemyHp ?? 0,
     members: [...(prevRun?.members ?? run?.members ?? [])],
     weaknessKnown: monsterId === undefined ? false : isWeaknessKnown(prev, monsterId),
@@ -396,18 +404,39 @@ export function buildTimeline(
             )
         }
         values.prepared = run?.battle?.prepared ?? null
-        const attack = attackSequence(event, values.enemyHp, ctx, fastBattle)
+        const attack = attackSequence(
+          event,
+          values.enemyHp,
+          ctx,
+          fastBattle,
+          prevBattle !== null && hasBossBreak(prevBattle),
+        )
         if (attack !== null) {
           const first = at(attack.hits, 0)
+          const afterCharge = attack.combined && run ? breakCharge(run, ctx.balance) : undefined
+          const limit = prevRun ? breakLimit(prevRun, ctx.balance) : undefined
+          const burst = limit !== undefined && values.breakBefore === limit
+          const breakReady = limit !== undefined && afterCharge === limit && !event.finishing
           push(
             'attack',
-            attack.hits.length === 1
-              ? say(BATTLE.attack, { name: nameOf(first.attacker) })
-              : say(BATTLE.partyAttack),
+            attack.combined && attack.weakness
+              ? say(BATTLE.weaknessHit)
+              : burst
+                ? say(BATTLE.breakAttack, { rate: ctx.balance.bossBreak.multiplier })
+                : attack.hits.length === 1
+                  ? say(BATTLE.attack, { name: nameOf(first.attacker) })
+                  : say(BATTLE.partyAttack),
             'enemyHit',
             attack.total,
             {
-              attack,
+              attack: attack.combined
+                ? {
+                    ...attack,
+                    breakAfter: afterCharge,
+                    breakReady,
+                    burst: burst ? ctx.balance.bossBreak.multiplier : undefined,
+                  }
+                : attack,
               attackKind: event.kind,
               favorite: first.favorite,
               attacker: first.attacker,
@@ -415,6 +444,7 @@ export function buildTimeline(
             },
           )
         }
+        values.breakBefore = undefined
         values.enemyHp = event.enemyHpAfter
         if (event.resisted) push('resisted', say(BATTLE.resisted))
         // 攻撃の後に、仲間の スキルの輪が満ちる（U3）
@@ -666,5 +696,5 @@ export function cueAt(cues: readonly Cue[], index: number, landed = 0): Cue | nu
   if (index < 0 || index >= cues.length) return null
   const cue = at(cues, index)
   const hit = cue.attack?.hits[landed - 1]
-  return hit === undefined ? cue : { ...cue, enemyHp: hit.enemyHp }
+  return hit === undefined ? cue : { ...cue, landed, enemyHp: hit.enemyHp }
 }

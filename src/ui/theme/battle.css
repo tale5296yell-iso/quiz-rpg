@@ -3580,3 +3580,101 @@
     transform: none;
   }
 }
+
+/* HPは常に全体の残量。ブレイクは名札の同じ枠内で「ためる」から「使う」に切り替える。 */
+.battle .scene:has(.boss-hp) .plate {
+  height: 93px;
+  padding-bottom: 35px;
+}
+.scene:has(.boss-hp) {
+  padding-top: calc(var(--plate-extra) + 20px);
+}
+.battle .scene .ehp.boss-hp {
+  top: 56px;
+}
+.boss-meter,
+.break-line {
+  display: flex;
+  align-items: center;
+}
+.boss-meter {
+  gap: 5px;
+  height: 13px;
+  font:
+    700 12px / 1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #ffefc8;
+}
+.boss-meter b {
+  min-width: 4.1ch;
+  text-align: right;
+}
+.battle .boss-meter .qbar {
+  flex: 1;
+  height: 10px;
+}
+.boss-meter .qbar-lag {
+  background: #ffd367;
+}
+.battle .boss-meter .qbar-danger .qbar-fill {
+  background: linear-gradient(#ff7970, #f7263d 50%, #c1092a);
+}
+.break-line {
+  justify-content: center;
+  gap: 7px;
+  height: 20px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  color: #adf1f4;
+  white-space: nowrap;
+}
+.break-track {
+  flex: 1;
+  height: 9px;
+  margin-inline: 1px 2px;
+  overflow: hidden;
+  border: 1px solid #64929e;
+  border-radius: 999px;
+  background: #021019;
+  box-shadow: 0 1px 2px #000a;
+}
+.break-track > span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(#cefff8, #51deed 50%, #168fa9);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .break-track > span {
+    transition: transform 190ms ease-out;
+  }
+}
+.break-line[data-ready="true"] {
+  color: #ffea9c;
+  background: linear-gradient(90deg, transparent, #78410d99 20% 80%, transparent);
+  text-shadow: 0 1px 2px #261100;
+  font-size: clamp(11px, 3.25cqw, 14px);
+  padding-top: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .break-line[data-flash="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 13px 0 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #ffd47488, transparent);
+    animation: break-ready 380ms ease-out both;
+  }
+}
+@keyframes break-ready {
+  from {
+    opacity: 1;
+    transform: scaleX(0.35);
+  }
+  to {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}

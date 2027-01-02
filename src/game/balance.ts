@@ -255,6 +255,15 @@ export type Balance = {
   readonly difficultyWeights: Readonly<Record<Difficulty, StarWeights>>
   /** 毎ターン表示するジャンルの候補の数 */
   readonly genreChoicesPerTurn: number
+  /** 普通・挑戦のぬし戦のみ。満タン後の次の正解で消費 */
+  readonly bossBreak: {
+    readonly limit: number
+    readonly limitByArea: Readonly<Partial<Record<string, number>>>
+    readonly highStar: Stars
+    readonly regular: number
+    readonly bonus: number
+    readonly multiplier: number
+  }
   /** 道中の新しい配札でシャッフルを試す確率 */
   readonly shuffleChance: number
   readonly shuffleMultiplier: number
@@ -938,6 +947,28 @@ export const BALANCE = {
     challenge: [2, 8, 20, 30, 40],
   },
   genreChoicesPerTurn: 4,
+  bossBreak: {
+    limit: 6,
+    limitByArea: {
+      fruit: 8,
+      snow: 8,
+      festival: 10,
+      factory: 10,
+      observatory: 12,
+      library: 12,
+      volcano: 12,
+      seatemple: 14,
+      toyland: 14,
+      skytemple: 14,
+      ice: 14,
+      darkforest: 14,
+      castle: 14,
+    },
+    highStar: 4,
+    regular: 1,
+    bonus: 2,
+    multiplier: 2,
+  },
   shuffleChance: 0.2,
   shuffleMultiplier: 1.3,
   shuffleLowPlayWeight: 2,

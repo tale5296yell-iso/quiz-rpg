@@ -20,6 +20,7 @@ import { enemyStrike } from '../../effects/enemyVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { backdropUrl } from '../../view/artView.ts'
 import type { BattleView } from '../../view/battleView.ts'
+import { bossHp } from '../../view/bossHp.ts'
 import { enemyFooting, enemyLook } from '../../view/sceneView.ts'
 import { MonsterFx } from './BattleFx.tsx'
 import { EnemyAttack, prepareBattlePaint, prepareSweeps } from './EnemyAttack.tsx'
@@ -130,12 +131,15 @@ export function BattleScene({
   // 敵の得意（N13）：再生中は cue の値（判明の cue より先に変わらないように）
   const favorite =
     cue === null ? view.enemyFavorite : cue.favoriteKnown ? view.monster.favorite : null
+  const gauge = bossHp(view.battle, view.enemyMaxHp, enemyHp, cue)
+  const meter = view.bossBreak
+  const charge = gauge?.value === 0 ? 0 : (gauge?.charge ?? meter?.charge ?? 0)
   const last = cue?.attack?.hits.at(-1)
   const heavyHit =
     last &&
     last.amount > 0 &&
     last.enemyHp === enemyHp &&
-    (cue?.attackKind !== 'normal' || (isBoss && enemyHp === 0))
+    (cue?.attackKind !== 'normal' || gauge?.breaking || gauge?.burst || (isBoss && enemyHp === 0))
   // 知恵比べと勝利後も舞台で話す魔王には、倒れたときの光の粒を出さない
   const beatenNow =
     cue === null && enemyHp === 0 && !view.battle.isTutorial && view.monster.baseId !== 'maou'
@@ -209,10 +213,49 @@ export function BattleScene({
       </div>
 
       {view.tutorialLeft === null ? (
-        <div className="ehp">
-          <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
+        <div className={gauge ? 'ehp boss-hp' : 'ehp'}>
+          {gauge && meter ? (
+            <>
+              <div className="boss-meter" aria-hidden="true">
+                <Bar
+                  value={gauge.value}
+                  max={view.enemyMaxHp}
+                  tone="enemy"
+                  lag
+                  danger={gauge.danger}
+                />
+                <b>{gauge.percent}%</b>
+              </div>
+              <div
+                className="break-line"
+                aria-live="polite"
+                data-ready={charge === meter.limit}
+                data-flash={!!gauge.breaking}
+              >
+                {charge === meter.limit ? (
+                  <Ruby text={say(BATTLE.breakReady, { rate: meter.multiplier })} mode={mode} />
+                ) : (
+                  <>
+                    <span aria-hidden="true">{say(BATTLE.breakLabel)}</span>
+                    <meter
+                      className="sr-only"
+                      aria-label={say(BATTLE.breakLabel)}
+                      min={0}
+                      max={meter.limit}
+                      value={charge}
+                    />
+                    <span className="break-track" aria-hidden="true">
+                      <span style={{ transform: `scaleX(${charge / meter.limit})` }} />
+                    </span>
+                  </>
+                )}
+              </div>
+            </>
+          ) : (
+            <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
+          )}
           <span className="sr-only">
-            HP {enemyHp} / {view.enemyMaxHp}
+            HP {gauge?.value ?? enemyHp} / {view.enemyMaxHp}
           </span>
         </div>
       ) : (

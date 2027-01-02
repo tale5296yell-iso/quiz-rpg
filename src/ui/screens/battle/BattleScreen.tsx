@@ -592,7 +592,7 @@ export function BattleScreen(props: PlayProps) {
         />
       ) : null}
       <span className="sr-only" role="status" aria-atomic="true">
-        {cue?.attack
+        {cue?.attack && (!cue.attack.combined || cue.landed === cue.attack.hits.length)
           ? toPlainText(
               (cue.attack.weakness ? say(BATTLE.weaknessHit) : '') +
                 (cue.attack.total === 0

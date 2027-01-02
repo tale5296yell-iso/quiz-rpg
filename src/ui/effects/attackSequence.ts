@@ -19,6 +19,10 @@ export type AttackHit = {
 }
 
 export type AttackSequence = {
+  readonly combined?: boolean
+  readonly breakAfter?: number
+  readonly breakReady?: boolean
+  readonly burst?: number
   readonly hits: readonly AttackHit[]
   readonly initialHp: number
   readonly total: number
@@ -43,6 +47,14 @@ export function attackTime(ms: number, fast = false): number {
   return Math.round(ms * (fast ? 0.6 : 1.2))
 }
 
+// ぬし戦は3匹の技を続けて見せ、最後の着弾で合計を出す。技と弱点は少し長く残す。
+const VOLLEY = {
+  normal: { impacts: [340, 550, 760], durations: [1000, 1200, 1400] },
+  weakness: { impacts: [380, 680, 980], durations: [1200, 1500, 1800] },
+  prepared: { impacts: [470, 820, 1170], durations: [1400, 1750, 2100] },
+  totalDelay: 0,
+}
+
 export function flightMs(attack: AttackSequence): number {
   return attackTime(320, attack.fast)
 }
@@ -52,9 +64,11 @@ export function attackSequence(
   initialHp: number,
   ctx: GameContext,
   fast = false,
+  combined = false,
 ): AttackSequence | null {
+  const times = combined ? VOLLEY : TIMING
   const timing =
-    event.kind !== 'normal' ? TIMING.prepared : event.weakness ? TIMING.weakness : TIMING.normal
+    event.kind !== 'normal' ? times.prepared : event.weakness ? times.weakness : times.normal
   const hits: AttackHit[] = []
   let enemyHp = initialHp
   let total = 0
@@ -76,10 +90,11 @@ export function attackSequence(
   return {
     hits,
     initialHp,
+    combined,
     total,
     weakness: event.weakness,
     fast,
-    totalMs: last.impactMs + attackTime(TIMING.totalDelay, fast),
+    totalMs: last.impactMs + attackTime(times.totalDelay, fast),
     durationMs: attackTime(at(timing.durations, hits.length - 1), fast),
   }
 }

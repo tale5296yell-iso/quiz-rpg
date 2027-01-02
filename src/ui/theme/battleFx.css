@@ -1743,7 +1743,6 @@
   .break-cracks {
     stroke: #fff;
     stroke-width: 1.6;
-    filter: drop-shadow(0 0 2px #00dfff);
     animation: break-fade 0.24s ease-out both;
   }
   .break-shard {

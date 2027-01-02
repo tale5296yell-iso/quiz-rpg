@@ -1779,7 +1779,7 @@
   }
   /* ひびは左右へ開き、数字の後ろは透かす。 */
   .scene:has(.volley-open) .break-flash svg {
-    mask-image: radial-gradient(ellipse 43% 30% at 50% 54%, transparent 57%, black 93%);
+    mask-image: radial-gradient(ellipse 49% 39% at 50% 53%, transparent 75%, black 95%);
   }
   .break-cracks {
     animation: break-split 0.64s ease-out both;

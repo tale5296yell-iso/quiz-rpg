@@ -20,9 +20,9 @@ import { enemyStrike } from '../../effects/enemyVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { backdropUrl } from '../../view/artView.ts'
 import type { BattleView } from '../../view/battleView.ts'
-import { bossHp, hpPercent } from '../../view/bossHp.ts'
+import { bossHp, breakFull, hpPercent } from '../../view/bossHp.ts'
 import { enemyFooting, enemyLook } from '../../view/sceneView.ts'
-import { MonsterFx } from './BattleFx.tsx'
+import { BreakFx, MonsterFx } from './BattleFx.tsx'
 import { EnemyAttack, prepareBattlePaint, prepareSweeps } from './EnemyAttack.tsx'
 import { MaouAura } from './MaouAura.tsx'
 
@@ -131,6 +131,7 @@ export function BattleScene({
   const gauge = bossHp(view.battle, view.enemyMaxHp, enemyHp, cue)
   const meter = view.bossBreak
   const charge = gauge?.value === 0 ? 0 : (gauge?.charge ?? meter?.charge ?? 0)
+  const ready = breakFull(gauge, meter)
   const last = cue?.attack?.hits.at(-1)
   const heavyHit =
     last &&
@@ -211,10 +212,10 @@ export function BattleScene({
               <div
                 className="break-line"
                 aria-live="polite"
-                data-ready={charge === meter.limit}
+                data-ready={ready}
                 data-flash={!!gauge.breaking}
               >
-                {charge === meter.limit ? (
+                {ready ? (
                   <Ruby text={say(BATTLE.breakReady, { rate: meter.multiplier })} mode={mode} />
                 ) : (
                   <>
@@ -331,6 +332,8 @@ export function BattleScene({
           </div>
         </div>
       ) : null}
+      {/* ぬしの絵と案内の隣接を保ち、演出の前後で案内が跳ねないようにする。 */}
+      {meter && <BreakFx key={view.monster.baseId} ready={ready} />}
     </div>
   )
 }

@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { ATTACK_STYLES } from '../../../game/types.ts'
 import type { Cue } from '../../effects/timeline.ts'
-import { MonsterFx, ScreenFx } from './BattleFx.tsx'
+import { BreakFlash, BreakFx, MonsterFx, ScreenFx } from './BattleFx.tsx'
 import { EnemyAttack } from './EnemyAttack.tsx'
 
 const attack: Cue = {
@@ -115,6 +115,37 @@ describe('表示する連撃の合計', () => {
     expect(out).toContain('--reveal:690ms')
     expect(out).toContain('--impact:480ms')
   })
+  it.each([{}, { breakReady: true }, { burst: 2 }])(
+    'ぬしの上に着弾した分だけを順に残す %o',
+    (extra) => {
+      const three = [
+        { ...hits[0], amount: 95 },
+        { ...hits[1], amount: 0, enemyHp: 400 },
+        { ...hits[1], amount: 1234, attacker: 'c', impactMs: 690 },
+      ]
+      for (const landed of [0, 1, 2, 3]) {
+        const html = render({
+          ...attack,
+          landed,
+          attack: { ...seq, ...extra, hits: three, total: 1329, combined: true },
+        })
+        const points = [...html.matchAll(/class="volley-point volley-hit">([0-9]+)</g)]
+        expect(points.map((m) => Number(m[1]))).toEqual([95, 0, 1234].slice(0, landed))
+        expect(html.match(/>1,329</g)).toHaveLength(1)
+        expect(html).toContain('--reveal:690ms')
+      }
+    },
+  )
+
+  it('ぬし戦も単独なら合計と個別を二重に表示しない', () => {
+    const out = render({
+      ...attack,
+      landed: 1,
+      attack: { ...seq, hits: hits.slice(0, 1), total: 650, combined: true },
+    })
+    expect(out).not.toContain('volley-point')
+    expect(out.match(/>650</g)).toHaveLength(1)
+  })
   it('0ダメージでも満タンになったらブレイクの成立と実ダメージを表示する', () => {
     const out = render({
       ...attack,
@@ -126,10 +157,20 @@ describe('表示する連撃の合計', () => {
         breakReady: true,
       },
     })
-    expect(out).toContain('ブレイク！')
+    expect(out).toContain('volley-open')
+    expect(out).not.toContain('volley-point')
+    expect(out).not.toContain('ブレイク！')
+    const flash = renderToStaticMarkup(<BreakFlash onDone={() => {}} />)
+    expect(flash).toContain('ブレイク！')
+    expect(flash).toContain('break-cracks')
+    expect(flash).toContain('break-bolts')
     expect(out).toContain('>0</b>')
     expect(out).not.toContain('volley-zero')
     expect(out).not.toContain('<canvas')
+  })
+  it('満タンで再開したときと、まだたまっていないときは演出を出さない', () => {
+    expect(renderToStaticMarkup(<BreakFx ready />)).toBe('')
+    expect(renderToStaticMarkup(<BreakFx ready={false} />)).toBe('')
   })
   it('単独なら合計札を重ねず、0ダメージの列だけに専用の文を表示', () => {
     const single = render({ ...attack, attack: { ...seq, hits: hits.slice(0, 1), total: 650 } })

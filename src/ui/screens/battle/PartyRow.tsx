@@ -87,6 +87,13 @@ export function PartyRow({
   const displayed = cue?.beforeImpact && landed !== cue ? cue.beforeImpact : cue?.members
   if (members.length === 0) return null
   const playing = cue !== null
+  // 数字は敵の上に出す。読み上げ用の説明は攻撃した仲間のボタンに残す。
+  // 着弾済みの分を再生位置から直接求め、早送りやスキップで数字を残さない。
+  const attack = cue?.attack
+  const landedHits =
+    attack?.combined && attack.hits.length > 1 && attack.total > 0
+      ? attack.hits.slice(0, cue?.landed ?? 0)
+      : []
   return (
     <div className={`party party-${members.length}`}>
       {members.map((m, index) => {
@@ -99,7 +106,8 @@ export function PartyRow({
         const fainted = hp <= 0
         const hit = cue?.effect === 'memberHit' && cue.targets.includes(m.id)
         // 1匹ずつ攻撃する：攻撃した子だけが跳ねる（得意なら大きく。M19 の N17）
-        const strike = cue?.attack?.hits.find((h) => h.attacker === m.id)
+        const strike = attack?.hits.find((h) => h.attacker === m.id)
+        const damage = landedHits.find((h) => h.attacker === m.id)?.amount
         const jump = strike ? (strike.favorite ? 'face-jump-big' : 'face-jump') : ''
         const aim = fainted ? null : aimLabel(m, foreseen)
         const showAim = aim !== null
@@ -127,6 +135,9 @@ export function PartyRow({
               disabled={playing || fainted}
               onClick={onFace(m.id)}
               aria-label={`${toPlainText(m.monster.name)} ${showMark ? toPlainText(skillName) : ''} ${toPlainText(status)} HP ${hp}/${m.maxHp}`}
+              aria-description={
+                damage === undefined ? undefined : say(BATTLE.damageValue, { n: damage })
+              }
             >
               <span
                 className={`face-bust ${hit ? 'face-hit' : ''} ${jump}`}

@@ -1623,22 +1623,13 @@
   }
 }
 
-.volley-break .volley-label,
-.volley-open .volley-label {
+.volley-break .volley-label {
   position: relative;
-  font-size: clamp(19px, 6.5cqw, 30px);
   padding: 0.18em 0.9em 0.22em;
   font-weight: 900;
   letter-spacing: 0.05em;
   line-height: 1.25;
   background: linear-gradient(90deg, transparent, #18232cfa 15% 85%, transparent);
-  color: #e7ffff;
-  text-shadow:
-    0 2px 0 #00384f,
-    0 0 6px #00edf7,
-    0 0 14px #00cfe1;
-}
-.volley-break .volley-label {
   font-size: clamp(16px, 5.1cqw, 24px);
   color: #ffec99;
   text-shadow:
@@ -1654,50 +1645,194 @@
     0 0 22px #ffbe44;
 }
 
-/* 最後の着弾に合わせ、水色の輪を開く。攻撃の時間は延ばさない。 */
+/* ぬしの上で左から順に浮く。最後の一撃も、中央の合計と一緒に読めるようにする。 */
+.volley-point.volley-hit {
+  top: calc(-0.26 * var(--mon-h));
+  left: calc(var(--lane) * min(23cqw, 102px));
+  font-size: clamp(19px, min(6.4cqw, 8cqh), 29px);
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  animation: none;
+}
+.volley-combined {
+  top: calc(0.14 * var(--mon-h));
+}
+.volley-open {
+  top: calc(0.18 * var(--mon-h));
+}
+.bfx-mon:has(.volley-open) .volley-hit {
+  top: calc(-0.12 * var(--mon-h));
+}
+.break-flash {
+  position: absolute;
+  inset: calc(var(--rail-height) + 11px) 0 36px;
+  z-index: 3;
+  pointer-events: none;
+  animation: break-fade 1s linear both;
+}
+.break-flash b {
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  translate: -50% -50%;
+  width: min(77cqw, 420px);
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(105deg, #c10e19, #610315 26%, #320214 56%, #a70617 81%, #ff4424);
+  clip-path: polygon(
+    0 14%,
+    18% 7%,
+    13% 0,
+    100% 1%,
+    92% 28%,
+    97% 28%,
+    89% 59%,
+    100% 64%,
+    79% 91%,
+    83% 100%,
+    1% 98%,
+    12% 70%,
+    4% 71%,
+    10% 47%
+  );
+  color: #fffbd5;
+  font-size: clamp(21px, min(8.8cqw, 7.4cqh), 46px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  -webkit-text-stroke: 3px #580311;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 0 #ff5a12,
+    0 4px 0 #460104,
+    0 0 10px #ff5320;
+  rotate: -5deg;
+}
+.break-flash b::before,
+.break-flash b::after {
+  content: "";
+  position: absolute;
+  inset: 2% 0 auto;
+  height: 0.09em;
+  background: linear-gradient(90deg, #ff2b15, #ffb332 16%, white 46%, #ffdf73 72%, #ff3b15);
+}
+.break-flash b::after {
+  inset: auto 0 2%;
+}
+@container (height < 300px) {
+  .volley-combined {
+    font-size: clamp(29px, 11cqw, 14cqh);
+  }
+  .volley-point.volley-hit {
+    font-size: 18px;
+  }
+  .break-flash b {
+    font-size: 20px;
+    rotate: -3deg;
+  }
+}
+@keyframes break-fade {
+  0%,
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.break-flash svg {
+  display: none;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .volley-open::before,
-  .volley-open::after {
-    content: "";
+  .volley-point.volley-hit {
+    animation: hit-rise 190ms ease-out both;
+  }
+  @keyframes hit-rise {
+    0% {
+      transform: translate(-50%, 4%) scale(0.72);
+    }
+    43% {
+      transform: translate(-50%, -62%) scale(1.13);
+    }
+    100% {
+      transform: translate(-50%, -50%);
+    }
+  }
+  /* 最終着弾まで技を見せ、成立後は技の余光を引いて赤いひびに譲る。 */
+  .scene:has(.break-flash) .bfx-mon:has(.volley-open) .bfx-magic {
+    opacity: 0.12;
+  }
+  .break-flash b {
+    animation: break-stamp 0.32s cubic-bezier(0.15, 0.7, 0.25, 1) both;
+  }
+  .break-flash svg {
+    display: block;
     position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: -1;
-    pointer-events: none;
-    width: min(74cqw, 52cqh);
-    aspect-ratio: 1;
-    animation: split-ice 0.53s ease-out var(--reveal) both;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    overflow: visible;
+    background: radial-gradient(ellipse, #ffcc4d8f, #ff15235c 39%, #59001c70 68%, transparent);
+    clip-path: inset(-10px 0 0);
+    animation: break-fade 0.64s ease-out both;
   }
-  .volley-open::before {
-    border-radius: 50%;
-    box-shadow:
-      inset 0 0 14px #41f5ff,
-      inset 0 0 3px white,
-      0 0 11px #3bdbea;
-    border: 2px solid #cfffff;
+  /* ひびは左右へ開き、数字の後ろは透かす。 */
+  .scene:has(.volley-open) .break-flash svg {
+    mask-image: radial-gradient(ellipse 49% 39% at 50% 53%, transparent 75%, black 95%);
   }
-  .volley-open::after {
-    background: repeating-conic-gradient(
-      from 12deg,
-      #cff 0deg 2deg,
-      transparent 3deg 14deg,
-      #78edff 15deg 19deg,
-      transparent 20deg 39deg
-    );
-    mask-image: radial-gradient(closest-side, transparent 50%, #000 68%, transparent 99%);
-    animation-duration: 0.68s;
+  .break-cracks {
+    animation: break-split 0.64s ease-out both;
   }
-  @keyframes split-ice {
+  .break-bolts {
+    animation: break-split 0.38s 90ms ease-out both;
+  }
+  .break-shard {
+    animation: break-scatter 0.59s 65ms ease-out both;
+  }
+  @keyframes break-stamp {
     0% {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.21);
+      transform: scale(1.48);
     }
-    23% {
+    39% {
+      opacity: 1;
+      transform: scale(0.93);
+    }
+    68% {
+      transform: scale(1.05);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes break-split {
+    0% {
+      transform: scale(0.18, 0.48);
+    }
+    22% {
+      transform: scale(1.02, 0.94);
+    }
+    66% {
+      opacity: 1;
+      transform: scale(1.05, 1.04);
+    }
+    100% {
+      transform: scale(1.2);
+      opacity: 0;
+    }
+  }
+  @keyframes break-scatter {
+    0% {
+      transform: translateY(-15px) rotate(-25deg) scale(0.45);
+      opacity: 0;
+    }
+    20% {
       opacity: 1;
     }
     100% {
+      transform: translateY(-192px) rotate(82deg);
       opacity: 0;
-      transform: translate(-50%, -50%) scale(1.35);
     }
   }
 }

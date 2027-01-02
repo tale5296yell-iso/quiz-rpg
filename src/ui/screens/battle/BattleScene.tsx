@@ -325,7 +325,6 @@ export function BattleScene({
         />
       )}
 
-      {meter && <BreakFx key={view.monster.baseId} ready={ready} />}
       {tip !== null ? (
         <div className="scene-tip" ref={tipRef}>
           <div className={`qtip ruby-lines ${tip.danger ? 'qtip-danger' : ''}`} role="status">
@@ -333,6 +332,8 @@ export function BattleScene({
           </div>
         </div>
       ) : null}
+      {/* ぬしの絵と案内の隣接を保ち、演出の前後で案内が跳ねないようにする。 */}
+      {meter && <BreakFx key={view.monster.baseId} ready={ready} />}
     </div>
   )
 }

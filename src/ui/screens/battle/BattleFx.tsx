@@ -431,7 +431,7 @@ function Volley({
       className={`volley-result volley-${tier}${s.burst ? ' volley-break' : s.breakReady ? ' volley-open' : ''}${strong || s.combined ? ' volley-heavy' : ''}`}
       style={{ '--reveal': `${at}ms`, '--hold': `${s.durationMs - at}ms` } as CSSProperties}
     >
-      {amount === 0 ? (
+      {amount === 0 && !s.breakReady ? (
         <span className="volley-zero">
           <Ruby mode={mode} text={say(BATTLE.damageZero)} />
         </span>

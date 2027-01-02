@@ -9,7 +9,7 @@ import type { Monster, Question } from '../../data/schema.ts'
 import { guardState } from '../../game/allyGuard.ts'
 import { supportGroup, usedSupport } from '../../game/allySupport.ts'
 import { isTimedEffect } from '../../game/battleEffects.ts'
-import { breakCharge, hasBossBreak } from '../../game/bossBreak.ts'
+import { breakCharge, breakLimit, hasBossBreak } from '../../game/bossBreak.ts'
 import type { GameContext } from '../../game/context.ts'
 import { retryBoostActive, turnChainBonus } from '../../game/damage.ts'
 import { battleMaxHp, isChargeTurn, sweepComing } from '../../game/enemy.ts'
@@ -932,7 +932,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     bossBreak: hasBossBreak(battle)
       ? {
           charge: breakCharge(run, ctx.balance),
-          limit: ctx.balance.bossBreak.limit,
+          limit: breakLimit(run, ctx.balance),
           multiplier: ctx.balance.bossBreak.multiplier,
         }
       : null,

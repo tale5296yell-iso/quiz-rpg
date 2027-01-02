@@ -3593,8 +3593,7 @@
   top: 56px;
 }
 .boss-meter,
-.break-line,
-.break-ticks {
+.break-line {
   display: flex;
   align-items: center;
 }
@@ -3631,23 +3630,26 @@
   color: #adf1f4;
   white-space: nowrap;
 }
-.break-ticks {
+.break-track {
   flex: 1;
-  gap: 3px;
+  height: 9px;
   margin-inline: 1px 2px;
-  transform: skewX(-13deg);
+  overflow: hidden;
+  border: 1px solid #64929e;
+  border-radius: 999px;
+  background: #021019;
+  box-shadow: 0 1px 2px #000a;
 }
-.break-ticks i {
-  flex: 1;
-  height: 7px;
-  border: 1px solid #578197;
-  background: #020d16;
-  border-radius: 1px;
+.break-track > span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(#cefff8, #51deed 50%, #168fa9);
 }
-.break-ticks i[data-filled="true"] {
-  background: linear-gradient(#cefff8, #51deed 52%, #168fa9);
-  border-color: #8df9ff;
-  box-shadow: 0 0 5px #3edef07d;
+@media (prefers-reduced-motion: no-preference) {
+  .break-track > span {
+    transition: transform 190ms ease-out;
+  }
 }
 .break-line[data-ready="true"] {
   color: #ffea9c;

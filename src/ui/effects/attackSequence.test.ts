@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { answerRight, choose, enter, veteran } from '../../../tests/fixtures/play.ts'
 import type { GameEvent } from '../../data/saveSchema.ts'
+import { createGameContext } from '../../game/context.ts'
 import { bossHp } from '../view/bossHp.ts'
 import { attackSequence } from './attackSequence.ts'
 import {
@@ -233,11 +234,16 @@ describe('ぬし戦の総攻撃', () => {
   })
 })
 
-it('ブレイク成立・消費の表示は最終着弾に合わせる', () => {
-  const asked = choose(enter(veteran(), ctx, 7), ctx, 'ikimono')
+it.each([
+  { areaId: 'forest', limit: 6 },
+  { areaId: 'castle', limit: 14 },
+])('$areaId のブレイク成立・消費の表示は最終着弾に合わせる', ({ areaId, limit }) => {
+  const areas = ctx.content.areas.map((area) => ({ ...area, id: areaId }))
+  const local = createGameContext({ ...ctx.content, areas }, ctx.balance)
+  const party = veteran(0, ['kinokon-forest', 'mokomoko-forest'])
+  const asked = choose(enter(party, local, 7, areaId), local, 'ikimono')
   const run = asked.run
   if (!run?.battle) throw Error()
-  const { limit, multiplier } = ctx.balance.bossBreak
   for (const initial of [limit - 1, limit]) {
     const before = {
       ...asked,
@@ -252,19 +258,23 @@ it('ブレイク成立・消費の表示は最終着弾に合わせる', () => {
         battle: { ...run.battle, ...boss, questionCount: initial + 1, enemyHp: 10000 },
       },
     }
-    const next = answerRight(before, ctx)
-    const cues = buildTimeline(before, next, ctx)
+    const next = answerRight(before, local)
+    const cues = buildTimeline(before, next, local)
     const index = cues.findIndex((c) => c.attack)
     const attack = cues[index]?.attack
     if (!attack) throw Error()
     const ready = initial === limit
-    expect(attack.burst).toBe(ready ? multiplier : undefined)
+    expect(attack.hits).toHaveLength(2)
+    expect(attack.burst).toBe(ready ? 2 : undefined)
     expect(attack.breakReady).toBe(!ready)
     for (let i = 0; i <= attack.hits.length; i++) {
       const cue = cueAt(cues, index, i)
       if (!cue) throw Error()
       const gauge = bossHp(boss, 10000, cue.enemyHp, cue)
-      expect(gauge?.charge).toBe(i < attack.hits.length ? initial : ready ? 0 : limit)
+      const landed = i === attack.hits.length
+      expect(gauge?.charge).toBe(landed ? (ready ? 0 : limit) : initial)
+      expect(gauge?.breaking).toBe(landed && !ready)
+      expect(gauge?.burst).toBe(landed && attack.burst)
     }
   }
 })

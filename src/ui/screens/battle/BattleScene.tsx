@@ -244,10 +244,8 @@ export function BattleScene({
                       max={meter.limit}
                       value={charge}
                     />
-                    <span className="break-ticks" aria-hidden="true">
-                      {Array.from({ length: meter.limit }, (_, i) => i + 1).map((n) => (
-                        <i key={n} data-filled={n <= charge} />
-                      ))}
+                    <span className="break-track" aria-hidden="true">
+                      <span style={{ transform: `scaleX(${charge / meter.limit})` }} />
                     </span>
                   </>
                 )}

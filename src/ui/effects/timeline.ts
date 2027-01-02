@@ -6,7 +6,7 @@
 
 import type { GameEvent, RunState, Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
-import { breakCharge, hasBossBreak } from '../../game/bossBreak.ts'
+import { breakCharge, breakLimit, hasBossBreak } from '../../game/bossBreak.ts'
 import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
 import { companionInfo } from '../../game/party.ts'
@@ -414,8 +414,9 @@ export function buildTimeline(
         if (attack !== null) {
           const first = at(attack.hits, 0)
           const afterCharge = attack.combined && run ? breakCharge(run, ctx.balance) : undefined
-          const burst = values.breakBefore === ctx.balance.bossBreak.limit
-          const breakReady = afterCharge === ctx.balance.bossBreak.limit && !event.finishing
+          const limit = prevRun ? breakLimit(prevRun, ctx.balance) : undefined
+          const burst = limit !== undefined && values.breakBefore === limit
+          const breakReady = limit !== undefined && afterCharge === limit && !event.finishing
           push(
             'attack',
             attack.combined && attack.weakness

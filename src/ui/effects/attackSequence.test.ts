@@ -171,11 +171,10 @@ describe('ぬし戦の総攻撃', () => {
       if (!c) throw Error()
       const gauge = bossHp(boss, 100, c.enemyHp, c)
       expect(gauge?.value).toBe(i === 3 ? 79 : 100)
-      expect(gauge?.left).toBe(4)
-      expect(gauge?.ratio).toBeCloseTo(i === 3 ? 0.16 : 1)
+      expect(gauge?.percent).toBe(i === 3 ? 79 : 100)
     }
   })
-  it('初弾での決着や段を飛ばす攻撃でもダメージを捨てない', () => {
+  it('初弾での決着や大ダメージでも残りHPをそのまま見せる', () => {
     for (const [hit, expected] of [
       [25, 75],
       [65, 35],
@@ -185,8 +184,7 @@ describe('ぬし戦の総攻撃', () => {
       const c = cueAt([{ ...attackCue(false), attack: attack ?? undefined }], 0, 1)
       expect(bossHp(boss, 100, c?.enemyHp ?? 0, c)).toMatchObject({
         value: expected,
-        left: Math.ceil(expected / 25),
-        crossed: expected > 0,
+        percent: expected,
       })
     }
   })
@@ -203,14 +201,13 @@ describe('ぬし戦の総攻撃', () => {
       ]) {
         const gauge = bossHp(boss, max, hp, null)
         if (!gauge) throw Error()
-        expect(((Math.max(0, gauge.left - 1) + gauge.ratio) * max) / 4).toBeCloseTo(hp)
+        expect(gauge.value).toBe(hp)
         expect(gauge.percent === 0).toBe(hp === 0)
         expect(gauge.percent === 100).toBe(hp === max)
-        expect(Math.ceil(gauge.percent / 25)).toBe(gauge.left)
-        expect(gauge.crossed).toBe(false)
+        expect(gauge.danger).toBe(hp > 0 && hp <= max / 4)
       }
     }
-    expect(bossHp(boss, 100, 75, null)).toMatchObject({ left: 3, ratio: 1 })
+    expect(bossHp(boss, 100, 75, null)).toMatchObject({ value: 75, percent: 75 })
   })
   it('対象の戦闘だけに適用する。弱点とスキルの演出は通常より長い', () => {
     const asked = choose(enter(veteran(), ctx, 7), ctx, 'ikimono')
@@ -234,4 +231,40 @@ describe('ぬし戦の総攻撃', () => {
     expect(attackSequence({ ...e, weakness: true }, 100, ctx, false, true)?.durationMs).toBe(2160)
     expect(attackSequence({ ...e, kind: 'double' }, 100, ctx, false, true)?.durationMs).toBe(2520)
   })
+})
+
+it('ブレイク成立・消費の表示は最終着弾に合わせる', () => {
+  const asked = choose(enter(veteran(), ctx, 7), ctx, 'ikimono')
+  const run = asked.run
+  if (!run?.battle) throw Error()
+  const { limit, multiplier } = ctx.balance.bossBreak
+  for (const initial of [limit - 1, limit]) {
+    const before = {
+      ...asked,
+      run: {
+        ...run,
+        stageAnswers: Array.from({ length: initial }, () => ({
+          genre: 'ikimono' as const,
+          stars: 2 as const,
+          correct: true,
+          weakness: false,
+        })),
+        battle: { ...run.battle, ...boss, questionCount: initial + 1, enemyHp: 10000 },
+      },
+    }
+    const next = answerRight(before, ctx)
+    const cues = buildTimeline(before, next, ctx)
+    const index = cues.findIndex((c) => c.attack)
+    const attack = cues[index]?.attack
+    if (!attack) throw Error()
+    const ready = initial === limit
+    expect(attack.burst).toBe(ready ? multiplier : undefined)
+    expect(attack.breakReady).toBe(!ready)
+    for (let i = 0; i <= attack.hits.length; i++) {
+      const cue = cueAt(cues, index, i)
+      if (!cue) throw Error()
+      const gauge = bossHp(boss, 10000, cue.enemyHp, cue)
+      expect(gauge?.charge).toBe(i < attack.hits.length ? initial : ready ? 0 : limit)
+    }
+  }
 })

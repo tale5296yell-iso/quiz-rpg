@@ -27,8 +27,9 @@ import type {
 } from '../data/saveSchema.ts'
 import type { Area, Mission, Monster } from '../data/schema.ts'
 import { at } from './array.ts'
+import { breakCharge } from './bossBreak.ts'
 import type { GameContext } from './context.ts'
-import { attackForTurn, attackKindOf, grownOonigiwai } from './damage.ts'
+import { attackForTurn, attackKindOf, boostAttack, grownOonigiwai } from './damage.ts'
 import {
   damageRange,
   enemyStats,
@@ -941,7 +942,12 @@ function finishAnswer(
       weakness,
       resisted,
     })
-    const attack = shuffleBonus ? boostShuffle(normalAttack, c.ctx.balance) : normalAttack
+    const { balance } = c.ctx
+    const baseAttack = shuffleBonus ? boostShuffle(normalAttack, balance) : normalAttack
+    const attack =
+      breakCharge(c.run, balance) === balance.bossBreak.limit
+        ? boostAttack(baseAttack, balance.bossBreak.multiplier, true)
+        : baseAttack
     const damage = attack.total
     const favorite = attack.hits.some((h) => h.favorite)
     const enemyHp = Math.max(0, c.battle.enemyHp - damage)

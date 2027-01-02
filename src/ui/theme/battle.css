@@ -3581,15 +3581,26 @@
   }
 }
 
-/* ぬしの残り段数、今の段、全体の残り割合。名札の下段だけを使う。 */
+/* HPは常に全体の残量。ブレイクは名札の同じ枠内で「ためる」から「使う」に切り替える。 */
+.battle .scene:has(.boss-hp) .plate {
+  height: 93px;
+  padding-bottom: 35px;
+}
+.scene:has(.boss-hp) {
+  padding-top: calc(var(--plate-extra) + 20px);
+}
 .battle .scene .ehp.boss-hp {
-  top: 57px;
+  top: 56px;
+}
+.boss-meter,
+.break-line,
+.break-ticks {
+  display: flex;
+  align-items: center;
 }
 .boss-meter {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  height: 14px;
+  gap: 5px;
+  height: 13px;
   font:
     700 12px / 1 system-ui,
     sans-serif;
@@ -3597,70 +3608,71 @@
   color: #ffefc8;
 }
 .boss-meter b {
-  min-width: 4.4ch;
+  min-width: 4.1ch;
   text-align: right;
 }
-.boss-gems {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding-left: 1px;
-}
-.boss-gems i {
-  width: 7px;
-  height: 7px;
-  border: 1px solid #9f987e;
-  transform: rotate(45deg);
-  background: #081521;
-}
-.boss-gems i[data-filled="true"] {
-  background: linear-gradient(135deg, #fff9d9, #ffba44 60%, #a75014);
-  border-color: #ffea99;
-  box-shadow: 0 0 4px #ffbe4770;
-}
-.boss-track {
+.battle .boss-meter .qbar {
   flex: 1;
-  position: relative;
-}
-.battle .boss-track .qbar {
   height: 10px;
 }
+.boss-meter .qbar-lag {
+  background: #ffd367;
+}
+.battle .boss-meter .qbar-danger .qbar-fill {
+  background: linear-gradient(#ff7970, #f7263d 50%, #c1092a);
+}
+.break-line {
+  justify-content: center;
+  gap: 7px;
+  height: 20px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  color: #adf1f4;
+  white-space: nowrap;
+}
+.break-ticks {
+  flex: 1;
+  gap: 3px;
+  margin-inline: 1px 2px;
+  transform: skewX(-13deg);
+}
+.break-ticks i {
+  flex: 1;
+  height: 7px;
+  border: 1px solid #578197;
+  background: #020d16;
+  border-radius: 1px;
+}
+.break-ticks i[data-filled="true"] {
+  background: linear-gradient(#cefff8, #51deed 52%, #168fa9);
+  border-color: #8df9ff;
+  box-shadow: 0 0 5px #3edef07d;
+}
+.break-line[data-ready="true"] {
+  color: #ffea9c;
+  background: linear-gradient(90deg, transparent, #78410d99 20% 80%, transparent);
+  text-shadow: 0 1px 2px #261100;
+  font-size: clamp(11px, 3.25cqw, 14px);
+  padding-top: 3px;
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* 旧段を空にし、次の段は繰り越した分だけ減らす。待ち時間は追加しない。 */
-  .boss-crack .qbar-fill,
-  .boss-crack .qbar-lag {
-    animation: boss-roll 340ms ease-out both;
-  }
-  .boss-crack::after {
+  .break-line[data-flash="true"]::after {
     content: "";
     position: absolute;
-    inset: 0;
-    border-radius: 8px;
-    box-shadow: 0 0 9px #ffce66;
-    background: #fff2ad;
-    animation: boss-glint 330ms ease-out both;
+    inset: 13px 0 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #ffd47488, transparent);
+    animation: break-ready 380ms ease-out both;
   }
 }
-@keyframes boss-roll {
+@keyframes break-ready {
   from {
-    transform: scaleX(var(--prior));
-  }
-  44% {
-    transform: scaleX(0);
-  }
-  45% {
-    transform: scaleX(1);
+    opacity: 1;
+    transform: scaleX(0.35);
   }
   to {
-    transform: scaleX(var(--ratio));
-  }
-}
-@keyframes boss-glint {
-  0%,
-  100% {
     opacity: 0;
-  }
-  45% {
-    opacity: 0.9;
+    transform: scaleX(1);
   }
 }

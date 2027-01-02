@@ -6,12 +6,18 @@ export function hasBossBreak(battle: Pick<BattleState, 'isBoss' | 'isTutorial' |
   return battle.isBoss && !battle.isTutorial && battle.difficulty !== 'relaxed'
 }
 
+export function breakLimit(run: Pick<RunState, 'areaId'>, balance: Balance): number {
+  const { limit, limitByArea } = balance.bossBreak
+  return Object.hasOwn(limitByArea, run.areaId) ? (limitByArea[run.areaId] ?? limit) : limit
+}
+
 export function breakCharge(run: RunState, balance: Balance): number {
   const b = run.battle
   if (!b || !hasBossBreak(b)) return 0
   const answered = b.questionCount - (b.current?.answered === null ? 1 : 0)
   if (answered <= 0) return 0
-  const { limit, highStar, bonus, regular } = balance.bossBreak
+  const limit = breakLimit(run, balance)
+  const { highStar, bonus, regular } = balance.bossBreak
   let charge = 0
   for (const a of run.stageAnswers.slice(-answered)) {
     if (!a.correct) continue

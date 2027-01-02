@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixtureContext } from '../../tests/fixtures/content.ts'
+import { fixtureContent } from '../../tests/fixtures/content.ts'
 import {
   act,
   answerRight,
@@ -13,14 +13,20 @@ import {
   toBossGate,
   veteran,
 } from '../../tests/fixtures/play.ts'
+import areas from '../data/areas.json' with { type: 'json' }
 import { type Save, SaveSchema } from '../data/saveSchema.ts'
-import { breakCharge } from './bossBreak.ts'
+import { BALANCE } from './balance.ts'
+import { breakCharge, breakLimit } from './bossBreak.ts'
+import { createGameContext } from './context.ts'
 import { attackForTurn, boostAttack } from './damage.ts'
 import { repairSave } from './repair.ts'
 import { setDifficulty } from './save.ts'
 import type { Difficulty, GenreId, Stars } from './types.ts'
 
-const ctx = fixtureContext('full')
+// 森と同じ敵・札で、城の上限と中断再開も確かめる。
+const content = fixtureContent('full')
+const castle = content.areas.map((area) => ({ ...area, id: 'castle', order: 16 }))
+const ctx = createGameContext({ ...content, areas: [...content.areas, ...castle] }, BALANCE)
 const gate = toBossGate(veteran(300, [FIRST_COMPANION, 'mokomoko-forest']), ctx)
 const boss = (difficulty: Difficulty) =>
   act(setDifficulty(gate, difficulty), { type: 'advance' }, ctx)
@@ -31,7 +37,7 @@ const resume = (save: Save) =>
 
 /** 札だけを固定。実際の★は既出の問題を避ける出題処理に任せる。森のぬしの弱点は食べ物。 */
 function ask(save: Save, genre: GenreId, stars: Stars) {
-  const battle = { ...battleOf(save), genreOptions: [{ genre, stars }] }
+  const battle = { ...battleOf(save), shuffleIndex: undefined, genreOptions: [{ genre, stars }] }
   return choose({ ...save, run: { ...runOf(save), battle } }, ctx, genre)
 }
 
@@ -49,6 +55,40 @@ function baseDamage(save: Save) {
 }
 
 describe('ぬし戦のブレイク', () => {
+  it('本番のエリア順で上限が6から14まで増え、未指定のエリアは6', () => {
+    const limits = areas.map(({ id }) => breakLimit({ areaId: id }, ctx.balance))
+    expect(limits).toEqual([6, 6, 6, 8, 8, 10, 10, 12, 12, 12, 14, 14, 14, 14, 14, 14])
+    expect(breakLimit({ areaId: 'unknown' }, ctx.balance)).toBe(6)
+  })
+
+  it('城では6を過ぎても通常攻撃。14で中断すると再開後の次の正解が2倍', () => {
+    const start = boss('normal')
+    const answers = Array.from({ length: 3 }, () => ({
+      genre: 'sansu' as const,
+      stars: 4 as const,
+      correct: true,
+      weakness: false,
+    }))
+    const battle = { ...battleOf(start), questionCount: answers.length }
+    let save: Save = {
+      ...start,
+      run: { ...runOf(start), areaId: 'castle', stageAnswers: answers, battle },
+    }
+    expect(charge(save)).toBe(6)
+    for (let n = 8; n <= 14; n += 2) {
+      const asked = ask(save, 'sansu', 4)
+      const hit = answerRight(asked, ctx)
+      expect(attack(hit).damage).toBe(baseDamage(asked))
+      expect(charge(hit)).toBe(n)
+      save = next(hit)
+    }
+    const ready = resume(ask(save, 'sports', 2))
+    expect(charge(ready)).toBe(14)
+    const hit = answerRight(ready, ctx)
+    expect(attack(hit).damage).toBe(baseDamage(ready) * 2)
+    expect(charge(hit)).toBe(0)
+  })
+
   it('のんびりのぬし戦、ふつうの道中、フィールドではたまらない', () => {
     expect(charge(gate)).toBe(0)
     const road = enter(setDifficulty(veteran(), 'normal'), ctx)
@@ -82,7 +122,7 @@ describe('ぬし戦のブレイク', () => {
   })
 
   it.each(['normal', 'challenge'] as const)(
-    '%s は満タンの次の正解だけ強化し、中断後も同じ',
+    '%s は満タンの次の正解だけ2倍。2倍スキルとの併用で中断後も4倍',
     (difficulty) => {
       const start = setDifficulty(boss(difficulty), 'relaxed')
       expect(runOf(start).stageAnswers.length).toBeGreaterThan(0)
@@ -102,13 +142,14 @@ describe('ぬし戦のブレイク', () => {
       expect(charge(wrong)).toBe(ctx.balance.bossBreak.limit)
       expect(battleOf(wrong).enemyHp).toBe(battleOf(full).enemyHp)
 
-      const prepared = act(next(wrong), { type: 'useSkill', companionId: FIRST_COMPANION }, ctx)
-      const ready = ask(prepared, 'sports', 3)
+      const turn = next(wrong)
+      const prepared = act(turn, { type: 'useSkill', companionId: FIRST_COMPANION }, ctx)
+      const ready = ask(prepared, 'sports', 1)
       const resumed = resume(ready)
       expect(charge(resumed)).toBe(ctx.balance.bossBreak.limit)
       const result = answerRight(resumed, ctx)
       expect(result).toEqual(answerRight(ready, ctx))
-      const damage = Math.round(baseDamage(ready) * ctx.balance.bossBreak.multiplier)
+      const damage = baseDamage(ask(turn, 'sports', 1)) * 4
       const enemyHp = battleOf(ready).enemyHp - damage
       expect(attack(result)).toMatchObject({ kind: 'double', damage, enemyHpAfter: enemyHp })
       expect(attack(result).hits.reduce((n, h) => n + h.damage, 0)).toBe(damage)

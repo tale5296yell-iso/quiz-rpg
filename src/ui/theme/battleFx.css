@@ -1625,13 +1625,21 @@
 
 .volley-break .volley-label,
 .volley-open .volley-label {
+  position: relative;
+  font-size: clamp(19px, 6.5cqw, 30px);
+  padding: 0.18em 0.9em 0.22em;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
   background: linear-gradient(90deg, transparent, #18232cfa 15% 85%, transparent);
-  color: #aefffa;
+  color: #e7ffff;
   text-shadow:
-    0 1px 2px #031a2b,
-    0 0 7px #15abbe;
+    0 2px 0 #00384f,
+    0 0 6px #00edf7,
+    0 0 14px #00cfe1;
 }
 .volley-break .volley-label {
+  font-size: clamp(16px, 5.1cqw, 24px);
   color: #ffec99;
   text-shadow:
     0 1px 2px #422106,
@@ -1644,4 +1652,52 @@
     0 4px 0 #b74309,
     0 6px 2px #401700,
     0 0 22px #ffbe44;
+}
+
+/* 最後の着弾に合わせ、水色の輪を開く。攻撃の時間は延ばさない。 */
+@media (prefers-reduced-motion: no-preference) {
+  .volley-open::before,
+  .volley-open::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    pointer-events: none;
+    width: min(74cqw, 52cqh);
+    aspect-ratio: 1;
+    animation: split-ice 0.53s ease-out var(--reveal) both;
+  }
+  .volley-open::before {
+    border-radius: 50%;
+    box-shadow:
+      inset 0 0 14px #41f5ff,
+      inset 0 0 3px white,
+      0 0 11px #3bdbea;
+    border: 2px solid #cfffff;
+  }
+  .volley-open::after {
+    background: repeating-conic-gradient(
+      from 12deg,
+      #cff 0deg 2deg,
+      transparent 3deg 14deg,
+      #78edff 15deg 19deg,
+      transparent 20deg 39deg
+    );
+    mask-image: radial-gradient(closest-side, transparent 50%, #000 68%, transparent 99%);
+    animation-duration: 0.68s;
+  }
+  @keyframes split-ice {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.21);
+    }
+    23% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.35);
+    }
+  }
 }

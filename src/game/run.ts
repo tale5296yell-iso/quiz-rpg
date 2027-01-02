@@ -27,7 +27,7 @@ import type {
 } from '../data/saveSchema.ts'
 import type { Area, Mission, Monster } from '../data/schema.ts'
 import { at } from './array.ts'
-import { breakCharge } from './bossBreak.ts'
+import { breakCharge, breakLimit } from './bossBreak.ts'
 import type { GameContext } from './context.ts'
 import { attackForTurn, attackKindOf, boostAttack, grownOonigiwai } from './damage.ts'
 import {
@@ -945,7 +945,7 @@ function finishAnswer(
     const { balance } = c.ctx
     const baseAttack = shuffleBonus ? boostShuffle(normalAttack, balance) : normalAttack
     const attack =
-      breakCharge(c.run, balance) === balance.bossBreak.limit
+      breakCharge(c.run, balance) === breakLimit(c.run, balance)
         ? boostAttack(baseAttack, balance.bossBreak.multiplier, true)
         : baseAttack
     const damage = attack.total

@@ -31,7 +31,7 @@ export const BATTLE = {
   breakLabel: t('label', 'ブレイク'),
   breakIntro: t(
     'bubble',
-    '{正解|せいかい}で ブレイクを ためよう！{弱点|じゃくてん}か ★<n>{以上|いじょう}なら 2つ！',
+    '{正解|せいかい}で ブレイクを ためよう！{弱点|じゃくてん}か ★<n>{以上|いじょう}で 2{倍|ばい} たまるよ！',
   ),
   breakReady: t('label', '{次|つぎ}の {正解|せいかい}で ダメージ<rate>{倍|ばい}'),
   breakAttack: t('bubble', 'ブレイクで ダメージ<rate>{倍|ばい}！'),

@@ -85,7 +85,7 @@ function startTrial(
       areaId: area.id,
       stageIndex,
       party,
-      // 火山は弱点と得意の両方が初手に並ぶシード。道中は算数★5、ぬしは食べ物★4。
+      // 火山は弱点が初手に並ぶシード。道中は算数★5、ぬしは食べ物★4。
       seed: areaId === 'volcano' ? (road ? 1748 : 167) : road ? 10 : 18,
       firstZako:
         areaId === 'toyland'

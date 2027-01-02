@@ -93,7 +93,6 @@ function bonusOf(answered: Save, before: Save, c: GameContext): number[] {
           level: companionLevel(before, h.by, c.balance),
           weakness: event.weakness,
           favorite: h.favorite,
-          resisted: event.resisted,
           prepared: null,
         },
         c.balance,

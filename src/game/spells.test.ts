@@ -69,6 +69,18 @@ describe('canCast・spellAvailability', () => {
     expect(canCast(answered, 'futatsukeshi', ctx)).toBe(false)
   })
 
+  it('弱点が分かっていれば、旧版で敵の得意が未判明でもみやぶるを使えない', () => {
+    const save = start(veteran())
+    const known: Save = {
+      ...save,
+      bestiary: {
+        [battleOf(save).monsterId]: { status: 'weaknessKnown', defeated: 0, favoriteKnown: false },
+      },
+    }
+    expect(canCast(known, 'miyaburu', ctx)).toBe(false)
+    expect(canCast(choose(known, ctx), 'miyaburu', ctx)).toBe(false)
+  })
+
   it('クールタイムの間は使えず、残りを spellAvailability で返す', () => {
     const save = hurtOf(start(veteran()), 5)
     const waiting: Save = { ...save, run: { ...runOf(save), spellCooldowns: { iyashi: 3 } } }

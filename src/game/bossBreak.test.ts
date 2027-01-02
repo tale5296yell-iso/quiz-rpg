@@ -47,11 +47,11 @@ function attack(save: Save) {
   return event
 }
 
-/** 弱点でも敵の得意でもない問題で、スキル込み・ブレイク前のダメージを求める。 */
+/** 弱点以外の問題で、スキル込み・ブレイク前のダメージを求める。 */
 function baseDamage(save: Save) {
   const q = battleOf(save).current?.question
   if (!q) throw new Error('出題中ではありません')
-  return attackForTurn(save, ctx)({ ...q, weakness: false, resisted: false }).total
+  return attackForTurn(save, ctx)({ ...q, weakness: false }).total
 }
 
 describe('ぬし戦のブレイク', () => {

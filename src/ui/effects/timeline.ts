@@ -1,6 +1,6 @@
 // イベントの列を「表示の区切り（cue）」の列にする（design.md 8.8、M3 の 2.6）。純粋関数。
 // cue は、その時点の敵の HP・仲間ごとの HP とスキルの貯まりを持ち、再生中はその値を表示する
-// （HP バーが「せいかい！」より先に減らないように）。弱点・とくいの欄・コンボも、再生中は cue の値を出す
+// （HP バーが「せいかい！」より先に減らないように）。弱点の欄・コンボも、再生中は cue の値を出す
 // （「じゃくてんは いきもの！」より先に弱点の欄が変わらないように）。
 // 仲間の スキルの輪は、攻撃の cue の後に満ちる（M19 の U3：正解の攻撃の後に、輪が順に貯まる）。
 
@@ -10,7 +10,7 @@ import { breakCharge, breakLimit, hasBossBreak } from '../../game/bossBreak.ts'
 import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
 import { companionInfo } from '../../game/party.ts'
-import { isFavoriteKnown, isWeaknessKnown } from '../../game/save.ts'
+import { isWeaknessKnown } from '../../game/save.ts'
 import { visiblePanels } from '../../game/shufflePanel.ts'
 import { isRareMonster, stageNumber, stageOfRun, trainingFormOf } from '../../game/stages.ts'
 import type { AttackKind, AttackStyle, CompanionSkillId, PreparedKind } from '../../game/types.ts'
@@ -49,9 +49,7 @@ export type CueKind =
   // 旧来の1匹ずつの攻撃・弱点の単独表示。現在は attack に全打点と弱点をまとめる
   | 'attackNext'
   | 'weaknessHit'
-  | 'resisted'
   | 'weaknessRevealed'
-  | 'favoriteRevealed'
   // 知恵比べ（M19 の D9）：あと ○問・まいった・仲間に なった
   | 'tutorialPoint'
   | 'tutorialGiveUp'
@@ -118,9 +116,8 @@ export type Cue = {
   readonly targets: readonly string[]
   /** targets と同じ並びで、1匹ずつ受けたダメージ（全体攻撃は それぞれ違う） */
   readonly targetAmounts: readonly number[]
-  /** 弱点・敵の得意が判明しているか（判明の cue から true） */
+  /** 弱点が判明しているか（判明の cue から true） */
   readonly weaknessKnown: boolean
-  readonly favoriteKnown: boolean
   readonly combo: number
   /** 次の正解に乗る ため と、出した仲間 */
   readonly prepared: {
@@ -159,7 +156,6 @@ type Values = {
   enemyHp: number
   members: CueMember[]
   weaknessKnown: boolean
-  favoriteKnown: boolean
   combo: number
   prepared: {
     readonly kind: PreparedKind
@@ -239,7 +235,6 @@ export function buildTimeline(
     enemyHp: prevBattle?.enemyHp ?? 0,
     members: [...(prevRun?.members ?? run?.members ?? [])],
     weaknessKnown: monsterId === undefined ? false : isWeaknessKnown(prev, monsterId),
-    favoriteKnown: monsterId === undefined ? false : isFavoriteKnown(prev, monsterId),
     combo: prevRun?.combo ?? 0,
     prepared: prevBattle?.prepared ?? null,
     shield: prevBattle?.shield ?? false,
@@ -322,7 +317,6 @@ export function buildTimeline(
         values.members = [...after]
         // 会った後の保存から読む（修行の子は、会ったときに同じ姿の判明を引き継ぐ。M21 の D1）
         values.weaknessKnown = isWeaknessKnown(next, event.monsterId)
-        values.favoriteKnown = isFavoriteKnown(next, event.monsterId)
         values.combo = run?.combo ?? 0
         values.prepared = null
         values.shield = false
@@ -446,7 +440,6 @@ export function buildTimeline(
         }
         values.breakBefore = undefined
         values.enemyHp = event.enemyHpAfter
-        if (event.resisted) push('resisted', say(BATTLE.resisted))
         // 攻撃の後に、仲間の スキルの輪が満ちる（U3）
         values.members = values.members.map((m) => ({
           ...m,
@@ -465,15 +458,6 @@ export function buildTimeline(
           push(
             'weaknessRevealed',
             say(BATTLE.weaknessRevealed, { genre: genreName(monster.weakness) }),
-          )
-        }
-        break
-      case 'favoriteRevealed':
-        values.favoriteKnown = true
-        if (event.by === 'answer' && monster !== undefined) {
-          push(
-            'favoriteRevealed',
-            say(BATTLE.favoriteRevealed, { genre: genreName(monster.favorite) }),
           )
         }
         break
@@ -609,7 +593,6 @@ export function buildTimeline(
           }
         } else if (event.spell === 'miyaburu') {
           values.weaknessKnown = true
-          values.favoriteKnown = true
           push('miyaburu', say(BATTLE.miyaburu, { genre: genreName(event.genre) }), 'flash')
         } else if (event.spell === 'mamorinotate') {
           values.shield = true

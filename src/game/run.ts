@@ -932,7 +932,6 @@ function finishAnswer(
 
   if (correct) {
     const comboAfter = c.run.combo + 1
-    const resisted = question.genre === c.monster.favorite
     const prepared = c.battle.prepared
     // 仲間は1匹ずつ攻撃する（M19 の N17）
     const calculate = attackForTurn(c.save, c.ctx)
@@ -940,7 +939,6 @@ function finishAnswer(
       genre: question.genre,
       stars: question.stars,
       weakness,
-      resisted,
     })
     const { balance } = c.ctx
     const baseAttack = shuffleBonus ? boostShuffle(normalAttack, balance) : normalAttack
@@ -965,7 +963,6 @@ function finishAnswer(
                 : prepared.power,
           }
     const revealWeakness = weakness && entry.status !== 'weaknessKnown'
-    const revealFavorite = resisted && !entry.favoriteKnown
     const events: GameEvent[] = [
       { type: 'answered', correct, choice, correctChoice: question.correct, comboAfter },
       {
@@ -975,14 +972,13 @@ function finishAnswer(
         by: prepared?.by ?? null,
         weakness,
         favorite,
-        resisted,
+        resisted: false, // 旧版の戦闘履歴と同じ形式で保存する
         hits: [...attack.hits],
         enemyHpAfter: enemyHp,
         finishing: enemyHp === 0,
       },
     ]
     if (revealWeakness) events.push({ type: 'weaknessRevealed', by: 'answer' })
-    if (revealFavorite) events.push({ type: 'favoriteRevealed', by: 'answer' })
     const ticked: RunState = {
       ...base,
       members: tickMembers(c.save, c.run.members, question.genre, c.ctx),
@@ -995,17 +991,9 @@ function finishAnswer(
     return {
       save: {
         ...addShards(c.save, perCorrect),
-        bestiary:
-          revealWeakness || revealFavorite
-            ? {
-                ...c.save.bestiary,
-                [c.monster.id]: {
-                  ...entry,
-                  status: revealWeakness ? 'weaknessKnown' : entry.status,
-                  favoriteKnown: entry.favoriteKnown || revealFavorite,
-                },
-              }
-            : c.save.bestiary,
+        bestiary: revealWeakness
+          ? { ...c.save.bestiary, [c.monster.id]: { ...entry, status: 'weaknessKnown' } }
+          : c.save.bestiary,
         tutorial: turn?.tutorial ?? c.save.tutorial,
         run: {
           ...afterTurn,
@@ -2034,25 +2022,24 @@ function castSpell(
     case 'iyashi':
       return heal(c.save, c.run, c.ctx)
     case 'miyaburu': {
-      // 弱点と、敵の得意が分かる（M19 の K13）
       const entry = c.save.bestiary[c.monster.id] ?? {
         status: 'met',
         defeated: 0,
         favoriteKnown: false,
       }
-      const events: GameEvent[] = [{ type: 'spellCast', spell, genre: c.monster.weakness }]
-      if (entry.status !== 'weaknessKnown') events.push({ type: 'weaknessRevealed', by: 'spell' })
-      if (!entry.favoriteKnown) events.push({ type: 'favoriteRevealed', by: 'spell' })
       return {
         save: {
           ...c.save,
           bestiary: {
             ...c.save.bestiary,
-            [c.monster.id]: { ...entry, status: 'weaknessKnown', favoriteKnown: true },
+            [c.monster.id]: { ...entry, status: 'weaknessKnown' },
           },
           run,
         },
-        events,
+        events: [
+          { type: 'spellCast', spell, genre: c.monster.weakness },
+          { type: 'weaknessRevealed', by: 'spell' },
+        ],
       }
     }
     case 'futatsukeshi': {

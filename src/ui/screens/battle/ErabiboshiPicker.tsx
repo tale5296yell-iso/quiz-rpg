@@ -16,7 +16,7 @@ import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import type { ErabiboshiChoice, ErabiboshiPickerView } from '../../view/erabiboshiView.ts'
-import { AffinityTags, ShuffleButton } from './CommandGrid.tsx'
+import { FavoriteTag, ShuffleButton } from './CommandGrid.tsx'
 import { StarsText } from './MessageWindow.tsx'
 
 type Props = {
@@ -67,7 +67,7 @@ function ChoiceButton({
             <Ruby text={say(BATTLE.weakness)} mode={mode} />
           </span>
         ) : null}
-        <AffinityTags choice={choice} />
+        {choice.isFavorite ? <FavoriteTag /> : null}
       </span>
       {choice.stars !== null ? <StarsText stars={choice.stars} /> : null}
       {choice.losesShuffle ? (

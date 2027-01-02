@@ -317,6 +317,31 @@ describe('buildTimeline', () => {
     expect(cues[0]?.combo).toBe(1)
   })
 
+  it('旧履歴の攻撃量はそのまま再生し、敵の得意の知らせは出さない', () => {
+    const before = enter()
+    const after: Save = {
+      ...before,
+      events: [
+        {
+          type: 'playerAttack',
+          kind: 'normal',
+          by: null,
+          weakness: false,
+          favorite: false,
+          resisted: true,
+          damage: 1,
+          hits: [{ by: FIRST_COMPANION, favorite: false, damage: 1 }],
+          enemyHpAfter: battleOf(before).enemyHp - 1,
+          finishing: false,
+        },
+        { type: 'favoriteRevealed', by: 'answer' },
+      ],
+    }
+    const cues = buildTimeline(before, after, ctx)
+    expect(cues.map((c) => c.kind)).toEqual(['attack'])
+    expect(cues[0]?.amount).toBe(1)
+  })
+
   it('不正解でコンボが途切れても、cue は出さない（戦闘中はコンボの数字を出さない。M9 の D13）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
     const withCombo: Save = { ...asked, run: { ...runOf(asked), combo: 3 } }

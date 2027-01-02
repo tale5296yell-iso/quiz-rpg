@@ -27,7 +27,6 @@ function cue(kind: CueKind, text = '', typed = false): Cue {
     targets: [],
     targetAmounts: [],
     weaknessKnown: false,
-    favoriteKnown: false,
     combo: 0,
     prepared: null,
     shield: false,

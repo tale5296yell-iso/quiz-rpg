@@ -448,10 +448,25 @@ describe('いその スキルのボタン（M19 の D6）', () => {
       say(BATTLE.reasonQuestionOnly),
     )
   })
+
+  it('弱点だけが判明した敵にも、みやぶるを案内せず、使えない理由を示す', () => {
+    const save = enter(veteran())
+    const v = view({
+      ...save,
+      bestiary: {
+        [battleOf(save).monsterId]: { status: 'weaknessKnown', defeated: 0, favoriteKnown: false },
+      },
+    })
+    expect(v.bubble?.id).not.toBe('spellHintMiyaburu')
+    expect(v.spells.find((s) => s.spell === 'miyaburu')).toMatchObject({
+      castable: false,
+      reason: say(BATTLE.reasonKnown),
+    })
+  })
 })
 
 describe('ジャンルと選択肢', () => {
-  it('判明している弱点・敵の得意のジャンルに印を付ける。★の先出しなら★を持つ', () => {
+  it('判明している弱点のジャンルに印を付ける。★の先出しなら★を持つ', () => {
     const preview = createGameContext(ctx.content, { ...BALANCE, starPreview: true })
     const save = enterArea(fresh(), preview, 3)
     const monster = ctx.index.monsterById.get(battleOf(save).monsterId)
@@ -465,11 +480,7 @@ describe('ジャンルと選択肢', () => {
     }
     const v = view(known, preview)
     expect(v.weakness).toBe('ikimono')
-    expect(v.enemyFavorite).toBe(monster.favorite)
     expect(v.genres.find((g) => g.genre === 'ikimono')?.isWeakness).toBe(true)
-    expect(v.genres.filter((g) => g.isResisted).map((g) => g.genre)).toEqual(
-      v.genres.some((g) => g.genre === monster.favorite) ? [monster.favorite] : [],
-    )
     expect(v.genres.every((g) => g.stars !== null)).toBe(true)
   })
 

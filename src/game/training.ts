@@ -51,7 +51,7 @@ export function pickTrainingIds(rng: RngState, area: Area, ctx: GameContext): [s
 }
 
 /**
- * 図鑑の弱点・得意の判明を、同じ姿の修行の子（baseId が同じ。エリアごとに別の ID）から引き継いだ記録（M21 の D1）。
+ * 図鑑の弱点の判明を、同じ姿の修行の子（baseId が同じ。エリアごとに別の ID）から引き継いだ記録（M21 の D1）。
  * 同じ種類の敵に会ったら、最初から弱点が見える決まり（design.md 4.9）のため。修行の子でなければ今の記録のまま
  */
 export function inheritedKnowledge(
@@ -74,6 +74,6 @@ export function inheritedKnowledge(
   return {
     status,
     defeated: own?.defeated ?? 0,
-    favoriteKnown: same.some((e) => e.favoriteKnown),
+    favoriteKnown: own?.favoriteKnown ?? false, // 旧版で記録した得意は他の個体に引き継がない
   }
 }

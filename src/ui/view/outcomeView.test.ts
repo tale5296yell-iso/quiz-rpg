@@ -540,7 +540,13 @@ describe('決着後の笛で育っても戦闘時の結果を保つ', () => {
     const lost = fightUntilEnd(turn(boss, game, true), game, false)
     const original = outcomeView(lost, game)
     expect(original?.result).toBe('lost')
-    expect(original?.expText).toContain('+19 / +13')
+    // 表示の内訳は戦闘で実際に受け取った経験値と照合する。
+    const gains = runOf(boss).members.map(({ id }) => {
+      const exp = (s: Save) => s.progress.companions.find((c) => c.id === id)?.exp ?? 0
+      return exp(lost) - exp(boss)
+    })
+    expect(gains).toEqual([9, 13])
+    expect(original?.expText).toContain(gains.map((gain) => `+${gain}`).join(' / '))
     const after = blow(blow(lost, game, 1), game, 1)
     expect(outcomeView(after, game)?.expText).toEqual(original?.expText)
     expect(runOf(after).members.map((m) => m.hp)).toEqual([0, 0])

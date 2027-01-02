@@ -115,8 +115,7 @@ function Grid({
                     <StarsText stars={g.stars} />
                   </span>
                 ) : null}
-                {/* 仲間と敵の得意を矢印で区別。増減幅はレベルや丸めで異なる */}
-                <AffinityTags choice={g} />
+                {g.isFavorite ? <FavoriteTag /> : null}
                 {/* れんけい を ためている間は、その ジャンルで増える数（M24 の D2・計画レビュー G3） */}
                 {g.chainBonus !== null && g.chainBonus > 0 ? (
                   <span className="gbtn-mod gbtn-mod-up">
@@ -254,32 +253,15 @@ export function ShuffleButton({
   )
 }
 
-/** えらびぼしでも同じ印を使う。両方が得意ならどちらも知らせる。 */
-export function AffinityTags({
-  choice,
-}: {
-  readonly choice: { readonly isFavorite: boolean; readonly isResisted: boolean }
-}) {
+/** えらびぼしでも同じ印を使う。 */
+export function FavoriteTag() {
   return (
-    <>
-      {choice.isFavorite ? (
-        <span
-          className="gbtn-mod gbtn-mod-up"
-          role="img"
-          aria-label={toPlainText(say(BATTLE.favoriteUp))}
-        >
-          ↑
-        </span>
-      ) : null}
-      {choice.isResisted ? (
-        <span
-          className="gbtn-mod gbtn-mod-down"
-          role="img"
-          aria-label={toPlainText(say(BATTLE.favoriteDown))}
-        >
-          ↓
-        </span>
-      ) : null}
-    </>
+    <span
+      className="gbtn-mod gbtn-mod-up"
+      role="img"
+      aria-label={toPlainText(say(BATTLE.favoriteUp))}
+    >
+      ↑
+    </span>
   )
 }

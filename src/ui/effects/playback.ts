@@ -26,9 +26,6 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
   skill: 1400,
   preparedHit: 700,
   preparedLost: 800,
-  // 敵の得意で「いまひとつ…」・得意が分かった（N13）
-  resisted: 800,
-  favoriteRevealed: 1100,
   // 知恵比べ（D9）：あと ○問・まいった・仲間に なった
   tutorialPoint: 900,
   tutorialGiveUp: 1200,

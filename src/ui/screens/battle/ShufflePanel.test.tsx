@@ -50,7 +50,6 @@ it('通常札の位置を変えず、ランダムは元札のジャンルをDOM�
     genre: null,
     stars: 2,
     isWeakness: false,
-    isResisted: false,
     isFavorite: false,
     chainBonus: null,
   })
@@ -60,6 +59,44 @@ it('通常札の位置を変えず、ランダムは元札のジャンルをDOM�
   expect(html).toContain('aria-label="？ ランダム ★2 正解で ダメージ1.3倍"')
   expect(onGenre.mock.calls).toEqual([['ikimono'], ['tabemono'], ['kotoba']])
   expect(onShuffle.mock.calls).toEqual([[0]])
+})
+
+it('旧セーブで敵と仲間が同じキノコンでも、通常札と選び星には仲間の得意だけを示す', () => {
+  const save = learned({
+    ...before,
+    run: { ...runOf(before), battle: { ...battleOf(before), monsterId: 'kinokon-forest' } },
+    bestiary: { 'kinokon-forest': { status: 'weaknessKnown', defeated: 1, favoriteKnown: true } },
+  })
+  const picker = erabiboshiPickerView(save, null, ctx)
+  if (picker?.stage !== 'from') throw new Error('選び星の1段目が出ていません')
+  const grid = (
+    <CommandGrid
+      view={viewOf(save)}
+      playing={false}
+      highlight={null}
+      mode="kanji"
+      onGenre={vi.fn()}
+      onShuffle={vi.fn()}
+      onAnswer={vi.fn()}
+    />
+  )
+  const stars = (
+    <ErabiboshiPicker
+      view={picker}
+      mode="kanji"
+      onFrom={vi.fn()}
+      onTo={vi.fn()}
+      onBack={vi.fn()}
+      onClose={vi.fn()}
+    />
+  )
+  for (const panel of [grid, stars]) {
+    const html = renderToStaticMarkup(panel)
+    expect(html).toContain('弱点')
+    expect(html).toContain('aria-label="仲間の 得意"')
+    expect(html).toContain('↑')
+    expect(html).not.toMatch(/敵の 得意|↓/)
+  }
 })
 
 it('選んだ直後、問題の見出しに実ジャンルと倍率が出て、答えはまだ押せない', () => {

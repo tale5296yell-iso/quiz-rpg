@@ -20,7 +20,6 @@ const cue = (kind: CueKind): Cue => ({
   targets: [],
   targetAmounts: [],
   weaknessKnown: false,
-  favoriteKnown: false,
   combo: 0,
   prepared: null,
   shield: false,

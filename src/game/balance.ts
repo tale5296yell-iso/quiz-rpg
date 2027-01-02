@@ -67,7 +67,7 @@ export type CompanionSkillsBalance = {
   readonly cover: Tiered<TierCooldown & { readonly times: number }>
   /**
    * れんけい（ランク2。M24 の D2）：次の正解で、答えたジャンルを得意にしている仲間（気絶していない子）の数だけ、
-   * 攻撃した全員に ＋1 ずつ（cap まで）。弱点の倍率・敵の得意の引き算の後に足す。ため の枠。まちがえたら消える
+   * 攻撃した全員に ＋1 ずつ（cap まで）。弱点の倍率を掛けた後に足す。ため の枠。まちがえたら消える
    */
   readonly chain: Tiered<TierCooldown & { readonly cap: number }>
   /** おうえん（ランク2）：ほかの仲間（気絶していない子）の クールタイムを amount ずつ へらす（戻す技を持つ子には効かない） */
@@ -112,7 +112,7 @@ export type CompanionSkillsBalance = {
   readonly resetAllies: SkillCooldown
   /**
    * みのりの うた（トロピケラ。M23 の D2）：uses 回の正解まで、仲間1匹ずつの攻撃に ＋power（進化で evolvedUses。ため の枠）。
-   * 弱点の倍率・敵の得意の引き算の後に足す。keepOnMiss なら、まちがえても消えない（正解でだけ減る）
+   * 弱点の倍率を掛けた後に足す。keepOnMiss なら、まちがえても消えない（正解でだけ減る）
    */
   readonly harvest: SkillCooldown & {
     readonly power: number
@@ -124,7 +124,7 @@ export type CompanionSkillsBalance = {
   readonly hearth: SkillCooldown & { readonly healRate: number }
   /**
    * おおにぎわい（ミケオンド。M25 の D2 の案 A）：押した後の正解で、攻撃した全員に ＋k（k 回目の正解。cap まで）。
-   * uses 回の正解で終わる。まちがえたら消える。弱点の倍率・敵の得意の引き算の後に足す（ため の枠）。run.combo は使わない
+   * uses 回の正解で終わる。まちがえたら消える。弱点の倍率を掛けた後に足す（ため の枠）。run.combo は使わない
    */
   readonly oonigiwai: SkillCooldown & { readonly cap: number; readonly uses: number }
   /**
@@ -272,8 +272,6 @@ export type Balance = {
   readonly starPreview: boolean
   /** 弱点を突いたときの倍率 */
   readonly weaknessMultiplier: number
-  /** 答えたジャンルが敵の得意なら、攻撃の基礎値から引く量（下限 0。M19 の N13・K12） */
-  readonly enemyFavoriteResist: number
   /**
    * 難易度ごとの敵の強さの倍率（HP・攻撃力。M19 の D13 の A）。経験値には掛けない。
    * 掛けた値は enemy.ts の enemyStats 1つから読む
@@ -974,7 +972,6 @@ export const BALANCE = {
   shuffleLowPlayWeight: 2,
   starPreview: true,
   weaknessMultiplier: 2,
-  enemyFavoriteResist: 1,
   enemyScale: {
     // のんびりは HP・攻撃とも従来より約5%増。小さな反撃は四捨五入で据え置く。
     relaxed: { hp: 0.82, attack: 1.05 },
@@ -1061,12 +1058,12 @@ export const BALANCE = {
     'amatsubasa-skytemple': {
       previousRelaxedHp: 972,
       hp: { relaxed: 1170, normal: 3660, challenge: 4230 },
-      attack: { relaxed: 38, normal: 51, challenge: 53 },
+      attack: { relaxed: 39, normal: 51, challenge: 54 },
     },
     'shizukazuno-ice': {
       previousRelaxedHp: 1110,
       hp: { relaxed: 1320, normal: 4130, challenge: 4820 },
-      attack: { relaxed: 39, normal: 54, challenge: 56 },
+      attack: { relaxed: 40, normal: 54, challenge: 57 },
     },
     // 魔王だけは、ふつう・ちょうせんの初戦で Lv46・48 前後を目安にする。
     // 2敗後の攻撃補正はそのまま。補正がないのんびりは、前章の HP×攻撃力の 1.5 倍以内。
@@ -1078,7 +1075,7 @@ export const BALANCE = {
     'shizumori-darkforest': {
       previousRelaxedHp: 1272,
       hp: { relaxed: 1520, normal: 4700, challenge: 5500 },
-      attack: { relaxed: 40, normal: 57, challenge: 59 },
+      attack: { relaxed: 41, normal: 57, challenge: 60 },
     },
   },
   party: {

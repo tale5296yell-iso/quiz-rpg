@@ -264,7 +264,7 @@ describe('修行の子（D1）', () => {
     const s = begin(save)
     const id = battleOf(s).monsterId
     expect(isWeaknessKnown(s, id)).toBe(true)
-    expect(s.bestiary[id]).toEqual({ status: 'weaknessKnown', defeated: 4, favoriteKnown: true })
+    expect(s.bestiary[id]).toEqual({ status: 'weaknessKnown', defeated: 4, favoriteKnown: false })
     expect(s.events).toContainEqual(
       expect.objectContaining({ type: 'battleStart', weaknessKnown: true }),
     )

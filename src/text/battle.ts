@@ -101,10 +101,8 @@ export const BATTLE = {
   surpriseBox: t('bubble', 'びっくり{箱|ばこ}から <skill>が {出|で}た！'),
   preparedHit: t('bubble', '<skill>が {効|き}いた！'),
   preparedLost: t('bubble', '<skill>の {効果|こうか}が {切|き}れた…'),
-  /** 答えたジャンルが、仲間の得意（＋1）／敵の得意（−1。N13） */
+  /** 答えたジャンルが、仲間の得意（＋1） */
   favoriteHit: t('label', '{得意|とくい}！'),
-  resisted: t('bubble', 'いまひとつ…'),
-  favoriteRevealed: t('bubble', '{得意|とくい}は <genre>！'),
   favorite: t('label', '{得意|とくい}'),
   /** 仲間の窓の「とくい」の欄の説明（M19 の D11。いその指摘で、とくいの意味を書く） */
   favoriteNote: t(
@@ -112,7 +110,6 @@ export const BATTLE = {
     '<genre>で {正解|せいかい}すると この {子|こ}の {力|ちから}が その {攻撃|こうげき}だけ 1 {増|ふ}える',
   ),
   favoriteUp: t('label', '{仲間|なかま}の {得意|とくい}'),
-  favoriteDown: t('label', '{敵|てき}の {得意|とくい}'),
   attackRate: t('label', '{攻撃|こうげき} ×<rate>'),
   attackRise: t('label', '{攻撃|こうげき} ×<was> → ×<rate>'),
   retryPower: t('label', 'みんなで もうひとふんばり！'),
@@ -123,7 +120,6 @@ export const BATTLE = {
   /** いそのスキルの窓の2段目の見出し（仲間の窓の「とくい」「スキル」と同じ札） */
   effectHead: t('label', '{効果|こうか}'),
   cooldownHead: t('label', 'クールタイム'),
-  favoriteUnknown: t('label', '{得意|とくい} ？'),
   /** 敵の番（N1・全体攻撃・かばう） */
   sweep: t('bubble', '<monster>の {全体|ぜんたい} {攻撃|こうげき}！'),
   /** 全体攻撃の予告（ぬしごとの文がないときの代わり）と、予告の札 */
@@ -207,7 +203,7 @@ export const BATTLE = {
   reasonShieldUp: t('label', '{守|まも}りの{盾|たて}が {効|き}いて いる'),
   reasonFewGenres: t('label', '{他|ほか}の ジャンルが ない'),
   reasonHpFull: t('label', '{戦|たたか}える {仲間|なかま}は HPが {満|まん}タン'),
-  reasonKnown: t('label', '{弱点|じゃくてん}も {得意|とくい}も {分|わ}かって いる'),
+  reasonKnown: t('label', '{弱点|じゃくてん}は もう {分|わ}かって いる'),
   reasonQuestionOnly: t('label', '{問題|もんだい}が {出|で}たら {使|つか}える'),
   reasonUsed: t('label', 'この {問題|もんだい}では もう {使|つか}った'),
   reasonNotNow: t('label', '{今|いま}は {使|つか}えない'),

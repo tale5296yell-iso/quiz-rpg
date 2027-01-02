@@ -1,4 +1,4 @@
-// 戦闘の舞台（M9 の D2・D5、M19 の D11）：背景の絵、敵、名札と弱点・とくい、敵の HP（知恵比べは「あと ○問」）、
+// 戦闘の舞台（M9 の D2・D5、M19 の D11）：背景の絵、敵、名札と弱点、敵の HP（知恵比べは「あと ○問」）、
 // 進み具合、設定、舞台の上の案内、敵のまわりの演出。仲間の顔は舞台に重ねず、すぐ下の なかまの帯に出す。
 // 判断は battleView・sceneView（純粋関数）。ここは表示に徹する。
 
@@ -20,7 +20,7 @@ import { enemyStrike } from '../../effects/enemyVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { backdropUrl } from '../../view/artView.ts'
 import type { BattleView } from '../../view/battleView.ts'
-import { bossHp } from '../../view/bossHp.ts'
+import { bossHp, hpPercent } from '../../view/bossHp.ts'
 import { enemyFooting, enemyLook } from '../../view/sceneView.ts'
 import { MonsterFx } from './BattleFx.tsx'
 import { EnemyAttack, prepareBattlePaint, prepareSweeps } from './EnemyAttack.tsx'
@@ -128,9 +128,6 @@ export function BattleScene({
   const url = room ?? backdropUrl(backdrop, ART_URLS)
   const revealing = cue?.kind === 'weaknessRevealed' || cue?.kind === 'miyaburu'
   const weaknessGlow = (cue === null && view.highlight === 'weaknessField') || revealing
-  // 敵の得意（N13）：再生中は cue の値（判明の cue より先に変わらないように）
-  const favorite =
-    cue === null ? view.enemyFavorite : cue.favoriteKnown ? view.monster.favorite : null
   const gauge = bossHp(view.battle, view.enemyMaxHp, enemyHp, cue)
   const meter = view.bossBreak
   const charge = gauge?.value === 0 ? 0 : (gauge?.charge ?? meter?.charge ?? 0)
@@ -195,21 +192,6 @@ export function BattleScene({
             </>
           )}
         </span>
-        {view.tutorialLeft === null ? (
-          <span className="plate-wk plate-fav">
-            <Ruby text={say(BATTLE.favorite)} mode={mode} />
-            {favorite === null ? (
-              <b>?</b>
-            ) : (
-              <>
-                <b className="known">
-                  <GenreIcon genre={favorite} />
-                </b>
-                <span className="sr-only">{toPlainText(say(GENRE_TEXT[favorite].name))}</span>
-              </>
-            )}
-          </span>
-        ) : null}
       </div>
 
       {view.tutorialLeft === null ? (
@@ -252,7 +234,10 @@ export function BattleScene({
               </div>
             </>
           ) : (
-            <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
+            <div className="boss-meter" aria-hidden="true">
+              <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
+              <b>{hpPercent(enemyHp, view.enemyMaxHp)}%</b>
+            </div>
           )}
           <span className="sr-only">
             HP {gauge?.value ?? enemyHp} / {view.enemyMaxHp}

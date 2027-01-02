@@ -84,8 +84,8 @@ export function attackKindOf(prepared: PreparedEffect | null): AttackKind {
 }
 
 /**
- * 仲間1匹の一撃。弱点は★の部分だけに掛け、本人の得意と敵の得意で増減する。
- * 加算技は下限0の後。レベルと再挑戦の補正を一度に丸め、最後に「2ばい」「ほんき」を掛ける。
+ * 仲間1匹の一撃。弱点は★の部分だけに掛け、本人の得意と加算技の分を足す。
+ * レベルと再挑戦の補正を一度に丸め、最後に「2ばい」「ほんき」を掛ける。
  */
 export function attackDamage(
   params: {
@@ -94,7 +94,6 @@ export function attackDamage(
     readonly weakness: boolean
     readonly favorite: boolean
     readonly level: number
-    readonly resisted: boolean
     readonly prepared: PreparedEffect | null
     /** れんけい の足し（chainBonus。れんけい でなければ 0 か省く） */
     readonly chain?: number
@@ -107,12 +106,7 @@ export function attackDamage(
     params.stars + (prepared?.kind === 'starUp' ? prepared.power : 0),
   )
   const weakness = params.weakness ? balance.weaknessMultiplier : 1
-  const base = Math.max(
-    0,
-    stars * weakness +
-      (params.favorite ? balance.party.favoriteBonus : 0) -
-      (params.resisted ? balance.enemyFavoriteResist : 0),
-  )
+  const base = stars * weakness + (params.favorite ? balance.party.favoriteBonus : 0)
   const bonus =
     prepared?.kind === 'plus' || prepared?.kind === 'oonigiwai'
       ? prepared.power
@@ -135,7 +129,7 @@ export type AttackHit = {
 
 /**
  * 仲間の攻撃（M19 の N17）：気絶していない子が1匹ずつ、attackDamage の式で攻撃し、合計が入る。
- * 得意の ＋1 はその子だけ、敵の得意の −1 は1匹ずつから引く。ほしあげ（★）と 2ばい は全員の攻撃に効く。
+ * 得意の ＋1 はその子だけ。ほしあげ（★）と 2ばい は全員の攻撃に効く。
  * れんけい は、得意が合った攻撃する子の数（上限 cap）を全員の攻撃に足す。attackers は攻撃する順（顔ぶれの順）
  */
 export function partyAttack(
@@ -143,7 +137,6 @@ export function partyAttack(
     readonly stars: number
     readonly retryBoost?: boolean
     readonly weakness: boolean
-    readonly resisted: boolean
     readonly prepared: PreparedEffect | null
     readonly attackers: readonly {
       readonly id: string
@@ -164,7 +157,6 @@ export function partyAttack(
         retryBoost: params.retryBoost ?? false,
         weakness: params.weakness,
         favorite: a.favorite,
-        resisted: params.resisted,
         prepared: params.prepared,
         chain,
       },
@@ -201,7 +193,7 @@ export function boostAttack(
 
 /**
  * この番の顔ぶれ、レベル、ため、連敗補正を確定。実戦とシミュレーターの候補比較で共有し、
- * 未判明の弱点や敵の得意を見込みに使わないよう、相性の判定は呼び出し側から渡す。
+ * 未判明の弱点を見込みに使わないよう、弱点の判定は呼び出し側から渡す。
  */
 export function attackForTurn(save: Save, ctx: GameContext) {
   const members = activeMembers(save.run?.members ?? []).map(({ id }) => ({
@@ -210,12 +202,11 @@ export function attackForTurn(save: Save, ctx: GameContext) {
     favorite: ctx.index.monsterById.get(id)?.favorite,
   }))
   const retryBoost = retryBoostActive(save, ctx.balance)
-  return (question: { genre: GenreId; stars: number; weakness: boolean; resisted: boolean }) =>
+  return (question: { genre: GenreId; stars: number; weakness: boolean }) =>
     partyAttack(
       {
         stars: question.stars,
         weakness: question.weakness,
-        resisted: question.resisted,
         prepared: effectiveArt(save, ctx, question.genre, question.stars),
         retryBoost,
         attackers: members.map(({ id, level, favorite }) => ({

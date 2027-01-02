@@ -2,6 +2,12 @@ import type { BattleState } from '../../data/saveSchema.ts'
 import { hasBossBreak } from '../../game/bossBreak.ts'
 import type { Cue } from '../effects/timeline.ts'
 
+/** 生存中の 0% と、少し削った直後の 100% を避ける。 */
+export function hpPercent(value: number, max: number) {
+  if (max <= 0 || value <= 0) return 0
+  return value >= max ? 100 : Math.min(99, Math.ceil((100 * value) / max))
+}
+
 export function bossHp(
   battle: Pick<BattleState, 'isBoss' | 'isTutorial' | 'difficulty'>,
   max: number,
@@ -16,7 +22,7 @@ export function bossHp(
   return {
     value,
     danger: value > 0 && value <= max / 4,
-    percent: value === max ? 100 : Math.min(99, Math.ceil((100 * value) / max)),
+    percent: hpPercent(value, max),
     charge: landed ? attack.breakAfter : cue?.breakBefore,
     breaking: landed && attack.breakReady && value > 0,
     burst: landed && attack.burst,

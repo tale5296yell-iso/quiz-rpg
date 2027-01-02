@@ -13,7 +13,7 @@ import { sweepComing } from './enemy.ts'
 import { activeFavorites, activeMembers, companionInfo, highestCompanionLevel } from './party.ts'
 import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
 import { type ActionBody, step } from './run.ts'
-import { isFavoriteKnown, isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
+import { isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
 import { visiblePanels } from './shufflePanel.ts'
 import { skillStatus } from './skills.ts'
 import {
@@ -762,7 +762,6 @@ export function simulateArea(params: SimulateParams): SimResult {
       case 'bestExpected': {
         if (withStars.length !== options.length) return byWeakness()
         const attack = attackForTurn(save, ctx)
-        const resistKnown = isFavoriteKnown(save, monster.id)
         // 仲間は1匹ずつ攻撃するので、合計の見込みで比べる（M19 の N17）
         const candidates = withStars.map(({ genre, stars }) => ({
           genre,
@@ -772,7 +771,6 @@ export function simulateArea(params: SimulateParams): SimResult {
               genre,
               stars,
               weakness: known && genre === monster.weakness,
-              resisted: resistKnown && genre === monster.favorite,
             }).total,
         }))
         const best = Math.max(...candidates.map((o) => o.value))

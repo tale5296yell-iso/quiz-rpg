@@ -25,7 +25,7 @@ import {
 import { lossStreakOf, setDifficulty } from './save.ts'
 
 const ctx = fixtureContext('full')
-const base = { stars: 5, weakness: false, resisted: false, prepared: null }
+const base = { stars: 5, weakness: false, prepared: null }
 const one = { ...base, level: 27, favorite: false }
 const party = [1, 27, 60].map((level, i) => ({ id: String(i), level, favorite: false }))
 
@@ -60,17 +60,16 @@ describe('仲間ごとの攻撃倍率', () => {
     expect(attackDamage({ ...one, level: 27, stars: 1, weakness: true }, BALANCE)).toBe(13)
     expect(attackDamage({ ...one, prepared: { kind: 'starUp', power: 2 } }, BALANCE)).toBe(33)
   })
-  it('敵の得意で0になった攻撃は再戦でも0。加算技は0にも足してから倍率を適用', () => {
-    const resisted = { ...one, stars: 1, resisted: true, retryBoost: true }
-    expect(attackDamage(resisted, BALANCE)).toBe(0)
+  it('★1でも加算技を足してからレベルと再戦の倍率を適用', () => {
+    const retry = { ...one, stars: 1, retryBoost: true }
+    expect(attackDamage(retry, BALANCE)).toBe(9)
     for (const kind of ['plus', 'oonigiwai'] as const) {
-      expect(attackDamage({ ...resisted, prepared: { kind, power: 1 } }, BALANCE)).toBe(9)
+      expect(attackDamage({ ...retry, prepared: { kind, power: 1 } }, BALANCE)).toBe(18)
     }
     const hit = partyAttack(
       {
         ...base,
         stars: 1,
-        resisted: true,
         attackers: [
           { id: 'a', level: 27, favorite: true },
           { id: 'b', level: 60, favorite: false },
@@ -79,7 +78,7 @@ describe('仲間ごとの攻撃倍率', () => {
       },
       BALANCE,
     )
-    expect(hit.hits.map((h) => h.damage)).toEqual([13, 64])
+    expect(hit.hits.map((h) => h.damage)).toEqual([20, 128])
   })
   it('現在の顔ぶれで計算し、気絶した仲間は含めない。とどめの余剰は敵への累積に足さない', () => {
     const s = enter(veteran(55510, ['kinokon-forest', 'mokomoko-forest']), ctx)
@@ -106,7 +105,7 @@ describe('仲間ごとの攻撃倍率', () => {
     const event = hit.events.find((e) => e.type === 'playerAttack')
     expect(event?.hits).toHaveLength(1)
     expect(event?.hits[0]?.by).toBe('kinokon-forest')
-    expect(event?.damage).toBeGreaterThanOrEqual(4 * 64)
+    expect(event?.damage).toBeGreaterThanOrEqual(5 * 64)
     expect(battleOf(hit).damageDealt).toBe(1)
     expect(battleOf(hit).enemyHp).toBe(0)
   })
@@ -172,7 +171,7 @@ describe('ぬしを倒すまでの連敗救済', () => {
     const estimate = attackForTurn(
       start,
       ctx,
-    )({ genre, stars: 3, weakness: boss.weakness === genre, resisted: boss.favorite === genre })
+    )({ genre, stars: 3, weakness: boss.weakness === genre })
     const hit = answerRight(fixed, ctx)
     expect(hit.events.find((e) => e.type === 'playerAttack')).toMatchObject({
       damage: estimate.total,

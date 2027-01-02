@@ -60,8 +60,7 @@ async function skipPlayback(page: Page): Promise<void> {
 
 /**
  * ダメージがいちばん大きくなりそうなジャンルのボタンの番号（★の先出しはオン。e2e の端末の設定）。
- * ★の数に、弱点（「よわい」の札）なら ×2、仲間の得意（+1）・敵の得意（−1）の札を足し引きする（M19 の D8）。
- * 敵の得意で ★1 だと 0 になりうるので、ボスに負ける段の最初の1問（経験値のため）もこれで選ぶ
+ * ★の数に、弱点（「よわい」の札）なら ×2、仲間の得意（+1）の札を加える（M19 の D8）。
  */
 async function bestGenre(page: Page): Promise<number> {
   return page.locator('.gbtn').evaluateAll((buttons) => {
@@ -72,8 +71,7 @@ async function bestGenre(page: Page): Promise<number> {
       const stars = Number(label.replace('★', '')) || 0
       const weak = b.querySelector('.cbtn-tag') !== null ? 2 : 1
       const up = b.querySelector('.gbtn-mod-up') !== null ? 1 : 0
-      const down = b.querySelector('.gbtn-mod-down') !== null ? 1 : 0
-      const score = stars * weak + up - down
+      const score = stars * weak + up
       if (score > bestScore) {
         best = i
         bestScore = score
@@ -284,7 +282,7 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
     // 出題中：ボスに負けるまでは外し、それ以外は正解する。
     // ただし負ける段でも最初の1問だけは正解する（負けたときの経験値は与えたダメージに比例し、0 だと
     // 「経験値を もらえた！」が出ないため。クマゴンは HP 16 で、1問の正解は多くても 11（★5 の弱点 ×2 に
-    // キノコンの得意 +1）なので倒しはしない。敵の得意 −1 で 0 にならないよう、ジャンルは bestGenre で選ぶ）
+    // キノコンの得意 +1）なので倒しはしない）
     if ((await page.locator('.cmd .cbtn:enabled').count()) > 0) {
       const correct = await correctAnswer(page, PROD_DB_NAME)
       if (losing && bossHits === 0) {

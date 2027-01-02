@@ -14,7 +14,7 @@ import { learnedSpells } from './progression.ts'
 import { canSwapQuestion, resolveStars } from './questionPicker.ts'
 import { type RngResult, type RngState, sample } from './random.ts'
 import { ceilByRate } from './rate.ts'
-import { isFavoriteKnown, isWeaknessKnown } from './save.ts'
+import { isWeaknessKnown } from './save.ts'
 import { stageNumber, watchingId } from './stages.ts'
 import { type GenreId, SPELL_IDS, type SpellId, STARS, type Stars } from './types.ts'
 
@@ -330,10 +330,7 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
     case 'iyashi':
       return (inSelect || inQuestion) && anyoneHurt(save, ctx)
     case 'miyaburu':
-      return (
-        (inSelect || inQuestion) &&
-        (!isWeaknessKnown(save, battle.monsterId) || !isFavoriteKnown(save, battle.monsterId))
-      )
+      return (inSelect || inQuestion) && !isWeaknessKnown(save, battle.monsterId)
     case 'futatsukeshi':
       return (
         inQuestion &&

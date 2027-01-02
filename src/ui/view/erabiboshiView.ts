@@ -6,7 +6,7 @@
 import type { Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { activeFavorites } from '../../game/party.ts'
-import { isFavoriteKnown, isWeaknessKnown } from '../../game/save.ts'
+import { isWeaknessKnown } from '../../game/save.ts'
 import { changedPanels, visiblePanels } from '../../game/shufflePanel.ts'
 import { canCast, erabiboshiGenres, erabiboshiOptions } from '../../game/spells.ts'
 import type { GenreId, Stars } from '../../game/types.ts'
@@ -22,8 +22,6 @@ export type ErabiboshiChoice<G extends GenreId | null = GenreId> = {
   readonly isWeakness: boolean
   /** 気絶していない 連れている子の得意（＋1） */
   readonly isFavorite: boolean
-  /** 分かっている敵の得意（−1） */
-  readonly isResisted: boolean
 }
 
 export type ErabiboshiPickerView =
@@ -55,8 +53,6 @@ export function erabiboshiPickerView(
   const monster = ctx.index.monsterById.get(battle.monsterId)
   const weakness =
     monster !== undefined && isWeaknessKnown(save, monster.id) ? monster.weakness : null
-  const resisted =
-    monster !== undefined && isFavoriteKnown(save, monster.id) ? monster.favorite : null
   const favorites = activeFavorites(run.members, ctx)
   const choice = <G extends GenreId | null>(
     genre: G,
@@ -67,7 +63,6 @@ export function erabiboshiPickerView(
     stars: stars ?? null,
     isWeakness: genre !== null && genre === weakness,
     isFavorite: genre !== null && favorites.includes(genre),
-    isResisted: genre !== null && genre === resisted,
   })
   const slots = visiblePanels(battle).map((o, i) => ({ ...choice(o.genre, o.stars), index: i }))
   const from = index === null ? undefined : slots[index]

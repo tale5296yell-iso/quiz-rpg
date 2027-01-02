@@ -17,7 +17,6 @@ import { enemyIntent } from '../../game/enemyIntent.ts'
 import { activeFavorites, companionInfo, isFainted, isPassiveSkill } from '../../game/party.ts'
 import {
   dangerMemberIds,
-  isFavoriteKnown,
   isHpDanger,
   isWeaknessKnown,
   spellsLearnedOnWin,
@@ -183,8 +182,6 @@ export type GenreButton = {
   readonly isWeakness: boolean
   /** 気絶していない つれている子の得意（＋1） */
   readonly isFavorite: boolean
-  /** 判明している敵の得意（−1。N13） */
-  readonly isResisted: boolean
   /**
    * れんけい を ためているときの足し（その ジャンルが得意な 気絶していない仲間の数。上限 cap。札の「＋N」。M24 の D2・計画レビュー G3）。
    * れんけい を ためていなければ null
@@ -206,7 +203,6 @@ export type AttackSummary = {
   readonly by: string | null
   readonly weakness: boolean
   readonly favorite: boolean
-  readonly resisted: boolean
 }
 
 export type BattleView = {
@@ -214,8 +210,6 @@ export type BattleView = {
   readonly battle: BattleState
   readonly run: RunState
   readonly weakness: GenreId | null
-  /** 判明している敵の得意（N13） */
-  readonly enemyFavorite: GenreId | null
   /** 敵の HP のバーの最大（難易度の倍率の後。知恵比べでは勝つのに要る正解の数） */
   readonly enemyMaxHp: number
   readonly bossBreak: {
@@ -649,7 +643,6 @@ function genreButtons(
   battle: BattleState,
   weakness: GenreId | null,
   favorites: readonly GenreId[],
-  enemyFavorite: GenreId | null,
   chainOf: (genre: GenreId) => number | null,
 ): GenreButton[] {
   return visiblePanels(battle).map((o) => ({
@@ -657,7 +650,6 @@ function genreButtons(
     stars: o.stars ?? null,
     isWeakness: weakness !== null && o.genre === weakness,
     isFavorite: o.genre !== null && favorites.includes(o.genre),
-    isResisted: enemyFavorite !== null && o.genre === enemyFavorite,
     chainBonus: o.genre === null ? null : chainOf(o.genre),
   }))
 }
@@ -880,7 +872,6 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
   const monster = ctx.index.monsterById.get(battle.monsterId)
   if (monster === undefined) return null
   const weakness = isWeaknessKnown(save, monster.id) ? monster.weakness : null
-  const enemyFavorite = isFavoriteKnown(save, monster.id) ? monster.favorite : null
   const current = battle.current
   const answered = current?.answered ?? null
   const choices: ChoiceButton[] =
@@ -928,7 +919,6 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     battle,
     run,
     weakness,
-    enemyFavorite,
     bossBreak: hasBossBreak(battle)
       ? {
           charge: breakCharge(run, ctx.balance),
@@ -973,7 +963,6 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
             battle,
             weakness,
             battle.isTutorial ? [] : activeFavorites(run.members, ctx),
-            enemyFavorite,
             (genre) => chainBonusOf(run, battle, genre, ctx),
           )
         : [],
@@ -994,7 +983,6 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
                     by: attack.by,
                     weakness: attack.weakness,
                     favorite: attack.favorite,
-                    resisted: attack.resisted,
                   },
           }
         : null,

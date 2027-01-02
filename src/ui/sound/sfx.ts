@@ -244,8 +244,6 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'walkBoss':
     case 'lair':
     case 'preparedLost':
-    case 'resisted':
-    case 'favoriteRevealed':
     case 'tutorialPoint':
     case 'covered':
     case 'fainted':

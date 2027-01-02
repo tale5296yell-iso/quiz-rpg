@@ -95,12 +95,7 @@ function expectedDamage(save: Save, favorites: readonly GenreId[]): number {
   const q = battleOf(save).current?.question
   if (q === undefined) throw new Error('出題中ではありません')
   const m = monsterOf(save)
-  return Math.max(
-    0,
-    q.stars * (q.genre === m.weakness ? 2 : 1) +
-      (favorites.includes(q.genre) ? 1 : 0) -
-      (q.genre === m.favorite ? 1 : 0),
-  )
+  return q.stars * (q.genre === m.weakness ? 2 : 1) + (favorites.includes(q.genre) ? 1 : 0)
 }
 
 /** 候補にない、問題のあるジャンル */
@@ -315,7 +310,7 @@ describe('知恵比べ（M19 の N8・D9）', () => {
 })
 
 describe('戦闘（4.4・4.9、M19 の D5・D8）', () => {
-  it('正解：★ × 弱点倍率 ＋ 得意 − 敵の得意。コンボ +1。相手が生きていれば相手の番', () => {
+  it('正解：★ × 弱点倍率 ＋ 仲間の得意。コンボ +1。相手が生きていれば相手の番', () => {
     const save = choose(start(veteran(), 4), ctx)
     const damage = expectedDamage(save, ['tabemono'])
     const hit = answerRight(save, ctx)
@@ -341,23 +336,35 @@ describe('戦闘（4.4・4.9、M19 の D5・D8）', () => {
     }
   })
 
-  it('敵の得意で正解すると −1 で「いまひとつ」。得意が図鑑に記録される（K13）', () => {
-    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
-      const save = start(veteran(), seed)
-      const m = monsterOf(save)
-      if (!battleOf(save).genreOptions.some((o) => o.genre === m.favorite)) continue
-      const asked = choose(save, ctx, m.favorite)
-      const hit = answerRight(asked, ctx)
+  it.each([false, true])(
+    '敵の得意と重なっても★1の攻撃を軽減せず、発見も起こらない（旧記録 %s）',
+    (favoriteKnown) => {
+      const save = start(veteran(0, [KINOKON, 'mokomoko-forest']))
+      const id = battleOf(save).monsterId
+      const c = ctxWith({ [id]: { favorite: 'tabemono', weakness: 'ikimono' } })
+      const battle = {
+        ...battleOf(save),
+        shuffleIndex: undefined,
+        genreOptions: [{ genre: 'tabemono', stars: 1 } as const],
+      }
+      const before: Save = {
+        ...save,
+        bestiary: { [id]: { status: 'met', defeated: 0, favoriteKnown } },
+        run: { ...runOf(save), battle },
+      }
+      const hit = answerRight(choose(before, c, 'tabemono'), c)
       expect(hit.events.find((e) => e.type === 'playerAttack')).toMatchObject({
-        resisted: true,
-        damage: expectedDamage(asked, ['tabemono']),
+        resisted: false,
+        damage: 3,
+        hits: [
+          { damage: 2, favorite: true },
+          { damage: 1, favorite: false },
+        ],
       })
-      expect(hit.events).toContainEqual({ type: 'favoriteRevealed', by: 'answer' })
-      expect(hit.bestiary[m.id]?.favoriteKnown).toBe(true)
-      return
-    }
-    throw new Error('敵の得意が候補に出るシードがありません')
-  })
+      expect(hit.events.some((e) => e.type === 'favoriteRevealed')).toBe(false)
+      expect(hit.bestiary).toEqual(before.bestiary)
+    },
+  )
 
   it('不正解：ねらわれた子の HP が減り、コンボが0。全員 気絶したら負け', () => {
     const save = start(veteran(), 4)
@@ -671,16 +678,15 @@ describe('いそ の スキル（M19 の D6。MP なし・クールタイム）'
     expect(runOf(answered).spellCooldowns).toEqual({ iyashi: BALANCE.spells.iyashi.cooldown - 1 })
   })
 
-  it('みやぶる：弱点と、敵の得意が分かり、図鑑に記録する', () => {
+  it('みやぶる：弱点だけを明かし、図鑑に記録する', () => {
     const save = start(veteran(), 4)
     const cast = act(save, { type: 'castSpell', spell: 'miyaburu' }, ctx)
     const m = monsterOf(save)
     expect(cast.events).toEqual([
       { type: 'spellCast', spell: 'miyaburu', genre: m.weakness },
       { type: 'weaknessRevealed', by: 'spell' },
-      { type: 'favoriteRevealed', by: 'spell' },
     ])
-    expect(cast.bestiary[m.id]).toMatchObject({ status: 'weaknessKnown', favoriteKnown: true })
+    expect(cast.bestiary[m.id]).toMatchObject({ status: 'weaknessKnown', favoriteKnown: false })
   })
 
   it('ふたつけし は 洞窟の ぬしの後。まもりのたて は 森の ぬしの後（K2）', () => {

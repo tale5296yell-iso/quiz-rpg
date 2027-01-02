@@ -245,15 +245,15 @@ describe('ほんき', () => {
     expect(battleOf(answered).prepared).toBeNull()
   })
 
-  it('★5の弱点・得意・耐性の計算後、各自の攻撃が3倍', () => {
+  it('★5の弱点・仲間の得意の計算後、各自の攻撃が3倍', () => {
     const attackers = [
       { id: a, level: 1, favorite: true },
       { id: b, level: 1, favorite: false },
     ]
     const hit = partyAttack(
-      { stars: 5, weakness: true, resisted: true, prepared: battleOf(used).prepared, attackers },
+      { stars: 5, weakness: true, prepared: battleOf(used).prepared, attackers },
       BALANCE,
     )
-    expect(hit.hits.map((h) => h.damage)).toEqual([30, 27])
+    expect(hit.hits.map((h) => h.damage)).toEqual([33, 30])
   })
 })

@@ -229,13 +229,9 @@
   font-size: 12px;
   color: #efdbad;
 }
-.plate-wk:last-child:not(.plate-fav) {
+.plate-wk:last-child {
   grid-column: 1 / -1;
   justify-self: center;
-}
-.plate-fav {
-  padding-left: 10px;
-  border-left: 1px solid #d4ac6677;
 }
 .plate-wk b {
   display: grid;
@@ -295,26 +291,9 @@
 .mon-stage-boss:has([data-sprite="maou"]) {
   translate: -3.5% 0;
 }
-/* 光輪は名札から離し、左右の翼まで収める。 */
-.mon-stage-boss:has([data-sprite="amatsubasa"]):not(:has(+ .scene-tip)) {
-  --mon-h: min(414px, 100cqh - 107px);
-  width: min(89cqw, var(--mon-h));
-}
-/* 輪を描く胴を名札の下に、爪を仲間の帯の上に収める。 */
-.mon-stage-boss:has([data-sprite="shizukazuno"]):not(:has(+ .scene-tip)) {
-  --mon-h: min(422px, 100cqh - 101px);
-  bottom: 32px;
-  width: min(88cqw, var(--mon-h));
-}
-/* ゴウエンの尾の先を名札の下に、踏み出した足を仲間の帯の上に収める。 */
-.mon-stage-boss:has([data-sprite="gouen"]):not(:has(+ .scene-tip)) {
-  --mon-h: min(422px, 100cqh - 94px);
-  bottom: 31px;
-  width: min(89cqw, var(--mon-h) * 1.095);
-}
-/* タマテガメは横長。背の貝の両脇が空くので、下のひれまで幅を使う。 */
-.mon-stage-boss:has([data-sprite="tamategame"]):not(:has(+ .scene-tip)) {
-  width: min(86cqw, var(--mon-h) * 1.46);
+/* 横長のタマテガメは左右のひれまで幅を使う。 */
+.mon-stage-boss:has([data-sprite="tamategame"]) {
+  --boss-width: 1.46;
 }
 /* 魔王の角は名札の下に残し、足先のみ仲間の帯に重ねる。 */
 .mon-stage-boss:has([data-sprite="maou"]):not(:has(+ .scene-tip)) {
@@ -417,21 +396,21 @@
   top: auto;
   bottom: 36px;
 }
-/* 小さい舞台では案内を横に並べ、長い説明でもぬしが豆粒になるのを防ぐ。 */
+/* 魔王戦の小さい舞台では案内を横に並べる。 */
 @container (height < 310px) {
-  .mon-stage-boss:has(+ .scene-tip) {
+  .mon-stage-boss:has([data-sprite="maou"]):has(+ .scene-tip) {
     --mon-h: min(100cqh - 107px, 39cqw);
     bottom: 36px;
     left: 21%;
     width: 38cqw;
   }
-  .mon-stage-boss + .scene-tip {
+  .mon-stage-boss:has([data-sprite="maou"]) + .scene-tip {
     left: 42%;
     right: 6px;
     top: calc(66px + var(--plate-extra));
     align-items: center;
   }
-  .mon-stage-boss + .scene-tip .qtip {
+  .mon-stage-boss:has([data-sprite="maou"]) + .scene-tip .qtip {
     padding: 2px 6px;
     font-size: 13px;
     line-height: 1.5;
@@ -542,7 +521,7 @@
 }
 /* 正誤を表示する間も、4択の文字サイズを保つ。 */
 .cmd .cbtn:not(.gbtn) > .ruby-lines {
-  font-size: 17px;
+  font-size: 16px;
 }
 /* 左端の余白に印を置き、長い答えやふりがなと重ねない。 */
 .cmd .cbtn-mark {
@@ -1336,7 +1315,7 @@
   text-shadow: 0 1px 2px #000;
 }
 
-/* ジャンルのボタンの ↑（仲間の得意）・↓（敵の得意） */
+/* ジャンルのボタンの ↑（仲間の得意） */
 .gbtn-mod {
   font-size: 12px;
   font-weight: 800;
@@ -1344,9 +1323,6 @@
 }
 .gbtn-mod-up {
   color: var(--q-ok);
-}
-.gbtn-mod-down {
-  color: var(--q-ng);
 }
 
 /* いそ の欄：覚えたスキルのアイコン（待ちがあれば時計の印と数。U2） */
@@ -2685,10 +2661,6 @@
     0 2px 6px #170600e0;
   border-radius: 10px 10px 5px 5px;
 }
-.battle .scene:has(.ehp:not(.ehp-quiz)) .plate {
-  row-gap: 3px;
-  padding: 3px 4px 17px;
-}
 .battle .plate::before,
 .battle .plate::after {
   width: 13px;
@@ -2736,19 +2708,6 @@
   letter-spacing: 0.04em;
   justify-content: center;
 }
-.battle .plate-fav {
-  padding-left: 14px;
-  border: 0;
-}
-.battle .plate-fav:before {
-  content: "";
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  background: var(--brass);
-  left: -2px;
-  transform: rotate(45deg);
-}
 .battle .plate-wk b {
   width: 22px;
   height: 22px;
@@ -2771,14 +2730,6 @@
   background:
     radial-gradient(ellipse at top, #b45e34, #581508) padding-box,
     var(--metal) border-box;
-}
-.battle .plate-fav .known {
-  background:
-    radial-gradient(ellipse at top, #278c7c, #093634) padding-box,
-    var(--metal) border-box;
-}
-.battle .scene .ehp:not(.ehp-quiz) {
-  top: 60px;
 }
 .battle .ehp .qbar {
   height: 8px;
@@ -3343,13 +3294,6 @@
   grid-row: 1;
   line-height: 1;
 }
-.battle .plate-wk:not(.plate-fav):not(:last-child) {
-  justify-self: end;
-  padding-right: 14px;
-}
-.battle .plate-fav {
-  justify-self: start;
-}
 .battle .plate-wk b {
   font: 800 15px / 18px sans-serif;
 }
@@ -3582,23 +3526,13 @@
 }
 
 /* HPは常に全体の残量。ブレイクは名札の同じ枠内で「ためる」から「使う」に切り替える。 */
-.battle .scene:has(.boss-hp) .plate {
-  height: 93px;
-  padding-bottom: 35px;
-}
-.scene:has(.boss-hp) {
-  padding-top: calc(var(--plate-extra) + 20px);
-}
-.battle .scene .ehp.boss-hp {
-  top: 56px;
-}
 .boss-meter,
 .break-line {
   display: flex;
   align-items: center;
 }
 .boss-meter {
-  gap: 5px;
+  gap: 6px;
   height: 13px;
   font:
     700 12px / 1 system-ui,
@@ -3607,8 +3541,8 @@
   color: #ffefc8;
 }
 .boss-meter b {
-  min-width: 4.1ch;
-  text-align: right;
+  order: -1;
+  text-align: left;
 }
 .battle .boss-meter .qbar {
   flex: 1;
@@ -3622,8 +3556,8 @@
 }
 .break-line {
   justify-content: center;
-  gap: 7px;
-  height: 20px;
+  gap: 6px;
+  height: 16px;
   font-size: 12px;
   line-height: 1;
   font-weight: 700;
@@ -3633,7 +3567,6 @@
 .break-track {
   flex: 1;
   height: 9px;
-  margin-inline: 1px 2px;
   overflow: hidden;
   border: 1px solid #64929e;
   border-radius: 999px;
@@ -3656,7 +3589,6 @@
   background: linear-gradient(90deg, transparent, #78410d99 20% 80%, transparent);
   text-shadow: 0 1px 2px #261100;
   font-size: clamp(11px, 3.25cqw, 14px);
-  padding-top: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .break-line[data-flash="true"]::after {
@@ -3676,5 +3608,227 @@
   to {
     opacity: 0;
     transform: scaleX(1);
+  }
+}
+
+/* HPを使う戦闘。知恵比べの「あと○問」は従来の配置。 */
+.scene:has(.ehp:not(.ehp-quiz)) {
+  --rail-height: 51px;
+  --rail-gap: 68px;
+  --meter-top: 33px;
+  padding-top: 0;
+}
+.battle .scene:has(.boss-hp) {
+  --rail-height: 61px;
+  --meter-top: 30px;
+}
+.battle .scene:has(.ehp:not(.ehp-quiz)) .plate {
+  height: var(--rail-height);
+  width: calc(100% - 2 * var(--rail-gap));
+  display: flex;
+  align-items: start;
+  padding: 0;
+  border-radius: 9px;
+}
+.scene:has(.ehp:not(.ehp-quiz)) .plate::before,
+.scene:has(.ehp:not(.ehp-quiz)) .plate::after {
+  display: none;
+}
+.battle .scene:has(.ehp:not(.ehp-quiz)) .plate-name {
+  width: calc(100% - 12px);
+  margin-top: calc(var(--meter-top) - 26px);
+  font-size: clamp(14px, 4.45cqw, 16px);
+}
+.battle .scene:has(.ehp:not(.ehp-quiz)) .plate-wk {
+  position: absolute;
+  top: calc(var(--rail-height) + 10px);
+  left: calc(6px - var(--rail-gap));
+  width: 41px;
+  height: 55px;
+  flex-direction: column;
+  gap: 3px;
+  background: linear-gradient(#152f42ea, #061a2fed);
+  border: 1px solid #efcb80;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px #0006;
+}
+.battle .scene .ehp:not(.ehp-quiz) {
+  top: var(--meter-top);
+  width: calc(100% - 2 * (var(--rail-gap) + 8px));
+}
+.boss-hp .boss-meter b,
+.break-line:not([data-ready="true"]) > span:first-child {
+  flex: 0 0 48px;
+  letter-spacing: 0;
+}
+.battle .scene:has(.ehp:not(.ehp-quiz)) :is(.scene-gear, .mbtn) {
+  top: 2px;
+  width: 56px;
+  height: max(56px, var(--rail-height));
+  display: grid;
+  place-items: start center;
+  z-index: 6;
+}
+.battle .scene:has(.ehp:not(.ehp-quiz)) .scene-gear {
+  left: 5px;
+}
+.battle .scene:has(.ehp:not(.ehp-quiz)) .mbtn {
+  right: 5px;
+}
+.battle .scene:has(.ehp:not(.ehp-quiz)) :is(.scene-gear, .mbtn) > span {
+  height: var(--rail-height);
+  width: 54px;
+  border-radius: 9px;
+  background:
+    var(--ocean) padding-box,
+    var(--brass) border-box;
+  box-shadow:
+    inset 0 0 0 1px #231a11,
+    inset 0 0 0 2px #ce9a435e,
+    0 2px 6px #170600e0;
+}
+.battle .scene .scene-gear > span {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.battle .scene .scene-gear:has(ruby) svg {
+  width: 17px;
+  height: 17px;
+}
+.battle .scene .mbtn .battle-goal {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.battle .scene .mbtn .battle-goal:has(ruby) {
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.battle .scene .mbtn .crown {
+  width: 14px;
+}
+.battle .scene:has(.ehp:not(.ehp-quiz)) .prog {
+  top: calc(var(--rail-height) + 14px);
+  right: 10px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 5px;
+  border-radius: 18px;
+  background:
+    linear-gradient(#ae8742, #c19045) center top 12px / 1px calc(100% - 28px) no-repeat,
+    linear-gradient(#21374aeb, #081423ef);
+}
+
+/* 道中の敵は絵ごとの倍率を残し、名札と両脇の札の内側に収める。 */
+.scene:has(.ehp:not(.ehp-quiz)) .mon-stage:not(.mon-stage-boss) {
+  --mon-bottom: 46px;
+  --mon-h: clamp(64px, (100cqh - 100px) * 0.555, min(60cqw, 215px));
+}
+.scene:has(.ehp:not(.ehp-quiz))
+  .mon-stage:not(.mon-stage-boss)
+  > .monster-art
+  > :is(.monster-art-frame, .mon-ground) {
+  max-width: min(124cqw, 70vw, calc(min(164cqh, var(--tip-room, 164cqh)) * var(--art-aspect)));
+}
+/* 案内の高さはふりがなや折り返しを含めて実測。 */
+.battle .scene:has(.ehp:not(.ehp-quiz)) .mon-stage-boss:not(:has([data-sprite="maou"])) {
+  --mon-h: max(
+    40px,
+    min(86cqw, 100cqh - var(--rail-height) - 47px - var(--boss-tip-space, 0px), 430px)
+  );
+  width: min(86cqw, calc(var(--mon-h) * var(--boss-width, 1.2)));
+  bottom: calc(36px + var(--boss-tip-space, 0px));
+  left: 50%;
+}
+.battle .scene .mon-stage-boss:not(:has([data-sprite="maou"])) + .scene-tip {
+  top: auto;
+  bottom: 33px;
+  left: 10px;
+  right: 10px;
+}
+.battle .mon-stage-boss:not(:has([data-sprite="maou"])) + .scene-tip .qtip {
+  font-size: 13px;
+  padding: 3px 10px;
+}
+.battle .scene:has(.ehp:not(.ehp-quiz)) .mon-stage:not(.mon-stage-boss) + .scene-tip {
+  left: 52px;
+  top: calc(var(--rail-height) + 10px);
+}
+/* スマホでは2行の選択肢も余白を残し、ふりがながあるときは段を伸ばす。 */
+@media (max-width: 599px), (orientation: landscape) {
+  .battle .hud {
+    --cmd-row: clamp(60px, 10dvh, 64px);
+    --hud-gap: 6px;
+    gap: var(--hud-gap);
+  }
+  .battle .cmd {
+    gap: 7px 8px;
+  }
+  .battle .cmd .cbtn.gbtn {
+    row-gap: 0;
+    padding-block: 3px;
+  }
+  .battle .cmd .gbtn .gbtn-name {
+    font-size: 16px;
+    line-height: 1.27;
+  }
+  .battle .cmd .gbtn[data-genre="norimono"] .gbtn-name {
+    font-size: clamp(12px, 3.75vw, 15px);
+  }
+  .battle .party .face-col .face,
+  .battle .pband .pband-skill {
+    height: 76px;
+  }
+  .battle .pband .party .face .face-bust {
+    width: 47px;
+    height: 47px;
+    top: 1px;
+    left: calc(50% - 23.5px);
+  }
+  .battle .pband .party .face .face-skill {
+    top: 31px;
+    height: 20px;
+  }
+  .battle .pband .party .face .skill-mark {
+    width: 52px;
+    height: 20px;
+  }
+  .battle .pband .party .face-hp {
+    bottom: 2px;
+  }
+  .battle .pband .party .face .face-fav {
+    left: -12px;
+  }
+  .battle .party .face .face-num {
+    line-height: 1.1;
+  }
+  .battle .pband .pband-skill > svg {
+    height: 30px;
+  }
+  .battle .hud > .status-wrap {
+    margin-bottom: 2px;
+  }
+  .battle .cmd-answers .cbtn {
+    padding-block: 3px;
+    min-height: var(--cmd-row);
+  }
+  .battle .cmd-answers .cbtn > .ruby-lines:not(:has(ruby)) {
+    line-height: 1.35;
+  }
+  .battle .party .face .face-chip:not(.face-skill) {
+    top: auto;
+    bottom: 23px;
+    background-color: #102736ed;
+  }
+  .battle .party .face .face-chip.face-chip-warn {
+    background-color: #c8323c;
+  }
+  .battle .hud:has(.gbtn) .msg:has(.msg-em:only-child, .choose-call) {
+    padding-block: 10px;
+    height: auto;
+    min-height: min(98px, var(--msg-q));
+    max-height: var(--msg-q);
+  }
+  .battle .msg-body .msg-em {
+    line-height: 1.6;
   }
 }

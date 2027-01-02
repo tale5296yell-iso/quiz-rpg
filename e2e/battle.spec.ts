@@ -32,7 +32,14 @@ const RATIO_MAX = 2
 
 /** 通常戦とボス戦で、同じ高さの舞台に立つ敵の箱を比べる。 */
 async function measureStages(page: Page) {
-  const stages: { scene: number; height: number; above: number; below: number }[] = []
+  const stages: {
+    aligned: boolean
+    gap: number
+    scene: number
+    height: number
+    above: number
+    below: number
+  }[] = []
   await atEachViewport(page, async () => {
     stages.push(
       await page.locator('.battle').evaluate((battle) => {
@@ -42,7 +49,13 @@ async function measureStages(page: Page) {
           return el.getBoundingClientRect()
         }
         const enemy = box('.mon-stage')
+        const plate = box('.plate')
+        const ends = ['.scene-gear > span', '.mbtn > span'].map((selector) => box(selector).bottom)
+        const label = box('.plate-name')
+        const hp = box('.ehp .qbar')
         return {
+          aligned: ends.every((end) => Math.abs(end - plate.bottom) < 1),
+          gap: hp.top - label.bottom,
           scene: box('.scene').height,
           height: enemy.height,
           above: enemy.top - box('.ehp').bottom,
@@ -153,6 +166,10 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
     const enemy = normal[i]
     const chief = boss[i]
     if (!enemy || !chief) throw new Error(`戦闘の計測がない（${label}）`)
+    for (const stage of [enemy, chief]) {
+      expect(stage.aligned, `上の3つの窓の下端（${label}）`).toBe(true)
+      expect(stage.gap, `名前とHPの間（${label}）`).toBeGreaterThanOrEqual(7)
+    }
     expect(chief.scene, `通常戦とボス戦の舞台の高さ（${label}）`).toBeCloseTo(enemy.scene, 0)
     // 呼吸で名札に頭が重ならず、踏み込んでも仲間の帯に足が隠れない余白（battle.css）。
     expect(chief.above, `HP とボスの間（${label}）`).toBeGreaterThanOrEqual(10)

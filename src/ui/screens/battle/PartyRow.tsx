@@ -15,7 +15,7 @@ import { GENRE_TEXT } from '../../../text/names.ts'
 import { SKILL_BATTLE } from '../../../text/partySkills.ts'
 import { Bar } from '../../components/Bar.tsx'
 import { CmdButton } from '../../components/CmdButton.tsx'
-import { GenreIcon, Icon } from '../../components/Icon.tsx'
+import { GenreIcon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
@@ -87,7 +87,7 @@ export function PartyRow({
   const displayed = cue?.beforeImpact && landed !== cue ? cue.beforeImpact : cue?.members
   if (members.length === 0) return null
   const playing = cue !== null
-  // ぬし戦の連撃だけ、中央の合計と同時に各自の数字を見比べられるようにする。
+  // 数字は敵の上に出す。読み上げ用の説明は攻撃した仲間のボタンに残す。
   // 着弾済みの分を再生位置から直接求め、早送りやスキップで数字を残さない。
   const attack = cue?.attack
   const landedHits =
@@ -255,12 +255,6 @@ export function PartyRow({
                 </span>
               </span>
             </button>
-            {damage !== undefined ? (
-              <b key={cueIndex} className="face-strike-damage" aria-hidden="true">
-                <Icon name="power" />
-                {damage}
-              </b>
-            ) : null}
           </div>
         )
       })}

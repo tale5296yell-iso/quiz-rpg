@@ -1645,9 +1645,23 @@
     0 0 22px #ffbe44;
 }
 
-/* 数字は中央の少し下。ブレイクの帯はその上を通す。 */
+/* ぬしの上で左から順に浮く。最後の一撃も、中央の合計と一緒に読めるようにする。 */
+.volley-point.volley-hit {
+  top: calc(-0.26 * var(--mon-h));
+  left: calc(var(--lane) * min(23cqw, 102px));
+  font-size: clamp(19px, min(6.4cqw, 8cqh), 29px);
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  animation: none;
+}
+.volley-combined {
+  top: calc(0.14 * var(--mon-h));
+}
 .volley-open {
-  top: min(3cqh, 20px);
+  top: calc(0.18 * var(--mon-h));
+}
+.bfx-mon:has(.volley-open) .volley-hit {
+  top: calc(-0.12 * var(--mon-h));
 }
 .break-flash {
   position: absolute;
@@ -1659,52 +1673,68 @@
 .break-flash b {
   position: absolute;
   left: 50%;
-  top: 26%;
+  top: 16%;
   translate: -50% -50%;
-  width: min(78cqw, 12em);
+  width: min(77cqw, 420px);
   text-align: center;
   white-space: nowrap;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #07526aed 19%,
-    #04273afa 50%,
-    #07526aed 81%,
-    transparent
+  background: linear-gradient(105deg, #c10e19, #610315 26%, #320214 56%, #a70617 81%, #ff4424);
+  clip-path: polygon(
+    0 14%,
+    18% 7%,
+    13% 0,
+    100% 1%,
+    92% 28%,
+    97% 28%,
+    89% 59%,
+    100% 64%,
+    79% 91%,
+    83% 100%,
+    1% 98%,
+    12% 70%,
+    4% 71%,
+    10% 47%
   );
-  color: #fff;
-  font-size: clamp(22px, min(8.5cqw, 6.8cqh), 44px);
+  color: #fffbd5;
+  font-size: clamp(21px, min(8.8cqw, 7.4cqh), 46px);
   font-weight: 900;
-  line-height: 1.52;
+  font-style: italic;
+  line-height: 1.45;
   letter-spacing: 0.06em;
+  -webkit-text-stroke: 3px #580311;
+  paint-order: stroke fill;
   text-shadow:
-    0 2px 0 #00678c,
-    0 3px 2px #00122c,
-    0 0 9px #2bfaff;
+    0 2px 0 #ff5a12,
+    0 4px 0 #460104,
+    0 0 10px #ff5320;
   rotate: -5deg;
 }
 .break-flash b::before,
 .break-flash b::after {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #5ffdff 16%,
-    white 40%,
-    #fff1ac 66%,
-    #5ffdff 84%,
-    transparent
-  );
+  inset: 2% 0 auto;
+  height: 0.09em;
+  background: linear-gradient(90deg, #ff2b15, #ffb332 16%, white 46%, #ffdf73 72%, #ff3b15);
 }
 .break-flash b::after {
-  inset: auto 0 0;
+  inset: auto 0 2%;
+}
+@container (height < 300px) {
+  .volley-combined {
+    font-size: clamp(29px, 11cqw, 14cqh);
+  }
+  .volley-point.volley-hit {
+    font-size: 18px;
+  }
+  .break-flash b {
+    font-size: 20px;
+    rotate: -3deg;
+  }
 }
 @keyframes break-fade {
   0%,
-  78% {
+  76% {
     opacity: 1;
   }
   100% {
@@ -1715,76 +1745,94 @@
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .volley-point.volley-hit {
+    animation: hit-rise 190ms ease-out both;
+  }
+  @keyframes hit-rise {
+    0% {
+      transform: translate(-50%, 4%) scale(0.72);
+    }
+    43% {
+      transform: translate(-50%, -62%) scale(1.13);
+    }
+    100% {
+      transform: translate(-50%, -50%);
+    }
+  }
+  /* 最終着弾まで技を見せ、成立後は技の余光を引いて赤いひびに譲る。 */
+  .scene:has(.break-flash) .bfx-mon:has(.volley-open) .bfx-magic {
+    opacity: 0.12;
+  }
   .break-flash b {
-    animation: break-stamp 0.32s ease-out both;
+    animation: break-stamp 0.32s cubic-bezier(0.15, 0.7, 0.25, 1) both;
   }
   .break-flash svg {
     display: block;
     position: absolute;
-    left: 50%;
-    top: 50%;
-    translate: -50% -50%;
-    width: min(100cqw, 55cqh);
+    inset: 0;
+    height: 100%;
+    width: 100%;
     overflow: visible;
-    background: radial-gradient(
-      closest-side,
-      transparent 40%,
-      #3eedff77 63%,
-      #fff 65%,
-      #00e7ffa6 66%,
-      transparent 76%
-    );
-    animation: break-wave 0.68s ease-out both;
+    background: radial-gradient(ellipse, #ffcc4d8f, #ff15235c 39%, #59001c70 68%, transparent);
+    clip-path: inset(-10px 0 0);
+    animation: break-fade 0.64s ease-out both;
   }
-  /* ひびや破片で合計の数字を隠さない。 */
+  /* ひびは左右へ開き、数字の後ろは透かす。 */
   .scene:has(.volley-open) .break-flash svg {
-    mask-image: radial-gradient(ellipse 31% 19% at 50% 58%, transparent 62%, black 100%);
+    mask-image: radial-gradient(ellipse 43% 30% at 50% 54%, transparent 57%, black 93%);
   }
   .break-cracks {
-    stroke: #fff;
-    stroke-width: 1.6;
-    animation: break-fade 0.24s ease-out both;
+    animation: break-split 0.64s ease-out both;
+  }
+  .break-bolts {
+    animation: break-split 0.38s 90ms ease-out both;
   }
   .break-shard {
-    animation: break-scatter 0.63s ease-out both;
+    animation: break-scatter 0.59s 65ms ease-out both;
   }
   @keyframes break-stamp {
     0% {
       opacity: 0;
-      transform: scale(1.6);
+      transform: scale(1.48);
     }
-    42% {
+    39% {
       opacity: 1;
-      transform: scale(0.91);
+      transform: scale(0.93);
     }
     68% {
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
     100% {
       transform: scale(1);
     }
   }
-  @keyframes break-wave {
+  @keyframes break-split {
     0% {
-      transform: scale(0.28);
+      transform: scale(0.18, 0.48);
     }
-    25% {
-      transform: scale(0.94);
+    22% {
+      transform: scale(1.02, 0.94);
     }
-    47% {
+    66% {
       opacity: 1;
+      transform: scale(1.05, 1.04);
     }
     100% {
-      transform: scale(1.38);
+      transform: scale(1.2);
       opacity: 0;
     }
   }
   @keyframes break-scatter {
-    from {
-      transform: translateY(-16px) rotate(-42deg);
+    0% {
+      transform: translateY(-15px) rotate(-25deg) scale(0.45);
+      opacity: 0;
     }
-    to {
-      transform: translateY(-110px) rotate(95deg);
+    20% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-192px) rotate(82deg);
+      opacity: 0;
     }
   }
 }

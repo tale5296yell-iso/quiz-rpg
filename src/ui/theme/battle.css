@@ -885,45 +885,6 @@
   max-width: 109px;
   min-width: 0;
 }
-/* 与えたダメージは札の上に固定。被弾時の赤い数字や仲間のHPと区別する。 */
-.face-strike-damage {
-  position: absolute;
-  bottom: calc(100% + 3px);
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  width: max-content;
-  min-width: 2.6em;
-  padding: 2px 7px 3px;
-  border: 1px solid #e9c379;
-  border-radius: 7px;
-  background: linear-gradient(#274860, #0b1c30);
-  box-shadow: 0 2px 4px #0009;
-  color: #ffe295;
-  font-size: clamp(17px, 5vw, 23px);
-  font-weight: 900;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 2px 1px #281320;
-  pointer-events: none;
-}
-.face-strike-damage svg {
-  width: 1em;
-  height: 1em;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .face-strike-damage {
-    animation: strike-pop 140ms ease-out;
-  }
-}
-@keyframes strike-pop {
-  from {
-    transform: translate(-50%, 5px) scale(0.86);
-  }
-}
 .pband .face,
 .pband .pband-skill {
   position: relative;

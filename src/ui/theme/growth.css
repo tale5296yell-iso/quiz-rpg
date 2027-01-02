@@ -38,7 +38,7 @@
 .retry-rate.chip {
   position: absolute;
   bottom: calc(100% + 2px);
-  right: 2px;
+  right: 10px; /* .hud の左右の余白8pxと、帯の端から2px */
   gap: 4px;
   padding: 1px 8px;
   font-size: 13px;

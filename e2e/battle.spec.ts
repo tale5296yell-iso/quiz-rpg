@@ -30,6 +30,31 @@ const MIN_ZAKO = 64
 const RATIO_MIN = 1.25
 const RATIO_MAX = 2
 
+/** 案内文が短くても、窓とボタンの下に余白を残す。 */
+async function expectSheetLayout(page: Page, scene: string) {
+  await atEachViewport(
+    page,
+    async (_, label) => {
+      const name = `${scene}（${label}）`
+      await expectLayout(page, name)
+      const gaps = await page.locator('.status-wrap > .sheet').evaluate((sheet) => {
+        const actions = sheet.querySelector('.sheet-actions')
+        if (!actions) throw new Error('操作ボタンが見つからない')
+        const frame = sheet.getBoundingClientRect()
+        return {
+          top: frame.top,
+          bottom: window.innerHeight - frame.bottom,
+          padding: frame.bottom - actions.getBoundingClientRect().bottom,
+        }
+      })
+      expect(gaps.top, name).toBeGreaterThanOrEqual(8)
+      expect(gaps.bottom, name).toBeGreaterThanOrEqual(8)
+      expect(gaps.padding, name).toBeGreaterThanOrEqual(14)
+    },
+    [...VIEWPORTS, { width: 360, height: 697 }, { width: 390, height: 844 }],
+  )
+}
+
 /** 通常戦とボス戦で、同じ高さの舞台に立つ敵の箱を比べる。 */
 async function measureStages(page: Page) {
   const stages: {
@@ -197,7 +222,7 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
   await page.locator('.pband-skill').click()
   await expect(page.locator('.status-wrap .sheet')).toBeVisible()
   await settle(page)
-  await expectLayoutEverywhere(page, 'スキルの窓')
+  await expectSheetLayout(page, 'スキルの窓')
   await page.locator('.status-wrap .sheet .sheet-close').click()
   await expect(page.locator('.status-wrap .sheet')).toHaveCount(0)
   await settle(page)
@@ -206,7 +231,7 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
   await page.locator(PARTY_FACE).first().click({ force: true })
   await expect(page.locator('.status-wrap .msheet')).toBeVisible()
   await settle(page)
-  await expectLayoutEverywhere(page, '仲間の窓')
+  await expectSheetLayout(page, '仲間の窓')
   await page.locator('.status-wrap .msheet .cbtn-quiet').first().click()
   await expect(page.locator('.status-wrap .msheet')).toHaveCount(0)
 

@@ -438,7 +438,8 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 0 8px max(8px, env(safe-area-inset-bottom));
+  --hud-bottom: max(8px, env(safe-area-inset-bottom));
+  padding: 0 8px var(--hud-bottom);
   margin-top: -30px;
 }
 /* スキル・呪文の知らせの途中は、4択を押せるよう、再生中の全面のボタン（z-index 30）より上に出す
@@ -625,21 +626,24 @@
   }
 }
 
-/* 呪文のシート：主人公の欄の上に開く（高さが足りなければシートの中でスクロール） */
-.status-wrap {
-  position: relative;
-}
-/* 窓の下の端は、帯の下の段（メッセージの窓＋ボタン2段）の下の端にそろえる。短ければその段をちょうど覆い、
-   長ければ上へ伸びて舞台に重なる（下にはみ出して［もどる］が見切れていた。いその指摘、2026-12-11） */
+/* 主人公と仲間の窓は .hud を基準に四択と下端をそろえる。
+   案内やふりがなの有無で変わるメッセージの高さには依存しない。 */
 .status-wrap > .sheet {
-  --below: calc(var(--msg-q) + 2 * var(--cmd-row) + 8px + 2 * var(--hud-gap));
-  left: 0;
-  right: 0;
-  top: auto;
-  bottom: calc(-1 * var(--below));
-  min-height: calc(var(--below) - 6px);
-  max-height: calc(var(--app-h, 100dvh) - 16px);
+  bottom: var(--hud-bottom);
+  max-height: calc(var(--app-h, 100dvh) - var(--hud-bottom) - max(8px, env(safe-area-inset-top)));
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 14px;
+}
+/* 短い画面では内容だけをスクロールし、操作ボタンは常に表示する。 */
+.sheet-body {
   overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: -6px -10px;
+  padding: 6px 10px;
+}
+.sheet > .sheet-actions {
+  flex: none;
 }
 .sheet-list {
   display: grid;
